@@ -51,7 +51,7 @@ test('sitemap.xml lists the real view URLs', async () => {
   assert.deepEqual(locs, [
     `${ORIGIN}/`,
     `${ORIGIN}/?view=proposals`,
-    `${ORIGIN}/?view=changes`,
+    `${ORIGIN}/?view=updates`,
     `${ORIGIN}/?view=layers`,
     `${ORIGIN}/?view=diff`,
     `${ORIGIN}/?view=upgrades`,
@@ -71,8 +71,13 @@ test('index.html has a noscript summary and points at llms.txt and data.json', a
   assert.match(html, /<meta name="description" content="Improvement proposals across EVM chains, side by side, tagged by protocol layer and read from each chain's canonical sources.">/);
   const noscript = html.match(/<noscript>\s*<p>([\s\S]*?)<\/p>\s*<\/noscript>/);
   assert.ok(noscript, 'expected a noscript paragraph');
+  assert.match(html, /<button data-view="updates">Updates<\/button>/);
+  assert.match(html, /rel="alternate" type="application\/rss\+xml" href="feed.xml" title="eipverse: updates"/);
   assert.match(noscript[1], /href="data\.json"/);
+  assert.match(noscript[1], /href="changes\.json"/);
+  assert.match(noscript[1], /href="feed\.xml"/);
   assert.match(noscript[1], /href="llms\.txt"/);
+  assert.match(noscript[1], /recent updates in/);
 });
 
 test('adapterId is the adapter filename stem', () => {
@@ -99,9 +104,11 @@ test('renderLlmsTxt follows the llms.txt convention and describes the real schem
   assert.match(text, /rebuilt daily from the canonical sources/);
   assert.match(text, /2026-11-28T00:00:00.000Z/);
   assert.match(text, /all 2 chains and 10 proposals/);
-  for (const view of ['proposals', 'changes', 'layers', 'diff', 'upgrades', 'sources']) {
+  for (const view of ['proposals', 'updates', 'layers', 'diff', 'upgrades', 'sources']) {
     assert.match(text, new RegExp(`${ORIGIN.replace(/[./]/g, '\\$&')}/\\?view=${view}`));
   }
+  assert.match(text, /view=changes.{0,2} is an alias/);
+
   for (const field of [
     'generated_at', 'taxonomy', 'chains', 'adapter', 'sources', 'fetched_at', 'status',
     'reason', 'notes', 'count', 'proposals', 'target_upgrade', 'dates', 'kind',

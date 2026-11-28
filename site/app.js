@@ -61,12 +61,14 @@ const forkName = (s) => String(s || '').replace(/^protocol version /, '');
 const shortTarget = (s) => forkName(s.split('; ')[0]).replace(/ \((Scheduled|Considered|Proposed|Declined)[^)]*\)$/i, '');
 
 // ---------- state <-> URL ----------
-const VIEWS = ['proposals', 'changes', 'layers', 'diff', 'upgrades', 'sources'];
+const VIEWS = ['proposals', 'updates', 'layers', 'diff', 'upgrades', 'sources'];
+const VIEW_ALIAS = { changes: 'updates' };
 const DEFAULTS = { view: 'proposals', scope: 'active', kind: 'protocol', chain: '', tag: '', sub: '', status: '', fork: '', q: '', id: '', dg: '', dq: '', cell: '', c: '' };
 const state = { ...DEFAULTS };
 function readUrl() {
   const p = new URLSearchParams(location.search);
   for (const k of Object.keys(DEFAULTS)) state[k] = p.has(k) ? p.get(k) : DEFAULTS[k];
+  if (VIEW_ALIAS[state.view]) state.view = VIEW_ALIAS[state.view];
   if (!VIEWS.includes(state.view)) state.view = 'proposals';
 }
 function writeUrl() {
@@ -309,7 +311,7 @@ const loadChanges = () => {
   if (CHG || chgLoading) return;
   chgLoading = true;
   fetch('changes.json').then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
-    .then((d) => { CHG = d; }).catch((e) => { chgErr = e.message; }).finally(() => { chgLoading = false; if (state.view === 'changes') render(); });
+    .then((d) => { CHG = d; }).catch((e) => { chgErr = e.message; }).finally(() => { chgLoading = false; if (state.view === 'updates') render(); });
 };
 const rssIcon = '<svg viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>';
 function changeRow(e) {
@@ -326,7 +328,7 @@ function renderChanges() {
   const el = $('chg');
   if (!CHG) {
     loadChanges();
-    el.innerHTML = `<div class="empty">${chgErr ? `<span class="b-error">Could not load changes.json: ${esc(chgErr)}</span>` : 'Loading changes…'}</div>`;
+    el.innerHTML = `<div class="empty">${chgErr ? `<span class="b-error">Could not load updates (changes.json): ${esc(chgErr)}</span>` : 'Loading updates…'}</div>`;
     return;
   }
   const sel = chainSel();
@@ -334,8 +336,8 @@ function renderChanges() {
   const rows = CHG.entries.filter((e) => (!state.kind || e.kind === state.kind) && (!sel.length || sel.includes(e.chain)));
   const weeks = groupByWeek(rows);
   const none = !CHG.entries.length
-    ? `Tracking started ${human(Date.parse(CHG.tracking_started))}. Changes appear after the next daily build.`
-    : `No changes match these filters. <button class="link" id="chg-all">Show all</button>`;
+    ? `Tracking started ${human(Date.parse(CHG.tracking_started))}. Updates appear after the next daily build.`
+    : `No updates match these filters. <button class="link" id="chg-all">Show all</button>`;
   el.innerHTML = `<div class="chg-head">
       <div class="cmp-pick" role="group" aria-label="Chains">${ORDER.map(chip).join('')}</div>
       <div class="chg-tools">
@@ -343,7 +345,7 @@ function renderChanges() {
         <a class="rss" href="feed.xml" type="application/rss+xml">${rssIcon}RSS</a>
       </div></div>`
     + (rows.length ? weeks.map((w) => `<section class="chg-week"><h3>${esc(w.label)}<span class="n">${fmtN(w.entries.length)}</span></h3>${w.entries.map(changeRow).join('')}</section>`).join('') : `<div class="empty">${none}</div>`)
-    + (CHG.entries.length ? `<div class="chg-since hint">Tracking since ${human(Date.parse(CHG.tracking_started))} · ${fmtN(rows.length)} ${rows.length === 1 ? 'change' : 'changes'}</div>` : '');
+    + (CHG.entries.length ? `<div class="chg-since hint">Tracking since ${human(Date.parse(CHG.tracking_started))} · ${fmtN(rows.length)} ${rows.length === 1 ? 'update' : 'updates'}</div>` : '');
   for (const b of el.querySelectorAll('[data-chain]')) b.onclick = () => POP_ACT.chain({ act: 'toggle', v: b.dataset.chain });
   for (const b of el.querySelectorAll('[data-kind]')) b.onclick = () => set({ kind: b.dataset.kind });
   $('chg-all')?.addEventListener('click', () => set({ chain: '', kind: '' }));
@@ -623,7 +625,7 @@ function render() {
   if (openPop && !(filt || (state.view === 'diff' && openPop === 'dg'))) closePop();
   const shown = filt ? renderFilters() : [];
   if (state.view === 'proposals') renderProposals(shown);
-  if (state.view === 'changes') renderChanges();
+  if (state.view === 'updates') renderChanges();
   if (state.view === 'layers') renderLayers();
   if (state.view === 'upgrades') { renderUpgrades(); shownList = []; }
   if (state.view === 'sources') { renderSources(); shownList = []; }
@@ -644,6 +646,7 @@ fetch('data.json').then((r) => r.json()).then((data) => {
   for (const r of ALL) byId.set(r._key, r);
   UPS = upgradesByChain(data.chains, NOW);
   readUrl();
+  writeUrl(); // rewrite aliases such as ?view=changes to the canonical view
   if (state.tag && TAX[state.tag]) expanded.add(state.tag);
   render();
 }).catch((e) => { $('main').insertAdjacentHTML('afterbegin', `<p class="empty b-error">Could not load data.json: ${esc(e.message)}</p>`); });

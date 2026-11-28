@@ -174,6 +174,8 @@ test('feed: RSS 2.0, escaped, newest first, empty log still valid', () => {
   const xml = renderFeed({ generated_at: NOW.toISOString(), tracking_started: NOW.toISOString(), entries: [e] });
   assert.match(xml, /^<\?xml version="1.0" encoding="UTF-8"\?>\n<rss version="2.0"/);
   assert.match(xml, /<title>BNB Chain BEP-1: Status: Draft → Review<\/title>/);
+  assert.match(xml, /<title>eipverse: updates<\/title>/);
+  assert.match(xml, /<link>https:\/\/eipverse\.com\/\?view=updates<\/link>/);
   assert.match(xml, /<link>https:\/\/x\.test\/\?a=1&amp;b=2<\/link>/);
   assert.match(xml, /A &amp; B &lt;x&gt;\. Status: Draft → Review/);
   assert.match(xml, /<pubDate>Sat, 28 Nov 2026 10:00:00 GMT<\/pubDate>/);
