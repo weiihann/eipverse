@@ -4,7 +4,7 @@
  "label": "Sei",
  "logo": "sei",
  "role": "L1",
- "as_of": "2026-11-23",
+ "as_of": "2026-11-30",
  "facts": {
   "consensus.settlement": {
    "mark": "=",
@@ -247,13 +247,17 @@
   "precompiles.added": {
    "mark": "+",
    "value": "Cosmos-module precompiles at 0x…1001-0x…1015",
-   "note": "Bank, CosmWasm, JSON, Addr, Staking, Gov, Distribution, Oracle (retired), IBC (disabled), Pointer view, Pointer, Solo, Auth, Authz, Evidence, P256 (0x…1011), Mint, Params, Slashing, Upgrade.",
+   "note": "Bank, CosmWasm, JSON, Addr, Staking, Gov, Distribution, Oracle (retired), IBC (disabled), Pointer view, Pointer (retired in v6.8: creation calls revert), Solo, Auth, Authz, Evidence, P256 (0x…1011), Mint, Params, Slashing, Upgrade.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-11-30",
    "sources": [
     {
-     "label": "sei-chain precompiles/setup.go GetCustomPrecompiles",
-     "url": "https://github.com/sei-protocol/sei-chain/blob/cd7137c5dea002ec1f9b853c84229703a1a0e692/precompiles/setup.go#L52-L74"
+     "label": "sei-chain v6.8.0 precompiles/setup.go GetCustomPrecompiles",
+     "url": "https://github.com/sei-protocol/sei-chain/blob/4d01ff302c3332c3bac35bbd9ddd2b052662199b/precompiles/setup.go#L52-L75"
+    },
+    {
+     "label": "sei-chain v6.8.0 precompiles/pointer/pointer.go (retired executor)",
+     "url": "https://github.com/sei-protocol/sei-chain/blob/4d01ff302c3332c3bac35bbd9ddd2b052662199b/precompiles/pointer/pointer.go#L21-L66"
     },
     {
      "label": "Sei docs: Precompile addresses",
@@ -303,13 +307,13 @@
   "clients.execution": {
    "mark": "~",
    "value": "seid (sei-chain)",
-   "note": "Single client. EVM from a go-ethereum fork (sei-protocol/go-ethereum v1.17.10-sei-1) inside the Cosmos SDK app.",
+   "note": "Single client. EVM from a go-ethereum fork (sei-protocol/go-ethereum v1.15.7-sei-21-hf in the v6.8.0 mainnet release) inside the Cosmos SDK app.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-11-30",
    "sources": [
     {
-     "label": "sei-chain go.mod (go-ethereum replace)",
-     "url": "https://github.com/sei-protocol/sei-chain/blob/cd7137c5dea002ec1f9b853c84229703a1a0e692/go.mod#L274"
+     "label": "sei-chain v6.8.0 go.mod (go-ethereum replace)",
+     "url": "https://github.com/sei-protocol/sei-chain/blob/4d01ff302c3332c3bac35bbd9ddd2b052662199b/go.mod#L250"
     }
    ],
    "items": [
@@ -329,9 +333,9 @@
   "native.features": {
    "mark": "+",
    "value": "Dual EVM/Cosmos accounts, pointer contracts, parallel execution",
-   "note": "One key, two addresses (0x… and sei…); pointer contracts bridge CW20/721/1155 and ERC tokens. CosmWasm/Cosmos are being deprecated (SIP-3); new CosmWasm deploys are disabled (proposal #115).",
+   "note": "One key, two addresses (0x… and sei…); pointer contracts bridge CW20/721/1155 and ERC tokens. CosmWasm/Cosmos are being deprecated (SIP-3); new CosmWasm deploys are disabled (proposal #115). Since v6.8 (height 245,131,382, 2026-11-24) new pointers cannot be created (existing ones keep working) and the oracle, tokenfactory and vesting modules are removed.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-11-30",
    "sources": [
     {
      "label": "Sei docs: EVM compatibility (Sei extensions)",
@@ -340,6 +344,14 @@
     {
      "label": "Sei docs: Divergence from Ethereum",
      "url": "https://github.com/sei-protocol/sei-docs/blob/731c9c67d3f672e3f5e5c260e924c4ad30aef85c/evm/differences-with-ethereum.mdx#L11-L37"
+    },
+    {
+     "label": "sei-chain v6.8.0 release notes (mandatory pacific-1 upgrade)",
+     "url": "https://github.com/sei-protocol/sei-chain/releases/tag/v6.8.0"
+    },
+    {
+     "label": "Sei REST upgrade applied_plan v6.8 (height 245,131,382)",
+     "url": "https://rest.sei-apis.com/cosmos/upgrade/v1beta1/applied_plan/v6.8"
     }
    ]
   },

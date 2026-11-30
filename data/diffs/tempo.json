@@ -262,15 +262,15 @@
    "value": "tempo (Reth SDK)",
    "note": "Single client.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-11-30",
    "sources": [
     {
      "label": "tempoxyz/tempo README",
      "url": "https://github.com/tempoxyz/tempo/blob/15b1da2f34d5c581399206e6f916337deef2b2c7/README.md"
     },
     {
-     "label": "tempoxyz/tempo release v1.19.0 (2026-11-19)",
-     "url": "https://github.com/tempoxyz/tempo/releases"
+     "label": "tempoxyz/tempo release v1.19.1 (2026-11-25)",
+     "url": "https://github.com/tempoxyz/tempo/releases/tag/tempo%2Fv1.19.1"
     }
    ],
    "items": [
@@ -294,9 +294,9 @@
   "native.features": {
    "mark": "+",
    "value": "Payment lanes, fee sponsorship, TIP-403 policies",
-   "note": "Reserved blockspace for payments; enshrined stablecoin DEX.",
+   "note": "Reserved blockspace for payments; enshrined stablecoin DEX. Next: T14 (mainnet 2026-12-08 15:00 UTC) adds configurable accounts with weighted owners and an approval threshold (TIP-1107).",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-11-30",
    "sources": [
     {
      "label": "Tempo docs: Payment lane specification",
@@ -309,6 +309,18 @@
     {
      "label": "Tempo docs: Predeployed contracts",
      "url": "https://tempo.com/developers/docs/quickstart/predeployed-contracts"
+    },
+    {
+     "label": "Tempo docs: T14 upgrade",
+     "url": "https://tempo.com/developers/docs/protocol/upgrades/t14"
+    },
+    {
+     "label": "tempo mainnet genesis presto.json: t14Time 1796742000",
+     "url": "https://github.com/tempoxyz/tempo/blob/a86fa1ef623b756e7194638579470771f21850ee/crates/chainspec/src/genesis/presto.json#L44"
+    },
+    {
+     "label": "tempoxyz/tempo release v1.19.0 (T14 activation times)",
+     "url": "https://github.com/tempoxyz/tempo/releases/tag/tempo%2Fv1.19.0"
     }
    ]
   },
@@ -399,5 +411,5 @@
    ]
   }
  },
- "as_of": "2026-11-23"
+ "as_of": "2026-11-30"
 }

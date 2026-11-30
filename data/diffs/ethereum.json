@@ -175,13 +175,21 @@
   "evm.baseline": {
    "mark": "base",
    "value": "Osaka (Fusaka, Dec 3 2025)",
-   "note": "Mainnet activation 2025-12-03 21:49 UTC. Glamsterdam is not scheduled.",
+   "note": "Mainnet activation 2025-12-03 21:49 UTC. Glamsterdam has no mainnet date; its Hoodi testnet fork is set for 2026-12-15 19:12 UTC (epoch 143616).",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-11-30",
    "sources": [
     {
      "label": "EIP-7607",
      "url": "https://github.com/ethereum/EIPs/blob/e3e214423e3dcbbcfaf1186211ad02971eff98a8/EIPS/eip-7607.md"
+    },
+    {
+     "label": "eth-clients/hoodi README: Glamsterdam (Gloas epoch 143616, Amsterdam time 1797361944)",
+     "url": "https://github.com/eth-clients/hoodi/blob/615af5e5c734f1515f1ee1b9f935220bb2601b50/README.md#L35-L38"
+    },
+    {
+     "label": "ethereum/pm: ACDC #192 (2026-11-26)",
+     "url": "https://github.com/ethereum/pm/issues/2305"
     }
    ]
   },
@@ -453,5 +461,5 @@
    ]
   }
  },
- "as_of": "2026-11-23"
+ "as_of": "2026-11-30"
 }

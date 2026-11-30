@@ -136,9 +136,9 @@
   "evm.baseline": {
    "mark": "~",
    "value": "Prague + selected Osaka EIPs",
-   "note": "Prague at block 73,440,256; EIP-7823/7825/7883 in Madhugiri, CLZ in Lisovo. Latest fork: Uburu (block 96,787,900; state-sync change, no EVM change).",
+   "note": "Prague at block 73,440,256; EIP-7823/7825/7883 in Madhugiri, CLZ in Lisovo. Latest fork: Uburu (block 96,787,900; state-sync change, no EVM change). Next: Salvador at block 98,688,600 (~2026-12-08 14:00 UTC) on bor develop, an irregular state change that installs sweeper code at five blocked addresses; not yet in a stable bor release.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-11-30",
    "sources": [
     {
      "label": "bor mainnet chain config",
@@ -155,6 +155,14 @@
     {
      "label": "bor v2.11.0 release (Uburu hardfork @ 96,787,900)",
      "url": "https://github.com/0xPolygon/bor/releases/tag/v2.11.0"
+    },
+    {
+     "label": "bor develop mainnet config: SalvadorBlock 98,688,600",
+     "url": "https://github.com/0xPolygon/bor/blob/dc30d923b7cece852b032afc958f8707ba5ab14b/internal/cli/server/chains/mainnet.go#L51"
+    },
+    {
+     "label": "bor commit dc30d92: add and schedule the Salvador hardfork",
+     "url": "https://github.com/0xPolygon/bor/commit/dc30d923b7cece852b032afc958f8707ba5ab14b"
     }
    ]
   },
@@ -434,5 +442,5 @@
    ]
   }
  },
- "as_of": "2026-11-23"
+ "as_of": "2026-11-30"
 }
