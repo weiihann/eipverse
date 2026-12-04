@@ -330,7 +330,7 @@ test('Hyperliquid: HIP index links and pages; no status or dates are invented', 
 });
 
 test('Solana: SIMD frontmatter (id from simd field, ISO datetime created) and feature-gate tracker rows', async () => {
-  const { parseSimd, trackerGates, gateRow } = await import('../adapters/solana.js');
+  const { parseSimd, trackerGates, gateRow, sectionUpgrade, ACTIVATED_SECTION } = await import('../adapters/solana.js');
   const simd = parseSimd("---\nsimd: \"0506\"\ntitle: Upgrade secp256k1 to k256 (Agave-specific)\ntype: Core\nstatus: Withdrawn\ncreated: 2026-03-27\n---\n\n## Summary\n\nTransition the secp256k1 precompile implementation in the Agave validator client to the k256 crate.\n", 'proposals/0505-upgrade-agave-secp256k1-to-k256.md');
   assertRow(simd);
   assert.deepEqual([simd.id, simd.title, simd.status, simd.type, simd.dates], ['SIMD-0506', 'Upgrade secp256k1 to k256 (Agave-specific)', 'Withdrawn', 'SIMD · Core', [{ label: 'created', value: '2026-03-27' }]]);
@@ -353,10 +353,24 @@ test('Solana: SIMD frontmatter (id from simd field, ISO datetime created) and fe
   assert.deepEqual(gates[0].dates, [{ label: 'testnet epoch', value: '1081' }, { label: 'devnet epoch', value: '1218' }]);
   assert.deepEqual(gates[1].dates, []);
   assert.equal(gates[2].title, 'SIMD-0047: last restart slot sysvar/syscall');
-  assert.ok(gates.every((g) => g.type === 'network upgrade (feature gate)' && !g.dates.some((d) => /mainnet/i.test(d.label))), 'no mainnet activation date is invented');
-  // Pending gates stay in the upgrades view's "in progress" list; fully activated ones do not.
-  const [up] = upgradesByChain([{ chain: 'Solana', proposals: gates }]);
-  assert.deepEqual(up.undated.map((u) => u.row.status), ['Pending Mainnet Beta Activation', 'Pending Testnet Activation']);
+  assert.ok(gates.every((g) => g.type === 'feature gate' && !g.dates.some((d) => /mainnet/i.test(d.label))), 'no mainnet activation date is invented');
+  assert.equal(gates[0].target_upgrade, 'Pending Mainnet Beta Activation');
+  assert.equal(gates[2].target_upgrade, null);
+  // Pending tracker sections become the upgrade rows; individual gates stay proposals targeting them.
+  const counts = new Map();
+  for (const g of gates) if (g.status !== ACTIVATED_SECTION) counts.set(g.status, (counts.get(g.status) || 0) + 1);
+  const ups = [...counts].map(([section, n]) => sectionUpgrade(section, n));
+  ups.forEach(assertRow);
+  assert.equal(ups[0].type, 'network upgrade');
+  assert.equal(ups[0].target_upgrade, 'Pending Mainnet Beta Activation');
+  assert.ok(!ups.some((u) => u.dates.length), 'no mainnet activation date is invented for section upgrades');
+  const [up] = upgradesByChain([{ chain: 'Solana', proposals: [...gates, ...ups] }]);
+  assert.deepEqual(up.undated.map((u) => [u.row.status, u.proposals.map((p) => p.id)]), [
+    ['Pending Mainnet Beta Activation', ['Gate:RMsTKfD6hZnBhhNvgGBeKNrqCNkeoP3DYYxNtcuWtRg']],
+    ['Pending Testnet Activation', ['Gate:FEEXbxUuKobtrt1qNK5pjtzbPQhsppBTrNNG74xu4mai']],
+  ]);
+  assert.equal(up.latest, undefined);
+  assert.equal(up.next, undefined);
 });
 
 test('one chain list: market-cap order, Ethereum first, every adapter and diff column listed once', async () => {
