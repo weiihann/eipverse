@@ -406,6 +406,36 @@
      "url": "https://docs.arbitrum.io/how-arbitrum-works/bold/gentle-introduction"
     }
    ]
+  },
+  "ordering.mempool": {
+   "mark": "~",
+   "value": "No public mempool; Arbitrum One orders by priority fee (PGA)",
+   "note": "RPC nodes forward transactions to the sequencer, which holds them in a private in-memory queue. Arbitrum One runs Priority Gas Auctions: ordering rounds promote the queue into a priority queue keyed on priority fee, ties by arrival, with an anti-starvation boost. First-come first-serve is the default for a new Arbitrum chain.",
+   "kind": "doc",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "Arbitrum docs: Sequencer architecture and transaction flow @288996f",
+     "url": "https://github.com/OffchainLabs/arbitrum-docs/blob/288996f93563ee4a0f91cd7452bb854609417e43/content/docs/how-arbitrum-works/deep-dives/sequencer-transaction-flow.mdx#L47-L60"
+    }
+   ]
+  },
+  "rpc.block_tags": {
+   "mark": "~",
+   "value": "latest = sequencer soft confirmation; safe/finalized follow the parent chain",
+   "note": "safe: the batch containing the block is posted to the parent chain and in its safe block. finalized: the same for the parent chain's finalized block. At 2026-12-04 23:23 MYT: safe 2,801 blocks behind latest, finalized 4,405 behind.",
+   "kind": "doc",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "Arbitrum docs: Finality and chain reorganizations @288996f",
+     "url": "https://github.com/OffchainLabs/arbitrum-docs/blob/288996f93563ee4a0f91cd7452bb854609417e43/content/docs/how-arbitrum-works/reference/finality-and-reorgs.mdx#L23-L25"
+    },
+    {
+     "label": "Arbitrum One public RPC (https://arb1.arbitrum.io/rpc), eth_getBlockByNumber latest/safe/finalized, latest = block 530,143,969 @ 2026-12-04 23:23 MYT",
+     "url": "https://arb1.arbitrum.io/rpc"
+    }
+   ]
   }
  },
  "as_of": "2026-11-23"

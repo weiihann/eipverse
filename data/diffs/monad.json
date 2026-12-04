@@ -398,6 +398,36 @@
      "url": "https://docs.monad.xyz/developer-essentials/differences"
     }
    ]
+  },
+  "ordering.mempool": {
+   "mark": "~",
+   "value": "No global mempool; local mempools, forwarded to next leaders",
+   "note": "Each validator keeps a local mempool. RPC nodes forward a transaction to the next N upcoming leaders (N = 3 on mainnet) and resend if it is not included. The docs do not state the order a leader picks within its local mempool.",
+   "kind": "doc",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "Monad docs: Local Mempool",
+     "url": "https://docs.monad.xyz/monad-arch/consensus/local-mempool"
+    }
+   ]
+  },
+  "rpc.block_tags": {
+   "mark": "~",
+   "value": "latest = Proposed; safe = Voted; finalized = Finalized",
+   "note": "Monad maps the tags to its block states: latest is Proposed (speculative, no vote yet), safe is Voted (supermajority QC), finalized is Finalized (QC-squared). At 2026-12-04 23:23 MYT: safe 1 block behind latest, finalized 2 behind.",
+   "kind": "doc",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "Monad docs: JSON-RPC overview, block tags",
+     "url": "https://docs.monad.xyz/reference/json-rpc/overview#block-tags"
+    },
+    {
+     "label": "Monad public RPC (https://rpc.monad.xyz), eth_getBlockByNumber latest/safe/finalized, latest = block 127,898,872 @ 2026-12-04 23:23 MYT",
+     "url": "https://rpc.monad.xyz"
+    }
+   ]
   }
  },
  "as_of": "2026-11-23"

@@ -410,6 +410,36 @@
      "url": "https://github.com/ethereum-optimism/specs/blob/f4b6735ea4191a0aaae1ec610381904aecc74af9/specs/protocol/karst/overview.md"
     }
    ]
+  },
+  "ordering.mempool": {
+   "mark": "~",
+   "value": "No public mempool; sequencer orders by priority fee",
+   "note": "OP Stack chains have no public mempool; it is visible only to the sequencer, which executes transactions from it in priority fee order, highest first.",
+   "kind": "doc",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "OP docs: Differences from Ethereum (mempool rules)",
+     "url": "https://docs.optimism.io/op-stack/protocol/differences"
+    }
+   ]
+  },
+  "rpc.block_tags": {
+   "mark": "~",
+   "value": "latest = unsafe (sequencer); safe = data on Ethereum; finalized = Ethereum-finalized",
+   "note": "OP docs map soft finality to unsafe (latest), data posted to Ethereum to safe, and Ethereum finality of that data to finalized. At 2026-12-04 23:23 MYT: safe 11 blocks behind latest, finalized 580 behind.",
+   "kind": "doc",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "OP docs: Transaction finality",
+     "url": "https://docs.optimism.io/op-stack/transactions/transaction-finality"
+    },
+    {
+     "label": "OP Mainnet public RPC (https://mainnet.optimism.io), eth_getBlockByNumber latest/safe/finalized, latest = block 160,399,522 @ 2026-12-04 23:23 MYT",
+     "url": "https://mainnet.optimism.io"
+    }
+   ]
   }
  },
  "as_of": "2026-11-23"

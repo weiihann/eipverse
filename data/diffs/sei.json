@@ -393,6 +393,44 @@
      "url": "https://evm-rpc.sei-apis.com"
     }
    ]
+  },
+  "ordering.mempool": {
+   "mark": "~",
+   "value": "Prioritized mempool for proposals; gossip FIFO",
+   "note": "Sei-Tendermint keeps a priority queue that the block proposer uses to build a block, and gossips transactions to peers FIFO. The EVM priority hint is derived from the transaction's effective gas price. Sei docs say not to rely on reading pending transactions from the mempool.",
+   "kind": "code",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "sei-chain sei-tendermint mempool.go (v6.8.0)",
+     "url": "https://github.com/sei-protocol/sei-chain/blob/4d01ff302c3332c3bac35bbd9ddd2b052662199b/sei-tendermint/internal/mempool/mempool.go#L167-L170"
+    },
+    {
+     "label": "sei-chain app/prioritizer.go (v6.8.0)",
+     "url": "https://github.com/sei-protocol/sei-chain/blob/4d01ff302c3332c3bac35bbd9ddd2b052662199b/app/prioritizer.go#L124-L125"
+    },
+    {
+     "label": "Sei docs: Finality and block tags (pending state) @60e14cf",
+     "url": "https://github.com/sei-protocol/sei-docs/blob/60e14cfd66d8bb66314e9933c7d45c3e2ef27ea7/evm/evm-parity/finality.mdx#L71"
+    }
+   ]
+  },
+  "rpc.block_tags": {
+   "mark": "~",
+   "value": "latest, safe and finalized are the same block",
+   "note": "Sei docs: all three tags resolve to the same block, since a committed block is final. At 2026-12-04 23:23 MYT all three returned block 246,938,307.",
+   "kind": "doc",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "Sei docs: Finality and block tags @60e14cf",
+     "url": "https://github.com/sei-protocol/sei-docs/blob/60e14cfd66d8bb66314e9933c7d45c3e2ef27ea7/evm/evm-parity/finality.mdx#L20"
+    },
+    {
+     "label": "Sei EVM public RPC (https://evm-rpc.sei-apis.com), eth_getBlockByNumber latest/safe/finalized, latest = block 246,938,307 @ 2026-12-04 23:23 MYT",
+     "url": "https://evm-rpc.sei-apis.com"
+    }
+   ]
   }
  }
 }

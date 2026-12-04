@@ -459,6 +459,44 @@
      "url": "https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/"
     }
    ]
+  },
+  "ordering.mempool": {
+   "mark": "base",
+   "value": "Public gossip mempool; price, then first seen",
+   "note": "A valid transaction enters the receiving client's local mempool and is broadcast to peers. Block building takes transactions in price order (effective tip), breaking ties by first seen. Users can also send privately to block builders.",
+   "kind": "doc",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "ethereum.org: Proof-of-stake, how a transaction gets executed @38c3251",
+     "url": "https://github.com/ethereum/ethereum-org-website/blob/38c32517032bc8c92ac96bb508386d2eb0bc4d82/public/content/developers/docs/consensus-mechanisms/pos/index.md#L29"
+    },
+    {
+     "label": "geth core/txpool/txorder/ordering.go (v1.17.11)",
+     "url": "https://github.com/ethereum/go-ethereum/blob/8f1cb1550562e2066276b9b815af025758e03926/core/txpool/txorder/ordering.go#L63-L87"
+    },
+    {
+     "label": "ethereum.org: MEV (Flashbots private submission) @73cc03a",
+     "url": "https://github.com/ethereum/ethereum-org-website/blob/73cc03aea99f4a9536f31a0593eaf27b6d6ee157/public/content/developers/docs/mev/index.md#L37"
+    }
+   ]
+  },
+  "rpc.block_tags": {
+   "mark": "base",
+   "value": "latest, safe, finalized are distinct",
+   "note": "latest is the canonical head and may be reorged; safe is the latest block safe from reorgs under honest-majority and synchrony assumptions; finalized is crypto-economically secure. At 2026-12-04 23:23 MYT: safe 56 blocks behind latest, finalized 88 behind.",
+   "kind": "doc",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "execution-apis block.yaml: BlockTag definitions @32fae20",
+     "url": "https://github.com/ethereum/execution-apis/blob/32fae20be73cdecc8881559682f533ec371e17d3/src/schemas/block.yaml#L213-L222"
+    },
+    {
+     "label": "Ethereum public RPC (https://ethereum-rpc.publicnode.com), eth_getBlockByNumber latest/safe/finalized, latest = block 26,557,663 @ 2026-12-04 23:23 MYT",
+     "url": "https://ethereum-rpc.publicnode.com"
+    }
+   ]
   }
  },
  "as_of": "2026-11-30"

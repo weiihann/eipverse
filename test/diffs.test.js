@@ -43,3 +43,12 @@ test('validator rejects an unsourced or undated fact', () => {
   assert.ok(errs.some((e) => e.includes('no source')));
   assert.ok(errs.some((e) => e.includes('missing as_of')));
 });
+
+test('new dimensions: mempool & ordering and RPC block tags are grouped and sourced', () => {
+  const groups = new Set(diffs.groups.map(([g]) => g));
+  for (const [, g] of diffs.dimensions) assert.ok(groups.has(g), `group ${g} is listed`);
+  for (const id of ['ordering.mempool', 'rpc.block_tags']) assert.ok(DIMENSIONS.some(([d]) => d === id), `${id} defined`);
+  const filled = (id) => diffs.chains.filter((c) => id in c.facts).map((c) => c.id);
+  assert.equal(filled('rpc.block_tags').length, diffs.chains.length, 'every column has a block-tag fact');
+  assert.ok(!filled('ordering.mempool').includes('gnosis'), 'Gnosis ordering stays unverified: no canonical source found');
+});

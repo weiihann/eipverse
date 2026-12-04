@@ -475,6 +475,48 @@
      "url": "https://github.com/bnb-chain/bsc/blob/4bd1c73016e31038a0ce9fdadce24d19d7128e25/core/types/transaction.go#L48-L52"
     }
    ]
+  },
+  "ordering.mempool": {
+   "mark": "~",
+   "value": "Price-ordered pool; builder API for MEV bids",
+   "note": "Same geth-style ordering: price (effective tip), ties by first seen. BEP-322 (Enabled) defines a builder API that validators and MEV providers use to build and propose blocks. BEP-675, still Draft, says the overwhelming majority of BSC blocks are produced from builder bids.",
+   "kind": "doc",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "bsc miner/ordering.go (v1.8.2-hotfix)",
+     "url": "https://github.com/bnb-chain/bsc/blob/26d60afe34077c39b428c79a51f1e3b4dfb669d7/miner/ordering.go#L63-L87"
+    },
+    {
+     "label": "BEP-322 Builder API Specification (status: Enabled)",
+     "url": "https://github.com/bnb-chain/BEPs/blob/49c3369326be966d988cdd63801e858f45c3bacb/BEPs/BEP322.md#L40"
+    },
+    {
+     "label": "BEP-675 Builder-Proposed Block, motivation (status: Draft)",
+     "url": "https://github.com/bnb-chain/BEPs/blob/49c3369326be966d988cdd63801e858f45c3bacb/BEPs/BEP-675.md#L28"
+    }
+   ]
+  },
+  "rpc.block_tags": {
+   "mark": "~",
+   "value": "safe = justified block; finalized = fast-finality finalized",
+   "note": "PoSA: the safe tag returns the latest justified block and the finalized tag the finalized header; a block is finalized once it and its child are both justified (BEP-126). At 2026-12-04 23:23 MYT: safe 1 block behind latest, finalized 2 behind.",
+   "kind": "code",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "bsc core/blockchain_reader.go: CurrentFinalBlock and CurrentSafeBlock (v1.8.2-hotfix)",
+     "url": "https://github.com/bnb-chain/bsc/blob/26d60afe34077c39b428c79a51f1e3b4dfb669d7/core/blockchain_reader.go#L59-L91"
+    },
+    {
+     "label": "BEP-126 fast finality",
+     "url": "https://github.com/bnb-chain/BEPs/blob/49c3369326be966d988cdd63801e858f45c3bacb/BEPs/BEP126.md#L35"
+    },
+    {
+     "label": "BSC public RPC (https://bsc-rpc.publicnode.com), eth_getBlockByNumber latest/safe/finalized, latest = block 137,402,437 @ 2026-12-04 23:23 MYT",
+     "url": "https://bsc-rpc.publicnode.com"
+    }
+   ]
   }
  },
  "as_of": "2026-11-23"

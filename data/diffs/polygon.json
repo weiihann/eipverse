@@ -440,6 +440,40 @@
      "url": "https://github.com/0xPolygon/bor/blob/cefbcfd4078e7a6cdb8e7642bc26e3589e05e7ab/eth/backend.go#L516"
     }
    ]
+  },
+  "ordering.mempool": {
+   "mark": "~",
+   "value": "Public mempool, price then first-seen; optional private relay",
+   "note": "bor's miner orders transactions in profit-maximizing price order, ties by first seen. bor also ships a relay that can send private transactions and preconfirmations straight to block producers without broadcasting to the public mempool.",
+   "kind": "code",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "bor miner/ordering.go (v2.11.2)",
+     "url": "https://github.com/0xPolygon/bor/blob/a4afe5a9c854ef07ea383bfa0d4e4ca45c62d157/miner/ordering.go#L64-L88"
+    },
+    {
+     "label": "bor eth/relay README (v2.11.2)",
+     "url": "https://github.com/0xPolygon/bor/blob/a4afe5a9c854ef07ea383bfa0d4e4ca45c62d157/eth/relay/CLAUDE.md#L7"
+    }
+   ]
+  },
+  "rpc.block_tags": {
+   "mark": "~",
+   "value": "safe tag returns an error; finalized = Heimdall milestone or checkpoint",
+   "note": "bor resolves finalized from the whitelisted Heimdall milestone, else the checkpoint. The public RPC answered the safe tag with error -32000 \"safe block not found\". At 2026-12-04 23:23 MYT: finalized 1 block behind latest.",
+   "kind": "code",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "bor eth/api.go: getFinalizedBlockNumber (v2.11.2)",
+     "url": "https://github.com/0xPolygon/bor/blob/a4afe5a9c854ef07ea383bfa0d4e4ca45c62d157/eth/api.go#L56-L78"
+    },
+    {
+     "label": "Polygon PoS public RPC (https://polygon-bor-rpc.publicnode.com), eth_getBlockByNumber latest/safe/finalized, latest = block 98,461,552 @ 2026-12-04 23:23 MYT",
+     "url": "https://polygon-bor-rpc.publicnode.com"
+    }
+   ]
   }
  },
  "as_of": "2026-11-30"

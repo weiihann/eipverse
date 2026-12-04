@@ -409,6 +409,40 @@
      "url": "https://github.com/tempoxyz/tempo/blob/03a851ce01e3489288ed50d78847e08a7a46d480/crates/primitives/src/transaction/envelope.rs#L48-L67"
     }
    ]
+  },
+  "ordering.mempool": {
+   "mark": "~",
+   "value": "Pool ordered by effective coinbase tip",
+   "note": "Tempo's transaction pool orders by effective coinbase tip. Consensus is Simplex BFT among a permissioned validator set, with VRF proposer selection. The docs do not state whether pending transactions are gossiped.",
+   "kind": "code",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "tempo transaction-pool ordering.rs (tempo/v1.19.1)",
+     "url": "https://github.com/tempoxyz/tempo/blob/a9d67483a4c21c39cd84d019a45c877ba792c8e2/crates/transaction-pool/src/ordering.rs#L6"
+    },
+    {
+     "label": "Tempo docs: Consensus and finality (Simplex BFT)",
+     "url": "https://tempo.com/developers/docs/protocol/blockspace/consensus"
+    }
+   ]
+  },
+  "rpc.block_tags": {
+   "mark": "~",
+   "value": "finalized = latest at the read; finalized blocks cannot be reverted",
+   "note": "Tempo docs: once a block is finalized it cannot be reverted, and finalized blocks are queried with the finalized tag. At 2026-12-04 23:23 MYT latest, safe and finalized all returned block 52,215,350. No Tempo doc found that defines the safe tag.",
+   "kind": "doc",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "Tempo docs: Consensus and finality (Simplex BFT)",
+     "url": "https://tempo.com/developers/docs/protocol/blockspace/consensus"
+    },
+    {
+     "label": "Tempo public RPC (https://rpc.tempo.xyz), eth_getBlockByNumber latest/safe/finalized, latest = block 52,215,350 @ 2026-12-04 23:23 MYT",
+     "url": "https://rpc.tempo.xyz"
+    }
+   ]
   }
  },
  "as_of": "2026-11-30"

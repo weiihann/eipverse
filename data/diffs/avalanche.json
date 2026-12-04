@@ -405,6 +405,40 @@
      "url": "https://github.com/ava-labs/avalanchego/blob/446915a29debcf35a67e026b1e187b4d74e0ecbc/vms/evm/imp/cchain/cparams/config.go#L53-L54"
     }
    ]
+  },
+  "ordering.mempool": {
+   "mark": "~",
+   "value": "P2P gossip mempool; highest effective tip, then first seen",
+   "note": "txgossip is SAE's mempool and exchanges transactions over AvalancheGo's p2p gossip. TransactionsByPriority yields pending transactions by highest effective gas tip, then first seen, then sender address, keeping each sender in nonce order.",
+   "kind": "code",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "avalanchego vms/evm/txgossip/README.md",
+     "url": "https://github.com/ava-labs/avalanchego/blob/6a38cfc220d22754ac3b2503d988c7a206ae5a5c/vms/evm/txgossip/README.md#L3"
+    },
+    {
+     "label": "avalanchego vms/evm/txgossip/priority.go",
+     "url": "https://github.com/ava-labs/avalanchego/blob/6a38cfc220d22754ac3b2503d988c7a206ae5a5c/vms/evm/txgossip/priority.go#L23-L25"
+    }
+   ]
+  },
+  "rpc.block_tags": {
+   "mark": "~",
+   "value": "latest = last executed; safe = finalized = last settled",
+   "note": "Under continuous execution (ACP-194), the RPC maps latest to the execution frontier and both safe and finalized to the settlement frontier. At 2026-12-04 23:23 MYT: safe and finalized both 8 blocks behind latest.",
+   "kind": "code",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "avalanchego vms/evm/blocks/access.go: RPC block tag mapping",
+     "url": "https://github.com/ava-labs/avalanchego/blob/6a38cfc220d22754ac3b2503d988c7a206ae5a5c/vms/evm/blocks/access.go#L97-L103"
+    },
+    {
+     "label": "Avalanche C-Chain public RPC (https://api.avax.network/ext/bc/C/rpc), eth_getBlockByNumber latest/safe/finalized, latest = block 102,198,248 @ 2026-12-04 23:23 MYT",
+     "url": "https://api.avax.network/ext/bc/C/rpc"
+    }
+   ]
   }
  },
  "as_of": "2026-11-23"

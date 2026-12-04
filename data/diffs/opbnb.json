@@ -413,6 +413,40 @@
      "url": "https://github.com/bnb-chain/op-geth/blob/9ee47798d0a675a4ecf1740a38eed9b235ad1123/core/state_transition.go#L254"
     }
    ]
+  },
+  "ordering.mempool": {
+   "mark": "~",
+   "value": "Sequencer-operated ordering; price-ordered pool",
+   "note": "opBNB FAQ: the opBNB team operates the sequencer, which orders transactions. The op-geth miner orders pooled transactions by price, ties by first seen. No opBNB source found on whether pending transactions are gossiped.",
+   "kind": "code",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "BNB docs source: opBNB protocol FAQs (sequencer ordering)",
+     "url": "https://github.com/bnb-chain/bnb-chain.github.io/blob/868cb623ca889ea46f4f76d5f8ee3b97d4c29caf/docs/bnb-opbnb/faq/protocol-faqs.md#L74-L77"
+    },
+    {
+     "label": "bnb-chain/op-geth miner/ordering.go (v0.5.11)",
+     "url": "https://github.com/bnb-chain/op-geth/blob/9ee47798d0a675a4ecf1740a38eed9b235ad1123/miner/ordering.go#L63-L87"
+    }
+   ]
+  },
+  "rpc.block_tags": {
+   "mark": "~",
+   "value": "latest = latest unsafe block; finalized = batch in a finalized BSC block",
+   "note": "opBNB FAQ: latest is the latest unsafe block; finalized means the L2 block is committed to BSC and that BSC block is finalized. At 2026-12-04 23:23 MYT: safe 120 blocks behind latest, finalized 132 behind.",
+   "kind": "doc",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "BNB docs source: opBNB protocol FAQs (finalized block height)",
+     "url": "https://github.com/bnb-chain/bnb-chain.github.io/blob/868cb623ca889ea46f4f76d5f8ee3b97d4c29caf/docs/bnb-opbnb/faq/protocol-faqs.md#L116-L117"
+    },
+    {
+     "label": "opBNB public RPC (https://opbnb-rpc.publicnode.com), eth_getBlockByNumber latest/safe/finalized, latest = block 213,123,547 @ 2026-12-04 23:23 MYT",
+     "url": "https://opbnb-rpc.publicnode.com"
+    }
+   ]
   }
  },
  "as_of": "2026-11-23"

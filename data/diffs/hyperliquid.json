@@ -284,6 +284,32 @@
      "url": "https://rpc.hyperliquid.xyz/evm"
     }
    ]
+  },
+  "ordering.mempool": {
+   "mark": "~",
+   "value": "Two onchain mempools, one per block type",
+   "note": "The HyperEVM mempool is onchain state, split into two independent mempools that feed small blocks (1 s) and large blocks (1 min). It accepts only the next 8 nonces per address and prunes transactions older than 1 day. The docs do not state the order within a mempool.",
+   "kind": "doc",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "Hyperliquid docs: Dual-block architecture",
+     "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/dual-block-architecture"
+    }
+   ]
+  },
+  "rpc.block_tags": {
+   "mark": "~",
+   "value": "All three tags returned the same block",
+   "note": "At 2026-12-04 23:23 MYT latest, safe and finalized all returned block 53,009,761. No Hyperliquid doc found that defines the safe and finalized tags.",
+   "kind": "observed",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "HyperEVM public RPC (https://rpc.hyperliquid.xyz/evm), eth_getBlockByNumber latest/safe/finalized, latest = block 53,009,761 @ 2026-12-04 23:23 MYT",
+     "url": "https://rpc.hyperliquid.xyz/evm"
+    }
+   ]
   }
  }
 }

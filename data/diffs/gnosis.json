@@ -430,6 +430,19 @@
      "url": "https://github.com/gnosischain/specs/blob/045d46d6db96a39b4d91485f9783474c13546ac9/network-upgrades/pectra.md#L18"
     }
    ]
+  },
+  "rpc.block_tags": {
+   "mark": "~",
+   "value": "At the read: safe = latest; finalized 31 blocks behind",
+   "note": "At 2026-12-04 23:23 MYT safe returned the same block as latest and finalized was 31 blocks behind. No Gnosis spec found that defines the safe and finalized tags.",
+   "kind": "observed",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "Gnosis public RPC (https://rpc.gnosischain.com), eth_getBlockByNumber latest/safe/finalized, latest = block 49,616,818 @ 2026-12-04 23:23 MYT",
+     "url": "https://rpc.gnosischain.com"
+    }
+   ]
   }
  },
  "as_of": "2026-11-23"

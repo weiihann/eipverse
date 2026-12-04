@@ -408,6 +408,40 @@
      "url": "https://github.com/bluealloy/revm/blob/61eb0f231227db0a89f9cd2cd976cc372b6e94d1/crates/primitives/src/eip170.rs#L8"
     }
    ]
+  },
+  "ordering.mempool": {
+   "mark": "~",
+   "value": "No public p2p mempool; priority-fee order, pool snapshot at build start",
+   "note": "Base nodes do not gossip pending transactions; non-sequencer nodes forward them to the sequencer. Blocks order transactions by priority fee. The builder snapshots the pool when a block starts building, so later arrivals wait for the next block.",
+   "kind": "doc",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "Base docs: Transaction Ordering",
+     "url": "https://docs.base.org/specifications/transactions/transaction-ordering"
+    },
+    {
+     "label": "base/base txpool ordering.rs (v1.5.6)",
+     "url": "https://github.com/base/base/blob/e2e11d0e0effdf5fd75176bd95fbe5af764760b2/crates/execution/txpool/src/ordering.rs#L1-L5"
+    }
+   ]
+  },
+  "rpc.block_tags": {
+   "mark": "~",
+   "value": "Three stages: L2 inclusion, batch on Ethereum, Ethereum finality",
+   "note": "Base docs describe finality in three stages: L2 block inclusion (~200 ms), batch posted to Ethereum (~2 min), and that Ethereum block finalized (~20 min). At 2026-12-04 23:23 MYT: safe 156 blocks behind latest, finalized 5,400 behind.",
+   "kind": "doc",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "label": "Base docs: Transaction finality",
+     "url": "https://docs.base.org/specifications/transactions/transaction-finality"
+    },
+    {
+     "label": "Base public RPC (https://mainnet.base.org), eth_getBlockByNumber latest/safe/finalized, latest = block 66,037,236 @ 2026-12-04 23:23 MYT",
+     "url": "https://mainnet.base.org"
+    }
+   ]
   }
  },
  "as_of": "2026-11-23"
