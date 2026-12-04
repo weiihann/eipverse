@@ -65,7 +65,7 @@ const shortTarget = (s) => forkName(s.split('; ')[0]).replace(/ \((Scheduled|Con
 // ---------- state <-> URL ----------
 const VIEWS = ['proposals', 'updates', 'layers', 'diff', 'upgrades', 'sources'];
 const VIEW_ALIAS = { changes: 'updates' };
-const DEFAULTS = { view: 'proposals', scope: 'active', kind: 'protocol', chain: '', tag: '', sub: '', status: '', fork: '', q: '', id: '', dg: '', dq: '', cell: '', c: '' };
+const DEFAULTS = { view: 'proposals', scope: 'active', kind: 'protocol', chain: '', tag: '', sub: '', status: '', fork: '', q: '', id: '', dg: '', dq: '', cell: '', c: '', dim: '' };
 const state = { ...DEFAULTS };
 function readUrl() {
   const p = new URLSearchParams(location.search);
@@ -247,7 +247,7 @@ function renderFilters() {
     state.tag && ['tag', esc(layerName(state.tag))], state.tag && state.sub && ['sub', esc(subLabel(state.tag, state.sub))],
     state.status && ['status', esc(state.status)], state.scope === 'all' && ['scope', 'Incl. historical'], state.q && ['q', `“${esc(state.q)}”`],
   ].filter(Boolean);
-  const isDefault = Object.keys(DEFAULTS).every((k) => ['view', 'id', 'dg', 'dq', 'cell'].includes(k) || state[k] === DEFAULTS[k]);
+  const isDefault = Object.keys(DEFAULTS).every((k) => ['view', 'id', 'dg', 'dq', 'cell', 'dim'].includes(k) || state[k] === DEFAULTS[k]);
   const kindWord = state.kind === 'protocol' ? 'protocol proposals' : state.kind === 'app standard' ? 'app standards' : 'proposals';
   $('summary').innerHTML = `<span class="count"><b data-shown="${shown.length}">${fmtN(shown.length)}</b> ${kindWord}${state.scope === 'active' && !state.status ? ', active &amp; upcoming' : ''}<span class="of"> of ${fmtN(ALL.length)}</span></span>`
     + active.map(([k, l, v]) => `<button class="fpill" data-clear="${k}"${v ? ` data-v="${esc(v)}"` : ''} aria-label="Remove filter">${l}${icon.x}</button>`).join('')
@@ -494,7 +494,8 @@ function renderDiff() {
     lastG = g;
     const rs = rowState(cols.map((c) => c.facts[id]));
     const tag = rs === 'same' ? '<span class="r-tag">same</span>' : '';
-    return head + `<tr class="d-lab r-${rs}"><th colspan="${n}">${esc(label)}${tag}</th></tr><tr class="r-${rs}"><th class="d-dim" title="${esc(id)}">${esc(label)}${tag}</th>${cols.map((c) => {
+    const lab = `<button class="d-lab-b" data-dim="${esc(id)}" title="Open ${esc(label)}: what it means and every chain">${esc(label)}</button>${tag}`;
+    return head + `<tr class="d-lab r-${rs}"><th colspan="${n}">${lab}</th></tr><tr class="r-${rs}"><th class="d-dim" title="${esc(id)}">${lab}</th>${cols.map((c) => {
       const f = c.facts[id];
       const key = `${c.id}|${id}`;
       if (!f) return `<td class="t-blank"><button class="d-cell blank" data-cell="${esc(key)}" title="${esc(c.label)}: unverified, no spec, code or RPC read states this yet"><span class="mk mk-none">·</span><span class="d-v">unverified</span></button></td>`;
@@ -506,11 +507,54 @@ function renderDiff() {
   $('difft').innerHTML = `<thead><tr><th class="d-corner">Dimension</th>${cols.map((c) => `<th style="--c:${cc(c.chain)}"><span class="d-ch">${logo(c.chain)}<span><b>${esc(c.label)}</b><small>${esc(c.role)}</small></span></span></th>`).join('')}</tr></thead>
     <tbody>${body || `<tr><td class="d-load" colspan="${cols.length + 1}">No dimension matches these filters.</td></tr>`}</tbody>`;
   for (const b of $('difft').querySelectorAll('[data-cell]')) b.onclick = () => set({ cell: b.dataset.cell });
+  for (const b of $('difft').querySelectorAll('[data-dim]')) b.onclick = () => set({ dim: b.dataset.dim, cell: '' });
 }
 
 function srcList(sources) {
   return `<ul class="srcs">${sources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)} ${icon.ext}</a></li>`).join('')}</ul>`;
 }
+const KIND = { observed: 'observed on a live public RPC', code: 'client code, pinned to a commit', spec: 'specification', doc: 'documentation / specification' };
+
+function stepDim(n) {
+  const ids = DIFF.dimensions.map(([id]) => id);
+  set({ dim: ids[Math.max(0, Math.min(ids.length - 1, ids.indexOf(state.dim) + n))] });
+}
+
+function renderDimDrawer() {
+  const d = $('drawer');
+  if (!DIFF) return;
+  const ids = DIFF.dimensions.map(([id]) => id);
+  const i = ids.indexOf(state.dim);
+  const meta = DIFF.dimensions[i];
+  if (!meta) return set({ dim: '' });
+  const [id, g, label] = meta;
+  const info = DIFF.info?.[id] || [];
+  const chains = DIFF.chains;
+  const filled = chains.filter((c) => c.facts[id]).length;
+  d.innerHTML = `<div class="dh"><span class="rid"><span class="rid-t">${esc(label)}</span></span><span class="sp"></span><span class="pos">${i + 1} / ${ids.length}</span>
+    <button class="icon-btn" data-step="-1" aria-label="Previous dimension (k)" title="Previous dimension (k / ↑)">${icon.up}</button><button class="icon-btn" data-step="1" aria-label="Next dimension (j)" title="Next dimension (j / ↓)">${icon.down}</button>
+    <button class="icon-btn" data-close aria-label="Close (Esc)" title="Close (Esc)">${icon.x}</button></div>
+  <div class="db">
+    <div class="label">${esc(DIFF.groups.find(([x]) => x === g)[1])}</div>
+    ${info[0] ? `<div><div class="label">What it measures</div><p class="abs">${esc(info[0])}</p></div>` : ''}
+    ${info[1] ? `<div><div class="label">Why chains differ</div><p class="abs">${esc(info[1])}</p></div>` : ''}
+    <div><div class="label">By chain · ${filled} of ${chains.length} sourced${filled < chains.length ? `, ${chains.length - filled} unverified` : ''}</div>
+    <ul class="dim-chains">${chains.map((c) => {
+      const f = c.facts[id];
+      const head = `<div class="dc-h">${logo(c.chain)}<b>${esc(c.label)}</b>${f ? markPill(f.mark) : '<span class="mk mk-none">·</span>'}</div>`;
+      if (!f) return `<li class="dc blank">${head}<p class="dc-v none">unverified</p></li>`;
+      return `<li class="dc">${head}<p class="dc-v">${esc(f.value)}${f.kind === 'observed' ? ' <span class="obs">obs</span>' : ''}</p>
+        <p class="dc-n">${esc(f.note)}</p>
+        ${f.items ? `<ul class="items">${f.items.map((it) => `<li><div class="it-h"><b>${esc(it.name)}</b>${it.status ? `<span class="it-s">${esc(it.status)}</span>` : ''}</div>${it.note ? `<p>${esc(it.note)}</p>` : ''}<div class="it-src">${it.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)} ${icon.ext}</a>`).join('')}</div></li>`).join('')}</ul>` : ''}
+        <div class="dc-src">${srcList(f.sources)}<span class="dc-meta">${esc(KIND[f.kind] || f.kind)} · as of ${esc(f.as_of)}</span></div></li>`;
+    }).join('')}</ul></div>
+    <div class="hint">Esc closes · j / k or ↑ / ↓ step through dimensions</div>
+  </div>`;
+  d.querySelector('[data-close]').onclick = () => set({ dim: '' });
+  for (const b of d.querySelectorAll('[data-step]')) b.onclick = () => stepDim(+b.dataset.step);
+  d.classList.add('open'); d.setAttribute('aria-hidden', 'false'); $('scrim').hidden = false;
+}
+
 function renderDiffDrawer() {
   const d = $('drawer');
   if (!DIFF) return;
@@ -525,7 +569,7 @@ function renderDiffDrawer() {
   const f = c.facts[dim], eth = diffCol('ethereum').facts[dim];
   const i = shownCells.indexOf(state.cell);
   d.innerHTML = bar(`${logo(c.chain)}<span class="rid-t">${esc(c.label)} · ${esc(meta[2])}</span>`, i >= 0 ? `<span class="pos">${i + 1} / ${shownCells.length}</span>` : '') + `<div class="db">
-    <div class="label">${esc(DIFF.groups.find(([g]) => g === meta[1])[1])} › ${esc(meta[2])}</div>
+    <div class="label">${esc(DIFF.groups.find(([g]) => g === meta[1])[1])} › <button class="link" data-dim="${esc(dim)}">${esc(meta[2])}</button></div>
     ${f ? `<h2>${markPill(f.mark)} ${esc(f.value)}</h2>
       <p class="abs">${esc(f.note)}</p>
       <dl class="kv">
@@ -541,6 +585,7 @@ function renderDiffDrawer() {
       ${eth ? `<dl class="kv"><dt>Ethereum</dt><dd><button class="link" data-goto-cell="ethereum|${esc(dim)}">${esc(eth.value)}</button></dd></dl>` : ''}`}
     <div class="hint">Esc closes · j / k or ↑ / ↓ step through filled cells</div></div>`;
   for (const b of d.querySelectorAll('[data-goto-cell]')) b.onclick = () => set({ cell: b.dataset.gotoCell });
+  for (const b of d.querySelectorAll('[data-dim]')) b.onclick = () => set({ dim: b.dataset.dim, cell: '' });
   open(); close();
 }
 function stepCell(n) {
@@ -593,6 +638,7 @@ function renderDrawer() {
   for (const b of d.querySelectorAll('[data-goto]')) b.onclick = () => set({ id: b.dataset.goto });
 }
 function step(n) {
+  if (state.view === 'diff' && state.dim) return stepDim(n);
   if (state.cell) return stepCell(n);
   if (!shownList.length) return;
   const i = shownList.findIndex((r) => r._key === state.id);
@@ -601,19 +647,19 @@ function step(n) {
   set({ id: next._key });
   document.querySelector(`[data-key="${CSS.escape(next._key)}"]`)?.scrollIntoView({ block: 'nearest' });
 }
-$('scrim').onclick = () => set({ id: '', cell: '' });
+$('scrim').onclick = () => set({ id: '', cell: '', dim: '' });
 document.addEventListener('keydown', (e) => {
   const typing = /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName || '');
   if (e.key === '/' && !typing) { e.preventDefault(); const box = state.view === 'diff' ? dq : q; box.focus(); box.select(); return; }
   if (e.key === 'Escape') {
     if (openPop) return closePop();
-    if (state.id || state.cell) return set({ id: '', cell: '' });
+    if (state.id || state.cell || state.dim) return set({ id: '', cell: '', dim: '' });
     if (document.activeElement === q) { q.value = ''; q.blur(); return set({ q: '' }); }
     if (document.activeElement === dq) { dq.value = ''; dq.blur(); return set({ dq: '' }); }
   }
   if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (['j', 'ArrowDown'].includes(e.key) && (state.id || state.cell || e.key === 'j')) { e.preventDefault(); step(1); }
-  if (['k', 'ArrowUp'].includes(e.key) && (state.id || state.cell || e.key === 'k')) { e.preventDefault(); step(-1); }
+  if (['j', 'ArrowDown'].includes(e.key) && (state.id || state.cell || state.dim || e.key === 'j')) { e.preventDefault(); step(1); }
+  if (['k', 'ArrowUp'].includes(e.key) && (state.id || state.cell || state.dim || e.key === 'k')) { e.preventDefault(); step(-1); }
 });
 
 // ---------- render ----------
@@ -632,7 +678,7 @@ function render() {
   if (state.view === 'upgrades') { renderUpgrades(); shownList = []; }
   if (state.view === 'sources') { renderSources(); shownList = []; }
   if (state.view === 'diff') { renderDiff(); shownList = []; }
-  if (state.cell && state.view === 'diff') renderDiffDrawer(); else renderDrawer();
+  if (state.view === 'diff' && state.dim) renderDimDrawer(); else if (state.cell && state.view === 'diff') renderDiffDrawer(); else renderDrawer();
 }
 
 renderTheme();

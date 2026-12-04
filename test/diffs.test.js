@@ -52,3 +52,12 @@ test('new dimensions: mempool & ordering and RPC block tags are grouped and sour
   assert.equal(filled('rpc.block_tags').length, diffs.chains.length, 'every column has a block-tag fact');
   assert.ok(!filled('ordering.mempool').includes('gnosis'), 'Gnosis ordering stays unverified: no canonical source found');
 });
+
+test('every dimension has a drill-down blurb: what it measures and why chains differ', () => {
+  for (const [id] of DIMENSIONS) {
+    const info = diffs.info?.[id];
+    assert.ok(Array.isArray(info) && info.length === 2, `${id} has info`);
+    for (const t of info) assert.ok(typeof t === 'string' && t.trim().length > 0, `${id} blurb is written`);
+  }
+  for (const id of Object.keys(diffs.info)) assert.ok(DIMENSIONS.some(([d]) => d === id), `info for unknown dimension ${id}`);
+});
