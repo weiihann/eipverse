@@ -106,6 +106,9 @@ const SOURCE_LABELS = [
   [/rest\.sei-apis\.com\/cosmos\/gov\/v1beta1\/proposals\/\d+/, 'On-chain proposal (Sei)'],
   [/rest\.sei-apis\.com\/cosmos\/gov/, 'Sei governance'],
   [/rest\.sei-apis\.com\/cosmos\/upgrade/, 'Sei upgrade module'],
+  [/github\.com\/solana-foundation\/solana-improvement-documents/, 'SIMDs repo'],
+  [/github\.com\/anza-xyz\/agave\/wiki\/Feature-Gate-Tracker-Schedule/i, 'Feature gate tracker'],
+  [/raw\.githubusercontent\.com\/wiki\/anza-xyz\/agave\/feature-gate-tracker-schedule\.json/, 'Feature gate tracker'],
 ];
 export function sourceLabel(url = '') {
   for (const [re, label] of SOURCE_LABELS) if (re.test(url)) return label;

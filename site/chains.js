@@ -23,4 +23,7 @@ export const CHAINS = [
   { name: 'Monad', short: 'Monad', c: '#A855F7', logo: 'monad', diff: ['monad'] },
   { name: 'Base', short: 'Base', c: '#0052FF', logo: 'base', diff: ['base'] },
   { name: 'Tempo', short: 'Tempo', c: '#38BDF8', logo: 'tempo', themed: true, diff: ['tempo'] },
+  // Solana is not EVM: proposals (SIMDs) and feature-gate upgrades only, no chain-diff column. Last because the
+  // market-cap ordering above was fixed before Solana was added.
+  { name: 'Solana', short: 'Solana', c: '#9945FF', logo: 'solana', diff: [], nonEvm: true },
 ];

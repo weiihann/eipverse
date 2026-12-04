@@ -67,8 +67,8 @@ test('_headers allows cross-origin reads of static assets', async () => {
 
 test('index.html has a noscript summary and points at llms.txt and data.json', async () => {
   const html = await readFile(new URL('site/index.html', root), 'utf8');
-  assert.match(html, /<title>eipverse · improvement proposals across EVM chains<\/title>/);
-  assert.match(html, /<meta name="description" content="Improvement proposals across EVM chains, side by side, tagged by protocol layer and read from each chain's canonical sources.">/);
+  assert.match(html, /<title>eipverse · improvement proposals across EVM chains and Solana<\/title>/);
+  assert.match(html, /<meta name="description" content="Improvement proposals across EVM chains and Solana, side by side, tagged by protocol layer and read from each chain's canonical sources.">/);
   const noscript = html.match(/<noscript>\s*<p>([\s\S]*?)<\/p>\s*<\/noscript>/);
   assert.ok(noscript, 'expected a noscript paragraph');
   assert.match(html, /<button data-view="updates">Updates<\/button>/);
@@ -100,7 +100,7 @@ test('orderedChains follows site/chains.js and appends unknown chains', () => {
 test('renderLlmsTxt follows the llms.txt convention and describes the real schema', () => {
   const text = renderLlmsTxt(fixture);
   assert.match(text, /^# eipverse\n/);
-  assert.match(text, /^> Improvement proposals across EVM chains/m);
+  assert.match(text, /^> Improvement proposals across EVM chains and Solana \(not EVM\)/m);
   assert.match(text, /rebuilt daily from the canonical sources/);
   assert.match(text, /2026-11-28T00:00:00.000Z/);
   assert.match(text, /all 2 chains and 10 proposals/);

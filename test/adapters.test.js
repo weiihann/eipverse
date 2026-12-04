@@ -329,6 +329,36 @@ test('Hyperliquid: HIP index links and pages; no status or dates are invented', 
   assert.deepEqual([r.id, r.status, r.dates, r.abstract], ['HIP-1', null, [], 'HIP-1 is a capped supply fungible token standard.']);
 });
 
+test('Solana: SIMD frontmatter (id from simd field, ISO datetime created) and feature-gate tracker rows', async () => {
+  const { parseSimd, trackerGates, gateRow } = await import('../adapters/solana.js');
+  const simd = parseSimd("---\nsimd: \"0506\"\ntitle: Upgrade secp256k1 to k256 (Agave-specific)\ntype: Core\nstatus: Withdrawn\ncreated: 2026-03-27\n---\n\n## Summary\n\nTransition the secp256k1 precompile implementation in the Agave validator client to the k256 crate.\n", 'proposals/0505-upgrade-agave-secp256k1-to-k256.md');
+  assertRow(simd);
+  assert.deepEqual([simd.id, simd.title, simd.status, simd.type, simd.dates], ['SIMD-0506', 'Upgrade secp256k1 to k256 (Agave-specific)', 'Withdrawn', 'SIMD · Core', [{ label: 'created', value: '2026-03-27' }]]);
+  assert.match(simd.abstract, /k256 crate/);
+  const dt = parseSimd("---\nsimd: '0166'\ntitle: SBPF Dynamic stack frames\nstatus: Activated\ncreated: 2024-08-19T00:00:00.000Z\n---\n", 'proposals/0166-dynamic-stack-frames.md');
+  assert.equal(dt.dates[0].value, '2024-08-19');
+  const tracker = {
+    'Pending Mainnet Beta Activation': [{ Title: 'SIMD-0599: Remove inactive stakes from stake delegations', 'Feature ID': 'RMsTKfD6hZnBhhNvgGBeKNrqCNkeoP3DYYxNtcuWtRg', SIMDs: ['0599'], 'Testnet Epoch': 1081, 'Devnet Epoch': 1218, 'Min Agave Versions': ['v4.4.0-beta.0'], 'Min FD Versions': ['v26.10.0'], Description: null }],
+    'Pending Testnet Activation': [{ Title: 'SIMD-0290: Relax block constraint requiring valid fee-payer', 'Feature ID': 'FEEXbxUuKobtrt1qNK5pjtzbPQhsppBTrNNG74xu4mai', SIMDs: ['0290'], 'Testnet Epoch': '', 'Devnet Epoch': null, 'Min Agave Versions': ['v4.5.0-beta.0'], 'Min FD Versions': [''] }],
+    'Fully Activated': [{ Title: 'SIMD-0047: last restart slot sysvar/syscallFeature Gate: ', 'Feature ID': 'HooKD5NC9QNxk25QuzCssB8ecrEzGt6eXEPBUxWp1LaR', SIMDs: [''], 'Testnet Epoch': 670, 'Devnet Epoch': 726, 'Min Agave Versions': [''], 'Min FD Versions': [''] }],
+  };
+  const gates = trackerGates(tracker).map(gateRow);
+  gates.forEach(assertRow);
+  assert.deepEqual(gates.map((g) => [g.id, g.status]), [
+    ['Gate:RMsTKfD6hZnBhhNvgGBeKNrqCNkeoP3DYYxNtcuWtRg', 'Pending Mainnet Beta Activation'],
+    ['Gate:FEEXbxUuKobtrt1qNK5pjtzbPQhsppBTrNNG74xu4mai', 'Pending Testnet Activation'],
+    ['Gate:HooKD5NC9QNxk25QuzCssB8ecrEzGt6eXEPBUxWp1LaR', 'Fully Activated'],
+  ]);
+  assert.equal(gates[0].abstract, 'Minimum client versions: Agave v4.4.0-beta.0, Firedancer v26.10.0.');
+  assert.deepEqual(gates[0].dates, [{ label: 'testnet epoch', value: '1081' }, { label: 'devnet epoch', value: '1218' }]);
+  assert.deepEqual(gates[1].dates, []);
+  assert.equal(gates[2].title, 'SIMD-0047: last restart slot sysvar/syscall');
+  assert.ok(gates.every((g) => g.type === 'network upgrade (feature gate)' && !g.dates.some((d) => /mainnet/i.test(d.label))), 'no mainnet activation date is invented');
+  // Pending gates stay in the upgrades view's "in progress" list; fully activated ones do not.
+  const [up] = upgradesByChain([{ chain: 'Solana', proposals: gates }]);
+  assert.deepEqual(up.undated.map((u) => u.row.status), ['Pending Mainnet Beta Activation', 'Pending Testnet Activation']);
+});
+
 test('one chain list: market-cap order, Ethereum first, every adapter and diff column listed once', async () => {
   const { CHAINS } = await import('../site/chains.js');
   const { COLUMNS } = await import('../lib/diffs.js');

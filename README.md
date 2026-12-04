@@ -1,6 +1,6 @@
 # <img src="site/favicon.svg" width="36" height="36" alt="eipverse"> eipverse
 
-Track how each EVM chain evolves side by side.
+Track how each EVM chain, and Solana, evolves side by side.
 
 [eipverse.com](https://eipverse.com) is a static page of improvement proposals and network upgrades, read from each chain's own sources.
 
@@ -10,7 +10,7 @@ The Updates tab and [feed.xml](https://eipverse.com/feed.xml) list what changed 
 
 ## Chains
 
-Twelve chains, in the same order as the site (`site/chains.js`).
+Thirteen chains, in the same order as the site (`site/chains.js`).
 
 | Chain | Sources |
 | --- | --- |
@@ -26,6 +26,7 @@ Twelve chains, in the same order as the site (`site/chains.js`).
 | Monad | [MIPs](https://github.com/monad-crypto/MIPs/tree/main/MIPs), [MRCs](https://github.com/monad-crypto/MIPs/tree/main/MRCs), [monad-bft](https://github.com/category-labs/monad-bft/blob/master/monad-chain-config/src/lib.rs) |
 | Base | [Chain config](https://github.com/base/base/blob/main/crates/common/chains/src/config.rs), [blog](https://www.base.org/blog/rss.xml) |
 | Tempo | [TIPs](https://github.com/tempoxyz/tempo/tree/main/tips), [genesis](https://github.com/tempoxyz/tempo/blob/main/crates/chainspec/src/genesis/presto.json) |
+| Solana (non-EVM) | [SIMDs](https://github.com/solana-foundation/solana-improvement-documents/tree/main/proposals), [Feature Gate Tracker Schedule](https://github.com/anza-xyz/agave/wiki/Feature-Gate-Tracker-Schedule) |
 
 ## Run locally
 

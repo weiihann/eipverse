@@ -27,6 +27,8 @@ function logo(chain, cls = '') {
   return `<img class="logo ${c.backed ? 'bk ' : ''}${cls}" src="logos/${c.logo}.svg" alt="" aria-hidden="true">`;
 }
 const cc = (chain) => CHAINS[chain]?.c || '#888';
+// Solana is the one non-EVM chain here; it is labelled wherever a chain name heads a list.
+const vmBadge = (chain) => (CHAINS[chain]?.nonEvm ? '<span class="vm" title="Not an EVM chain">non-EVM</span>' : '');
 const cs = (chain) => CHAINS[chain]?.short || chain;
 
 const TAGS = {
@@ -169,7 +171,7 @@ const opt = (attrs, on, body, n, cls = '') => `<button class="opt${on ? ' on' : 
 popRenderers.chain = () => {
   const base = filtered('chain'), sel = chainSel();
   return popHead('Chains', sel.length) + `<div class="pop-b">`
-    + ORDER.map((c) => opt(`data-act="toggle" data-v="${esc(c)}"`, sel.includes(c), `${logo(c)}<span class="ol">${esc(c)}</span>`, base.filter((r) => r.chain === c).length)).join('') + '</div>';
+    + ORDER.map((c) => opt(`data-act="toggle" data-v="${esc(c)}"`, sel.includes(c), `${logo(c)}<span class="ol">${esc(c)}${vmBadge(c)}</span>`, base.filter((r) => r.chain === c).length)).join('') + '</div>';
 };
 popRenderers.layer = () => {
   const base = filtered('tag');
@@ -332,7 +334,7 @@ function renderChanges() {
     return;
   }
   const sel = chainSel();
-  const chip = (c) => `<button class="cchip" data-chain="${esc(c)}" aria-pressed="${sel.includes(c)}" style="--c:${cc(c)}">${logo(c)}<span>${esc(cs(c))}</span></button>`;
+  const chip = (c) => `<button class="cchip" data-chain="${esc(c)}" aria-pressed="${sel.includes(c)}" style="--c:${cc(c)}">${logo(c)}<span>${esc(cs(c))}</span>${vmBadge(c)}</button>`;
   const rows = CHG.entries.filter((e) => (!state.kind || e.kind === state.kind) && (!sel.length || sel.includes(e.chain)));
   const weeks = groupByWeek(rows);
   const none = !CHG.entries.length
@@ -366,7 +368,7 @@ function renderLayers() {
   const cells = (ns, t, sub = '') => ns.map((n, j) => `<td><button class="${n ? '' : 'z'}" style="--c:${cc(ORDER[j])};--a:${n ? Math.round(8 + 52 * Math.sqrt(n / max)) : 0}" data-tag="${t}" data-sub="${sub}" data-chain="${esc(ORDER[j])}" title="${n} ${esc(cs(ORDER[j]))} · ${esc(sub ? subLabel(t, sub) : t)}">${n || '·'}</button></td>`).join('');
   const sum = (ns) => `<td class="tot">${fmtN(ns.reduce((a, b) => a + b, 0))}</td>`;
   const caret = (t) => TAX[t] ? `<button class="caret" data-expand="${t}" aria-expanded="${expanded.has(t)}" aria-label="${expanded.has(t) ? 'Collapse' : 'Expand'} subcategories" title="Subcategories">${expanded.has(t) ? icon.down : icon.right}</button>` : '<span class="caret-sp"></span>';
-  $('matrix').innerHTML = `<thead><tr><th>Layer</th>${ORDER.map((c) => `<th><span class="th-c">${logo(c)}${esc(cs(c))}</span></th>`).join('')}<th class="tot">Total</th></tr></thead><tbody>`
+  $('matrix').innerHTML = `<thead><tr><th>Layer</th>${ORDER.map((c) => `<th><span class="th-c">${logo(c)}${esc(cs(c))}${vmBadge(c)}</span></th>`).join('')}<th class="tot">Total</th></tr></thead><tbody>`
     + layers.map((t, i) => {
       const head = `<tr class="${state.tag === t && !state.sub ? 'on' : ''}"><th class="lay"><div class="lay-in">${caret(t)}<button class="lay-b" data-tag="${t}">${t === 'untagged' ? '<span class="tdot" style="--t:var(--i4)"></span>Untagged' : `<span class="tdot" style="--t:${TAGS[t][1]}"></span>${esc(TAGS[t][0])}`}</button></div></th>`
         + cells(grid[i], t) + `<td class="tot">${fmtN(base.filter((r) => has(r, t)).length)}</td></tr>`;
@@ -395,7 +397,7 @@ function renderLayers() {
   }
   $('side').innerHTML = `<div class="side-h"><h3>${esc(name)} across chains</h3></div>
     <div class="cols">${cols.map((c) => { const rs = rows.filter((r) => r.chain === c); return `<section class="col" data-chain="${esc(c)}" style="--c:${cc(c)}">
-      <div class="col-h">${logo(c)}${esc(cs(c))}<span class="n">${rs.length}</span></div>
+      <div class="col-h">${logo(c)}${esc(cs(c))}${vmBadge(c)}<span class="n">${rs.length}</span></div>
       <div class="col-b">${rs.map((r) => `<button class="card" data-key="${esc(r._key)}"><span class="rid" title="${esc(r.id)}"><span class="rid-t">${esc(r.id)}</span></span><span class="t">${esc(r.title || r.id)}</span>
         <span class="m">${statusPill(r.status)}${subOf(r)}${r.target_upgrade ? `<span class="fork" title="${esc(r.target_upgrade)}">${esc(shortTarget(r.target_upgrade))}</span>` : ''}</span></button>`).join('')}</div></section>`; }).join('')}</div>`;
   for (const b of $('side').querySelectorAll('.card')) b.onclick = () => set({ id: b.dataset.key });
@@ -409,7 +411,7 @@ function renderUpgrades() {
        <span class="d">${u.date ? `<span title="${esc(u.date)}">${human(statedTime(u.date))}</span>${extra}` : esc(u.row.status)}</span>${link(c, u)}`
     : '<span class="none">none stated</span>'}</span></div>`;
   $('ugrid').innerHTML = ORDER.map((name) => UPS.find((c) => c.chain === name)).filter(Boolean).map((c) => `<section class="uc" style="--c:${cc(c.chain)}">
-    <div class="uc-h">${logo(c.chain)}${esc(c.chain)}</div>
+    <div class="uc-h">${logo(c.chain)}${esc(c.chain)}${vmBadge(c.chain)}</div>
     <div class="ub">${item(c.chain, 'Latest', c.latest)}${item(c.chain, 'Next', c.next, c.next ? ` · <span class="cd">${countdown(statedTime(c.next.date), NOW)}</span>` : '')}
     ${c.undated.length ? c.undated.map((u, i) => item(c.chain, i ? '' : 'In progress', u)).join('') : item(c.chain, 'In progress', null)}</div></section>`).join('');
   for (const b of $('ugrid').querySelectorAll('[data-fork]')) b.onclick = () => set({ view: 'proposals', fork: b.dataset.fork, chain: b.dataset.chain, scope: 'all', kind: '', tag: '', sub: '', status: '', q: '' });
@@ -419,7 +421,7 @@ function renderUpgrades() {
 function renderSources() {
   // One line per chain. A warning appears only when an adapter failed or returned nothing; filter rules live in adapters/ and the README.
   $('sgrid').innerHTML = `<div class="stable">` + ORDER.map((n) => DATA.chains.find((c) => c.chain === n)).filter(Boolean).map((c) => `<div class="srow${c.status === 'ok' ? '' : ' warn'}" data-chain="${esc(c.chain)}" data-count="${c.count}" data-status="${c.status}">
-    <span class="s-chain">${logo(c.chain)}${esc(c.chain)}</span>
+    <span class="s-chain">${logo(c.chain)}${esc(c.chain)}${vmBadge(c.chain)}</span>
     <span class="s-links">${sourceList(c.sources).map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener" title="${esc(x.label)}">${esc(x.short)}</a>`).join('<span class="sep">·</span>')}</span>
     <span class="s-n num">${fmtN(c.count)} rows</span>
     <span class="s-t num" title="fetched ${esc(c.fetched_at)}">${esc(c.fetched_at.slice(5, 16).replace('T', ' '))} UTC</span>
@@ -570,7 +572,7 @@ function renderDrawer() {
       <h2>${r.title ? esc(r.title) : '<span class="none">untitled in source</span>'}</h2>
       ${r.abstract ? `<p class="abs">${esc(r.abstract)}</p>` : '<p class="abs none">The source has no short description for this one.</p>'}
       <dl class="kv">
-        <dt>Chain</dt><dd class="chain-dd">${logo(r.chain)} ${esc(r.chain)}${r.network ? ` · ${esc(r.network)}` : ''}</dd>
+        <dt>Chain</dt><dd class="chain-dd">${logo(r.chain)} ${esc(r.chain)}${vmBadge(r.chain)}${r.network ? ` · ${esc(r.network)}` : ''}</dd>
         <dt>Status</dt><dd>${statusPill(r.status)} <span class="hint">· ${r._bucket === 'active' ? 'counted as active' : 'counted as historical'}</span></dd>
         <dt>Target upgrade</dt><dd>${r.target_upgrade ? esc(r.target_upgrade) : '<span class="none">not stated</span>'}</dd>
         <dt>Kind / type</dt><dd>${esc(r.kind)}${r.type ? ` · ${esc(r.type)}` : ''}</dd>
