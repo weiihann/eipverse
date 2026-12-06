@@ -67,7 +67,8 @@ test('_headers allows cross-origin reads of static assets', async () => {
 
 test('index.html has a noscript summary and points at llms.txt and data.json', async () => {
   const html = await readFile(new URL('site/index.html', root), 'utf8');
-  assert.match(html, /<title>eipverse · improvement proposals across EVM chains and Solana<\/title>/);
+  assert.match(html, /<title>eipverse · Track how each chain evolves side by side<\/title>/);
+  assert.match(html, /<span class="sub">Track how each chain evolves side by side\.<\/span>/);
   assert.match(html, /<meta name="description" content="Improvement proposals across EVM chains and Solana, side by side, tagged by protocol layer and read from each chain's canonical sources.">/);
   const noscript = html.match(/<noscript>\s*<p>([\s\S]*?)<\/p>\s*<\/noscript>/);
   assert.ok(noscript, 'expected a noscript paragraph');

@@ -1,6 +1,6 @@
 # <img src="site/favicon.svg" width="36" height="36" alt="eipverse"> eipverse
 
-Track how each EVM chain, and Solana, evolves side by side.
+Track how each chain evolves side by side.
 
 [eipverse.com](https://eipverse.com) is a static page of improvement proposals and network upgrades, read from each chain's own sources.
 
