@@ -451,9 +451,8 @@ main { padding-bottom: 32px; }
 .chg-to { color: var(--i1); }
 a.chg-main { color: inherit; text-decoration: none; }
 .rsrc-status { list-style: none; margin: 8px 12px 0; padding: 0; display: grid; gap: 2px; }
-.rsrc-status a { color: var(--i2); }
+.rsrc-status a { color: inherit; }
 .rsrc-status a:hover { color: var(--accent); }
-.rsrc-status b { color: var(--i1); font-weight: 600; }
 .chg-src { display: grid; place-items: center; align-self: stretch; color: var(--i4); }
 .chg-src:hover { color: var(--accent); }
 .chg-since { padding: 14px 12px 0; }

@@ -313,21 +313,20 @@ const postRow = (p, label) => `<div class="chg" style="--c:${cc(p.chain)}"><a cl
     <span class="chg-body"><span class="rtitle">${esc(p.title)}</span><span class="chg-d"><span class="chg-k">${esc(label)}</span>${p.author ? `<span>${esc(p.author)}</span>` : ''}</span></span>
     <span class="chg-when" title="${esc(p.date)}">${human(Date.parse(p.date), false)}</span>
   </a><span class="chg-src" aria-hidden="true">${icon.ext}</span></div>`;
-function sourceStatus(s) {
+function sourceWarn(s) {
   const link = `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`;
   if (s.status === 'error') return `<li class="b-error">${esc(cs(s.chain))} · ${link}: feed failed, no posts this build (${esc(s.reason)})</li>`;
   if (s.status === 'empty') return `<li class="b-empty">${esc(cs(s.chain))} · ${link}: the feed returned no posts</li>`;
-  const none = s.count === 0 ? ` · none in this window${s.latest ? `, newest ${human(Date.parse(s.latest))}` : ''}` : ` · newest ${human(Date.parse(s.latest))}`;
-  return `<li>${esc(cs(s.chain))} · ${link} <b>${fmtN(s.count)}</b> ${s.count === 1 ? 'post' : 'posts'}${none}${s.dropped ? ` · ${s.dropped} without a title or date skipped` : ''}</li>`;
+  return '';
 }
 function researchHtml(sel) {
   const R = DATA.research;
   if (!R?.sources?.length) return '<div class="empty">This build has no research sources.</div>';
   const label = Object.fromEntries(R.sources.map((s) => [s.id, s.label]));
-  const sources = R.sources.filter((s) => !sel.length || sel.includes(s.chain)).sort((a, b) => ORDER.indexOf(a.chain) - ORDER.indexOf(b.chain));
+  const warns = R.sources.filter((s) => (!sel.length || sel.includes(s.chain)) && (s.status === 'error' || s.status === 'empty')).map(sourceWarn).join('');
   const posts = R.posts.filter((p) => !sel.length || sel.includes(p.chain));
   const weeks = groupByWeek(posts.map((p) => ({ ...p, at: p.date })));
-  return `<ul class="rsrc-status hint">${sources.map(sourceStatus).join('')}</ul>`
+  return (warns ? `<ul class="rsrc-status hint">${warns}</ul>` : '')
     + (posts.length ? weeks.map((w) => `<section class="chg-week"><h3>${esc(w.label)}<span class="n">${fmtN(w.entries.length)}</span></h3>${w.entries.map((p) => postRow(p, label[p.source])).join('')}</section>`).join('')
       : '<div class="empty">No posts for these chains in this window. <button class="link" id="chg-all">Show all</button></div>')
     + `<div class="chg-since hint">Posts from ${fmtN(R.sources.length)} feeds since ${human(Date.parse(R.since))} · ${fmtN(posts.length)} ${posts.length === 1 ? 'post' : 'posts'}</div>`;
