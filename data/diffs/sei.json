@@ -4,7 +4,7 @@
  "label": "Sei",
  "logo": "sei",
  "role": "L1",
- "as_of": "2026-11-30",
+ "as_of": "2026-12-07",
  "facts": {
   "consensus.settlement": {
    "mark": "=",
@@ -56,17 +56,25 @@
   "consensus.validators": {
    "mark": "~",
    "value": "40 bonded validators (cap 40)",
-   "note": "Staking param max_validators = 40; 40 bonded at the read. Unbonding 21 days (SIP-7 proposes 7).",
+   "note": "Staking param max_validators = 40; 40 bonded at the read. Unbonding 7 days (unbonding_time 604800s) since SIP-7 / governance proposal 131 passed (voting ended 2026-11-30); was 21 days.",
    "kind": "observed",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-07",
    "sources": [
     {
-     "label": "Sei REST /cosmos/staking/v1beta1/validators (bonded, count) @ block 244,941,197",
+     "label": "Sei REST /cosmos/staking/v1beta1/validators (bonded, count) @ block 247,370,330",
      "url": "https://rest.sei-apis.com/cosmos/staking/v1beta1/validators?status=BOND_STATUS_BONDED&pagination.count_total=true"
     },
     {
-     "label": "Sei REST /cosmos/staking/v1beta1/params (max_validators 40) @ block 244,941,197",
+     "label": "Sei REST /cosmos/staking/v1beta1/params (max_validators 40, unbonding_time 604800s) @ block 247,370,330",
      "url": "https://rest.sei-apis.com/cosmos/staking/v1beta1/params"
+    },
+    {
+     "label": "Sei REST gov proposal 131 (ParameterChange, PASSED)",
+     "url": "https://rest.sei-apis.com/cosmos/gov/v1beta1/proposals/131"
+    },
+    {
+     "label": "SIP-7: Decrease the Unbonding Time From 21 to 7 Days",
+     "url": "https://github.com/sei-protocol/sips/blob/4879fdbd0498447977c93f3312ba6531d1c60fda/sips/sip-7.md"
     }
    ]
   },

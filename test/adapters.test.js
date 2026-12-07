@@ -8,7 +8,7 @@ import { parseSpecUpgrades, parseSuperchainHardforks, forumRow } from '../adapte
 import { parseUpgradeTable, upgradeRow, snapshotRow, parseTableDate } from '../adapters/arbitrum.js';
 import { parseTip, parseTempoForks } from '../adapters/tempo.js';
 import { parseMip, parseMonadMainnet } from '../adapters/monad.js';
-import { parsePip, parsePrc, parseBorForks, forkRow as polygonForkRow } from '../adapters/polygon.js';
+import { parsePip, parsePrc, parseBorForks, mergeBorForks, forkRow as polygonForkRow } from '../adapters/polygon.js';
 import { parseAcp, parseAvalancheMainnet, upgradeRow as avaxUpgradeRow } from '../adapters/avalanche.js';
 import { decodeProposalCreated, descTitle, linkUpgrades, onchainRow, forumRow as arbForumRow, mergeStages, titleKey } from '../adapters/arbitrum.js';
 import { statusBucket, sourceLabel } from '../site/derive.js';
@@ -218,6 +218,14 @@ test('Polygon: PIP frontmatter (capitalized keys), PRC table, bor block forks vs
   assert.equal(rows[0].shared_with, 'Ethereum'); assert.deepEqual(rows[0].refs, [{ chain: 'Ethereum', upgrade: 'London' }]);
   assert.equal(rows[1].shared_with, null);
   assert.equal(polygonForkRow(forks[1], null).status, 'block-based (chain head not checked)');
+  // Release config wins; a fork set only on develop is kept but flagged.
+  const rel = parseBorForks('Bor: &params.BorConfig{\n\t\t\t\tUburuBlock: big.NewInt(96787900),\n\t\t\t\tSalvadorBlock: big.NewInt(98803800),\n');
+  const dev = parseBorForks('Bor: &params.BorConfig{\n\t\t\t\tUburuBlock: big.NewInt(96787900),\n\t\t\t\tSalvadorBlock: big.NewInt(98688600),\n\t\t\t\tNextBlock: big.NewInt(99000000),\n');
+  const merged = mergeBorForks(rel, dev);
+  assert.deepEqual(merged.map((f) => [f.name, f.block, !!f.devOnly]), [['Uburu', '96787900', false], ['Salvador', '98803800', false], ['Next', '99000000', true]]);
+  const mrows = merged.map((f) => polygonForkRow(f, 98_700_000, 'v2.13.0'));
+  assert.equal(mrows[1].status, 'scheduled (block-based)'); assert.match(mrows[1].url, /blob\/v2\.13\.0\//);
+  assert.equal(mrows[2].status, 'set on bor develop only, not in a release (block-based)'); assert.match(mrows[2].url, /blob\/develop\//);
 });
 
 test('Avalanche: ACP metadata table and avalanchego mainnet times', () => {
