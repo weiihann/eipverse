@@ -8,6 +8,8 @@ Machine-readable data is at [eipverse.com/data.json](https://eipverse.com/data.j
 
 The Updates tab and [feed.xml](https://eipverse.com/feed.xml) list what changed between daily builds ([changes.json](https://eipverse.com/changes.json)). Each build diffs against the live `data.json` and appends to the live `changes.json`, so nothing is stored outside the site.
 
+The Research section of the Updates tab (`?view=updates&show=research`) lists research and engineering blog posts from the last 90 days, newest first: posts only, never forum replies. Data is `research` in `data.json` and [api/research.json](https://eipverse.com/api/research.json). Posts are not proposals and are not in `feed.xml`.
+
 ## Chains
 
 Thirteen chains, in the same order as the site (`site/chains.js`).
@@ -24,7 +26,7 @@ Thirteen chains, in the same order as the site (`site/chains.js`).
 | Gnosis Chain | [Network upgrades](https://github.com/gnosischain/specs/tree/master/network-upgrades), [GIPs](https://snapshot.box/#/s:gnosis.eth) |
 | Optimism / OP Stack | [Specs](https://github.com/ethereum-optimism/specs/blob/main/specs/SUMMARY.md), [OP Mainnet](https://github.com/ethereum-optimism/superchain-registry/blob/main/superchain/configs/mainnet/op.toml), [Upgrade proposals](https://gov.optimism.io/search?q=%22Upgrade%20Proposal%22%20in%3Atitle) |
 | Monad | [MIPs](https://github.com/monad-crypto/MIPs/tree/main/MIPs), [MRCs](https://github.com/monad-crypto/MIPs/tree/main/MRCs), [monad-bft](https://github.com/category-labs/monad-bft/blob/master/monad-chain-config/src/lib.rs) |
-| Base | [Chain config](https://github.com/base/base/blob/main/crates/common/chains/src/config.rs), [blog](https://www.base.org/blog/rss.xml) |
+| Base | [Chain config](https://github.com/base/base/blob/main/crates/common/chains/src/config.rs) |
 | Tempo | [TIPs](https://github.com/tempoxyz/tempo/tree/main/tips), [genesis](https://github.com/tempoxyz/tempo/blob/main/crates/chainspec/src/genesis/presto.json) |
 | Solana (non-EVM) | [SIMDs](https://github.com/solana-foundation/solana-improvement-documents/tree/main/proposals), [Feature Gate Tracker Schedule](https://github.com/anza-xyz/agave/wiki/Feature-Gate-Tracker-Schedule) |
 
@@ -43,6 +45,12 @@ npm run serve   # http://127.0.0.1:8787
 Add a file in `adapters/` and a row in `site/chains.js`. `build.js` runs every adapter in that folder.
 
 The default export is `{ chain, sources, fetch }`. `sources` is `[{ label, url }]`. `fetch()` returns `{ proposals, notes?, reason? }`.
+
+## Add a research source
+
+Add one file in `posts/`. The default export is `{ chain, label, url, fetch }`, where `fetch({ since })` returns `[{ title, url, date: 'YYYY-MM-DD', author? }]`. For an RSS feed, `rssSource({ chain, label, url, keep? })` in `lib/feed.js` is the whole file. Posts without a title, link or date are skipped and counted, never filled in. A feed that fails is shown on the page.
+
+Sources today: ethresear.ch (topics, not replies), the EF blog's Research & Development and Protocol Announcements feeds, Category Labs (Monad), Sei Labs Research, Tempo Engineering, and Base Engineering.
 
 ## Deploy
 

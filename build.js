@@ -1,10 +1,13 @@
-// Runs every adapter in ./adapters and writes site/data.json, then the agent files and the changes feed. Adding a chain = adding one adapter file.
+// Runs every adapter in ./adapters and every post source in ./posts and writes site/data.json, then the agent files and the changes feed. Adding a chain = adding one adapter file.
 // Adapter contract: default export { chain, sources: [{label,url}], fetch(): Promise<{proposals, notes?, reason?}> }
 import { readdir, writeFile } from 'node:fs/promises';
 import { classify, SUBS } from './lib/tags.js';
 import { loadDiffs, validateDiffs } from './lib/diffs.js';
 import { writeAgentFiles } from './lib/agent-files.js';
 import { writeChanges } from './lib/changes.js';
+import { collectPosts } from './lib/feed.js';
+
+export const RESEARCH_DAYS = 90;
 
 export async function runAdapter(adapter, file) {
   const base = { chain: adapter.chain, adapter: `adapters/${file}`, sources: adapter.sources || [], fetched_at: new Date().toISOString() };
@@ -27,6 +30,16 @@ async function writeDiffs() {
   console.log(`wrote site/diffs.json (${diffs.chains.length} chains, ${diffs.chains.reduce((n, c) => n + Object.keys(c.facts).length, 0)} facts)`);
 }
 
+// Research tab: one file per source in ./posts. Posts are kept for the last RESEARCH_DAYS days (UTC dates).
+async function loadResearch(now = new Date()) {
+  const files = (await readdir(new URL('./posts/', import.meta.url))).filter((f) => f.endsWith('.js')).sort();
+  const sources = await Promise.all(files.map(async (f) => ({ id: f.replace(/\.js$/, ''), ...(await import(`./posts/${f}`)).default })));
+  const since = new Date(now - RESEARCH_DAYS * 864e5).toISOString().slice(0, 10);
+  const research = await collectPosts(sources, since, now);
+  for (const m of research.sources) console.log(`${(`post:${m.id}`).padEnd(22)} ${m.status.padEnd(6)} ${String(m.count).padStart(5)} posts newest ${m.latest || '-'} ${m.reason || ''}${m.dropped ? ` (${m.dropped} undated/untitled dropped)` : ''}`);
+  return research;
+}
+
 async function main() {
   if (process.argv.includes('--diffs-only')) return writeDiffs();
   const files = (await readdir(new URL('./adapters/', import.meta.url))).filter((f) => f.endsWith('.js')).sort();
@@ -37,7 +50,7 @@ async function main() {
     return r;
   }));
   const taxonomy = Object.fromEntries(Object.entries(SUBS).map(([t, subs]) => [t, subs.map(([id, label]) => [id, label])]));
-  const data = { generated_at: new Date().toISOString(), taxonomy, chains };
+  const data = { generated_at: new Date().toISOString(), taxonomy, chains, research: await loadResearch() };
   await writeFile(new URL('./site/data.json', import.meta.url), JSON.stringify(data));
   await writeDiffs();
   const n = await writeAgentFiles(data);

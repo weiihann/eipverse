@@ -115,7 +115,6 @@ test('sources: one short human label per canonical URL', () => {
   assert.equal(sourceLabel('https://gov.optimism.io/t/upgrade-proposal-15/9804'), 'OP forum');
   assert.equal(sourceLabel('https://github.com/ethereum-optimism/superchain-registry/blob/main/superchain/configs/mainnet/op.toml'), 'superchain-registry');
   assert.equal(sourceLabel('https://github.com/base/base/blob/main/crates/common/chains/src/config.rs'), 'chain config');
-  assert.equal(sourceLabel('https://www.base.org/blog/denim'), 'Base blog');
   assert.equal(sourceLabel('https://example.org/x'), 'example.org');
   const l = sourceList([{ url: 'https://github.com/ethereum/EIPs/tree/master/EIPS' }, { url: 'https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7773.md' }]);
   assert.deepEqual(l.map((x) => x.short), ['EIPs repo', 'EIP-7773']);
@@ -210,12 +209,4 @@ test('audit: Polygon and Avalanche concepts', () => {
   assert.ok(has(tag('MATIC to POL Migration'), 'native-assets', 'native-tokens'));
   assert.ok(has(tag('Update Membership of the Protocol Council'), 'governance-meta', 'council-treasury'));
   assert.ok(!tag('Launch Liquidity Mining program').tags.includes('consensus')); // liquidity mining is not PoW
-});
-
-test('audit: Base engineering blog posts', () => {
-  const post = (id, title, abstract = '', target_upgrade = null) => classify({ chain: 'Base', id, title, abstract, target_upgrade, type: 'engineering blog post', kind: 'protocol' });
-  assert.ok(has(post('blog:denim', 'Introducing Base Denim', 'Base’s fourth upgrade, Denim, is now live on mainnet.', 'Denim'), 'governance-meta', 'hardfork-meta'));
-  assert.ok(has(post('blog:x', 'We’re making Base 10x faster with Flashblocks'), 'consensus', 'pbs-inclusion'));
-  assert.ok(has(post('blog:y', 'Base has reached Stage 1 Decentralization'), 'interop-crosschain', 'rollups'));
-  assert.ok(!post('blog:z', 'Introducing Base Beryl', 'Beryl makes Base a first-class issuance platform', 'Beryl').tags.includes('consensus'));
 });

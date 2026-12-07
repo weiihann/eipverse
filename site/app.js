@@ -65,7 +65,7 @@ const shortTarget = (s) => forkName(s.split('; ')[0]).replace(/ \((Scheduled|Con
 // ---------- state <-> URL ----------
 const VIEWS = ['proposals', 'updates', 'layers', 'diff', 'upgrades', 'sources'];
 const VIEW_ALIAS = { changes: 'updates' };
-const DEFAULTS = { view: 'proposals', scope: 'active', kind: 'protocol', chain: '', tag: '', sub: '', status: '', fork: '', q: '', id: '', dg: '', dq: '', cell: '', c: '', dim: '' };
+const DEFAULTS = { view: 'proposals', scope: 'active', kind: 'protocol', chain: '', tag: '', sub: '', status: '', fork: '', q: '', id: '', dg: '', dq: '', cell: '', c: '', dim: '', show: '' };
 const state = { ...DEFAULTS };
 function readUrl() {
   const p = new URLSearchParams(location.search);
@@ -306,6 +306,33 @@ function renderProposals(shown) {
 $('more').onclick = () => { limit += 300; renderProposals(shownList); };
 $('list').addEventListener('click', (e) => { const b = e.target.closest('.row'); if (b) set({ id: b.dataset.key }); });
 
+// ---------- research ----------
+// Posts (never forum replies) from the feeds in posts/*.js, carried in data.json as `research`. Newest first, grouped by week like updates.
+const postRow = (p, label) => `<div class="chg" style="--c:${cc(p.chain)}"><a class="chg-main" href="${esc(p.url)}" target="_blank" rel="noopener">
+    <span class="rid" title="${esc(p.chain)}">${logo(p.chain)}<span class="rid-t">${esc(cs(p.chain))}</span></span>
+    <span class="chg-body"><span class="rtitle">${esc(p.title)}</span><span class="chg-d"><span class="chg-k">${esc(label)}</span>${p.author ? `<span>${esc(p.author)}</span>` : ''}</span></span>
+    <span class="chg-when" title="${esc(p.date)}">${human(Date.parse(p.date), false)}</span>
+  </a><span class="chg-src" aria-hidden="true">${icon.ext}</span></div>`;
+function sourceStatus(s) {
+  const link = `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`;
+  if (s.status === 'error') return `<li class="b-error">${esc(cs(s.chain))} · ${link}: feed failed, no posts this build (${esc(s.reason)})</li>`;
+  if (s.status === 'empty') return `<li class="b-empty">${esc(cs(s.chain))} · ${link}: the feed returned no posts</li>`;
+  const none = s.count === 0 ? ` · none in this window${s.latest ? `, newest ${human(Date.parse(s.latest))}` : ''}` : ` · newest ${human(Date.parse(s.latest))}`;
+  return `<li>${esc(cs(s.chain))} · ${link} <b>${fmtN(s.count)}</b> ${s.count === 1 ? 'post' : 'posts'}${none}${s.dropped ? ` · ${s.dropped} without a title or date skipped` : ''}</li>`;
+}
+function researchHtml(sel) {
+  const R = DATA.research;
+  if (!R?.sources?.length) return '<div class="empty">This build has no research sources.</div>';
+  const label = Object.fromEntries(R.sources.map((s) => [s.id, s.label]));
+  const sources = R.sources.filter((s) => !sel.length || sel.includes(s.chain)).sort((a, b) => ORDER.indexOf(a.chain) - ORDER.indexOf(b.chain));
+  const posts = R.posts.filter((p) => !sel.length || sel.includes(p.chain));
+  const weeks = groupByWeek(posts.map((p) => ({ ...p, at: p.date })));
+  return `<ul class="rsrc-status hint">${sources.map(sourceStatus).join('')}</ul>`
+    + (posts.length ? weeks.map((w) => `<section class="chg-week"><h3>${esc(w.label)}<span class="n">${fmtN(w.entries.length)}</span></h3>${w.entries.map((p) => postRow(p, label[p.source])).join('')}</section>`).join('')
+      : '<div class="empty">No posts for these chains in this window. <button class="link" id="chg-all">Show all</button></div>')
+    + `<div class="chg-since hint">Posts from ${fmtN(R.sources.length)} feeds since ${human(Date.parse(R.since))} · ${fmtN(posts.length)} ${posts.length === 1 ? 'post' : 'posts'}</div>`;
+}
+
 // ---------- changes ----------
 // changes.json is the build-to-build log (lib/changes.js), loaded when the tab first opens. Rows open the same drawer.
 let CHG = null, chgLoading = false, chgErr = '';
@@ -328,28 +355,33 @@ function changeRow(e) {
 }
 function renderChanges() {
   const el = $('chg');
-  if (!CHG) {
+  const research = state.show === 'research';
+  if (!research && !CHG) {
     loadChanges();
     el.innerHTML = `<div class="empty">${chgErr ? `<span class="b-error">Could not load updates (changes.json): ${esc(chgErr)}</span>` : 'Loading updates…'}</div>`;
     return;
   }
   const sel = chainSel();
   const chip = (c) => `<button class="cchip" data-chain="${esc(c)}" aria-pressed="${sel.includes(c)}" style="--c:${cc(c)}">${logo(c)}<span>${esc(cs(c))}</span>${vmBadge(c)}</button>`;
-  const rows = CHG.entries.filter((e) => (!state.kind || e.kind === state.kind) && (!sel.length || sel.includes(e.chain)));
+  const rows = research ? [] : CHG.entries.filter((e) => (!state.kind || e.kind === state.kind) && (!sel.length || sel.includes(e.chain)));
   const weeks = groupByWeek(rows);
-  const none = !CHG.entries.length
-    ? `Tracking started ${human(Date.parse(CHG.tracking_started))}. Updates appear after the next daily build.`
+  const none = !CHG?.entries.length
+    ? `Tracking started ${human(Date.parse(CHG?.tracking_started))}. Updates appear after the next daily build.`
     : `No updates match these filters. <button class="link" id="chg-all">Show all</button>`;
+  const rchains = research ? ORDER.filter((c) => DATA.research?.sources?.some((s) => s.chain === c)) : ORDER;
+  const nPosts = DATA.research?.posts?.length || 0;
   el.innerHTML = `<div class="chg-head">
-      <div class="cmp-pick" role="group" aria-label="Chains">${ORDER.map(chip).join('')}</div>
-      <div class="chg-tools">
+      <div class="seg seg-sm" role="group" aria-label="Section">${[['', 'Changes'], ['research', `Research · ${fmtN(nPosts)}`]].map(([v, l]) => `<button data-show="${v}" aria-pressed="${state.show === v}">${l}</button>`).join('')}</div>
+      <div class="cmp-pick" role="group" aria-label="Chains">${rchains.map(chip).join('')}</div>
+      <div class="chg-tools">${research ? '' : `
         <div class="seg seg-sm" role="group" aria-label="Kind">${[['protocol', 'Protocol'], ['app standard', 'App standards'], ['', 'Both']].map(([v, l]) => `<button data-kind="${v}" aria-pressed="${state.kind === v}">${l}</button>`).join('')}</div>
-        <a class="rss" href="feed.xml" type="application/rss+xml">${rssIcon}RSS</a>
+        <a class="rss" href="feed.xml" type="application/rss+xml">${rssIcon}RSS</a>`}
       </div></div>`
-    + (rows.length ? weeks.map((w) => `<section class="chg-week"><h3>${esc(w.label)}<span class="n">${fmtN(w.entries.length)}</span></h3>${w.entries.map(changeRow).join('')}</section>`).join('') : `<div class="empty">${none}</div>`)
-    + (CHG.entries.length ? `<div class="chg-since hint">Tracking since ${human(Date.parse(CHG.tracking_started))} · ${fmtN(rows.length)} ${rows.length === 1 ? 'update' : 'updates'}</div>` : '');
+    + (research ? researchHtml(sel) : (rows.length ? weeks.map((w) => `<section class="chg-week"><h3>${esc(w.label)}<span class="n">${fmtN(w.entries.length)}</span></h3>${w.entries.map(changeRow).join('')}</section>`).join('') : `<div class="empty">${none}</div>`)
+    + (CHG.entries.length ? `<div class="chg-since hint">Tracking since ${human(Date.parse(CHG.tracking_started))} · ${fmtN(rows.length)} ${rows.length === 1 ? 'update' : 'updates'}</div>` : ''));
   for (const b of el.querySelectorAll('[data-chain]')) b.onclick = () => POP_ACT.chain({ act: 'toggle', v: b.dataset.chain });
   for (const b of el.querySelectorAll('[data-kind]')) b.onclick = () => set({ kind: b.dataset.kind });
+  for (const b of el.querySelectorAll('[data-show]')) b.onclick = () => set({ show: b.dataset.show });
   $('chg-all')?.addEventListener('click', () => set({ chain: '', kind: '' }));
   shownList = [...new Set(rows.map((e) => byId.get(`${e.chain}|${e.id}`)).filter(Boolean))];
 }

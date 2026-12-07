@@ -139,6 +139,7 @@ test('writeAgentFiles writes llms.txt and parseable per-chain JSON', async () =>
   assert.equal(eth.proposals[0].id, 'EIP-1');
   assert.equal(tempo.chain, 'Tempo');
   assert.equal(tempo.count, 3);
+  assert.deepEqual(JSON.parse(await readFile(new URL('api/research.json', dir), 'utf8')), { since: null, sources: [], posts: [] });
 });
 
 test('build outputs parse when present', async (t) => {
@@ -154,6 +155,9 @@ test('build outputs parse when present', async (t) => {
     assert.equal(body.count, c.count);
     assert.ok(Array.isArray(body.proposals));
   }
+  const research = JSON.parse(await readFile(new URL('site/api/research.json', root), 'utf8'));
+  assert.deepEqual(research, data.research);
+  assert.ok(Array.isArray(research.sources) && Array.isArray(research.posts));
   const changes = JSON.parse(await readFile(new URL('site/changes.json', root), 'utf8'));
   assert.ok(changes.tracking_started && Array.isArray(changes.entries));
   assert.match(await readFile(new URL('site/feed.xml', root), 'utf8'), /^<\?xml[^>]*\?>\n<rss version="2.0"/);
