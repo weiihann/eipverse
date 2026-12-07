@@ -368,9 +368,8 @@ function renderChanges() {
     ? `Tracking started ${human(Date.parse(CHG?.tracking_started))}. Updates appear after the next daily build.`
     : `No updates match these filters. <button class="link" id="chg-all">Show all</button>`;
   const rchains = research ? ORDER.filter((c) => DATA.research?.sources?.some((s) => s.chain === c)) : ORDER;
-  const nPosts = DATA.research?.posts?.length || 0;
   el.innerHTML = `<div class="chg-head">
-      <div class="seg seg-sm" role="group" aria-label="Section">${[['', 'Changes'], ['research', `Research · ${fmtN(nPosts)}`]].map(([v, l]) => `<button data-show="${v}" aria-pressed="${state.show === v}">${l}</button>`).join('')}</div>
+      <div class="seg seg-sm" role="group" aria-label="Section">${[['', 'Changes'], ['research', 'Research']].map(([v, l]) => `<button data-show="${v}" aria-pressed="${state.show === v}">${l}</button>`).join('')}</div>
       <div class="cmp-pick" role="group" aria-label="Chains">${rchains.map(chip).join('')}</div>
       <div class="chg-tools">${research ? '' : `
         <div class="seg seg-sm" role="group" aria-label="Kind">${[['protocol', 'Protocol'], ['app standard', 'App standards'], ['', 'Both']].map(([v, l]) => `<button data-kind="${v}" aria-pressed="${state.kind === v}">${l}</button>`).join('')}</div>
