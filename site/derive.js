@@ -131,23 +131,6 @@ export function presentChains(order, rows) {
   return order.filter((c) => have.has(c));
 }
 
-/** "3h ago" for a past time; "just now" under a minute (or a clock slightly ahead). */
-function agoLabel(t, now = Date.now()) {
-  const m = Math.floor((now - t) / 60e3);
-  if (m < 1) return 'just now';
-  if (m < 60) return `${m}m ago`;
-  const h = Math.floor(m / 60);
-  if (h < 24) return `${h}h ago`;
-  return `${Math.floor(h / 24)}d ago`;
-}
-
-/** Proposals banner text, in the visitor's local timezone: "last updated 8 Dec 2026, 13:37 (2h ago)". Empty if `built` is not a time. */
-export function lastUpdatedLabel(built, now = Date.now()) {
-  if (!Number.isFinite(built)) return '';
-  const when = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(built);
-  return `last updated ${when} (${agoLabel(built, now)})`;
-}
-
 const MON_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 /** "2026-12-08" -> "8 Dec 2026" (a calendar day, no timezone shift). */
 export function summaryDayLabel(day) {
@@ -164,15 +147,4 @@ export function groupSummaryByChain(items, order) {
   }
   const rank = (c) => (order.includes(c) ? order.indexOf(c) : order.length);
   return [...groups].map(([chain, list]) => ({ chain, items: list })).sort((a, b) => rank(a.chain) - rank(b.chain));
-}
-
-/** Header text for when the data was built, in the visitor's timezone. Drops the date when it is the summary day:
- *  "data built 16:32 (2h ago)"; otherwise "data built 9 Dec 2026, 16:32 (1d ago)". Empty if `built` is not a time. */
-export function builtLabel(built, summaryDay, now = Date.now()) {
-  if (!Number.isFinite(built)) return '';
-  const d = new Date(built);
-  const localDay = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  const full = lastUpdatedLabel(built, now).replace(/^last updated /, '');
-  const when = localDay === summaryDay ? full.replace(/^\d{1,2} \w{3} \d{4}, /, '') : full;
-  return `data built ${when}`;
 }

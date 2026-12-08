@@ -4,7 +4,6 @@ import { mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { execFileSync } from 'node:child_process';
 import { loadSummary, validateSummary } from '../lib/summary.js';
 import { summaryDayLabel } from '../site/derive.js';
 
@@ -41,7 +40,7 @@ test('summary day label reads the calendar day as written', () => {
   assert.equal(summaryDayLabel('2026-12-08'), '8 Dec 2026');
 });
 
-import { groupSummaryByChain, builtLabel } from '../site/derive.js';
+import { groupSummaryByChain } from '../site/derive.js';
 import { CHAINS } from '../site/chains.js';
 
 test('summary items group by chain in site chain order', () => {
@@ -53,13 +52,4 @@ test('summary items group by chain in site chain order', () => {
   assert.deepEqual(groupSummaryByChain(items, order).map((g) => [g.chain, g.items.map((i) => i.lead)]), [
     ['Ethereum', ['d']], ['Polygon PoS', ['b']], ['Tempo', ['a', 'c']], ['Some New Chain', ['e']],
   ]);
-});
-
-test('built label drops the date only when the build is on the summary day (visitor timezone)', () => {
-  const run = (tz) => execFileSync(process.execPath, ['--input-type=module', '-e',
-    `import { builtLabel } from ${JSON.stringify(new URL('../site/derive.js', import.meta.url).href)};`
-    + `const b = Date.parse('2026-12-08T05:37:00Z'); console.log(builtLabel(b, '2026-12-08', b + 36e5)); console.log(builtLabel(b, '2026-12-07', b + 36e5));`],
-  { env: { ...process.env, TZ: tz }, encoding: 'utf8' }).trim().split('\n');
-  assert.deepEqual(run('Asia/Kuala_Lumpur'), ['data built 13:37 (1h ago)', 'data built 8 Dec 2026, 13:37 (1h ago)']);
-  assert.deepEqual(run('UTC'), ['data built 05:37 (1h ago)', 'data built 8 Dec 2026, 05:37 (1h ago)']);
 });

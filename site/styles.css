@@ -49,8 +49,7 @@ svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width:
 [data-theme="light"] .daily-in { border-color: color-mix(in srgb, var(--tint) 24%, transparent); background: color-mix(in srgb, var(--tint) 5%, var(--s1)); }
 .daily-h { display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; padding: 12px 20px; background: color-mix(in srgb, var(--tint) 11%, var(--s1)); border-bottom: 1px solid color-mix(in srgb, var(--tint) 18%, transparent); }
 .daily-h h2 { margin: 0; font: 600 14px/1.4 var(--sans); }
-.daily-when { margin-left: auto; display: inline-flex; flex-wrap: wrap; gap: 0 14px; color: var(--i3); font-size: 12px; font-variant-numeric: tabular-nums; }
-.daily-when > span, .daily-when > time { white-space: nowrap; }
+.daily-when { margin-left: auto; color: var(--i3); font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .daily-group { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 4px 20px; padding: 12px 20px; border-top: 1px solid color-mix(in srgb, var(--tint) 14%, transparent); }
 .daily-group:first-child { border-top: 0; }
 .daily-chain { display: flex; align-items: center; gap: 8px; margin: 0; font: 600 13px/1.6 var(--sans); color: var(--i1); }
