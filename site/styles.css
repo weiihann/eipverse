@@ -45,13 +45,13 @@ svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width:
 
 /* daily summary (Proposals view): header line, then one row per chain (chain order from chains.js), chain label left, its bullets right */
 .daily { max-width: 1320px; margin: 0 auto; padding: 18px 24px 0; }
-.daily-in { border: 1px solid var(--line2); border-radius: 14px; background: var(--s1); overflow: hidden; }
-.daily-h { display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; padding: 12px 20px; background: var(--s2); border-bottom: 1px solid var(--line); }
+.daily-in { --tint: var(--accent); border: 1px solid color-mix(in srgb, var(--tint) 28%, transparent); border-radius: 14px; background: color-mix(in srgb, var(--tint) 6%, var(--s1)); overflow: hidden; }
+[data-theme="light"] .daily-in { border-color: color-mix(in srgb, var(--tint) 24%, transparent); background: color-mix(in srgb, var(--tint) 5%, var(--s1)); }
+.daily-h { display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; padding: 12px 20px; background: color-mix(in srgb, var(--tint) 11%, var(--s1)); border-bottom: 1px solid color-mix(in srgb, var(--tint) 18%, transparent); }
 .daily-h h2 { margin: 0; font: 600 14px/1.4 var(--sans); }
-.daily-tag { color: var(--i3); font-style: italic; font-size: 12.5px; }
 .daily-when { margin-left: auto; display: inline-flex; flex-wrap: wrap; gap: 0 14px; color: var(--i3); font-size: 12px; font-variant-numeric: tabular-nums; }
 .daily-when > span, .daily-when > time { white-space: nowrap; }
-.daily-group { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 4px 20px; padding: 12px 20px; border-top: 1px solid var(--line); }
+.daily-group { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 4px 20px; padding: 12px 20px; border-top: 1px solid color-mix(in srgb, var(--tint) 14%, transparent); }
 .daily-group:first-child { border-top: 0; }
 .daily-chain { display: flex; align-items: center; gap: 8px; margin: 0; font: 600 13px/1.6 var(--sans); color: var(--i1); }
 .daily-chain .logo { width: 17px; height: 17px; }

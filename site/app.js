@@ -269,7 +269,7 @@ function renderDaily() {
   box.hidden = state.view !== 'proposals' || !s;
   if (box.hidden) return;
   const built = builtLabel(BUILT, s.date);
-  box.innerHTML = `<div class="daily-in"><div class="daily-h"><h2 id="daily-title">daily summary</h2><span class="daily-tag">what changed across chains</span>`
+  box.innerHTML = `<div class="daily-in"><div class="daily-h"><h2 id="daily-title">Daily Summary</h2>`
     + `<span class="daily-when"><span>Updated ${esc(summaryDayLabel(s.date))}</span>${built ? `<time datetime="${esc(DATA.generated_at)}">${esc(built)}</time>` : ''}</span></div>`
     + `<div class="daily-groups">${groupSummaryByChain(s.items, ORDER).map((g) => `<section class="daily-group" style="--c:${cc(g.chain)}">`
       + `<h3 class="daily-chain">${logo(g.chain)}${esc(g.chain)}${vmBadge(g.chain)}</h3>`
