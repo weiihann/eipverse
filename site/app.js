@@ -2,7 +2,7 @@
 import { CHAINS as CHAIN_LIST } from './chains.js';
 import { changeLabel, groupByWeek } from './changes.js';
 import { parseCols, serializeCols, toggleCol, rowState, MIN_COLS, MAX_COLS } from './compare.js';
-import { sortNewestFirst, upgradesByChain, statusBucket, statedTime, targetsUpgrade, isUpgrade, sourceLabel, sourceList, presentChains, lastUpdatedLabel, summaryDayLabel } from './derive.js';
+import { sortNewestFirst, upgradesByChain, statusBucket, statedTime, targetsUpgrade, isUpgrade, sourceLabel, sourceList, presentChains, summaryDayLabel, groupSummaryByChain, builtLabel } from './derive.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -268,13 +268,15 @@ function renderDaily() {
   const s = DATA.summary;
   box.hidden = state.view !== 'proposals' || !s;
   if (box.hidden) return;
-  const built = lastUpdatedLabel(BUILT).replace(/^last updated/, 'data built');
+  const built = builtLabel(BUILT, s.date);
   box.innerHTML = `<div class="daily-in"><div class="daily-h"><h2 id="daily-title">daily summary</h2><span class="daily-tag">what changed across chains</span>`
-    + `<span class="daily-when">Updated ${esc(summaryDayLabel(s.date))}${built ? ` · <time datetime="${esc(DATA.generated_at)}">${esc(built)}</time>` : ''}</span></div>`
-    + `<ul class="daily-list">${s.items.map((it) => `<li><span class="daily-arrow" aria-hidden="true">→</span><p><b>${esc(it.lead)}:</b> ${esc(it.text)} `
-      + it.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ') + `</p></li>`).join('')}</ul></div>`;
+    + `<span class="daily-when"><span>Updated ${esc(summaryDayLabel(s.date))}</span>${built ? `<time datetime="${esc(DATA.generated_at)}">${esc(built)}</time>` : ''}</span></div>`
+    + `<div class="daily-groups">${groupSummaryByChain(s.items, ORDER).map((g) => `<section class="daily-group" style="--c:${cc(g.chain)}">`
+      + `<h3 class="daily-chain">${logo(g.chain)}${esc(g.chain)}${vmBadge(g.chain)}</h3>`
+      + `<ul class="daily-list">${g.items.map((it) => `<li><p><b>${esc(it.lead)}:</b>${it.text ? ` <span class="daily-text">${esc(it.text)}</span>` : ''} `
+        + `<span class="daily-src">${it.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('<span class="daily-sep">·</span>')}</span></p></li>`).join('')}</ul></section>`).join('')}</div></div>`;
 }
-setInterval(() => { const el = document.querySelector('.daily-when time'); if (el) el.textContent = lastUpdatedLabel(BUILT).replace(/^last updated/, 'data built'); }, 60e3);
+setInterval(() => { const el = document.querySelector('.daily-when time'); if (el) el.textContent = builtLabel(BUILT, DATA.summary?.date); }, 60e3);
 
 // ---------- shared forks ----------
 // A fork that ships another chain's proposals (Gnosis/Polygon on Ethereum) points at those rows.

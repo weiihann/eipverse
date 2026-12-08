@@ -17,9 +17,9 @@
 ```
 
 - `date`: the audit day, `YYYY-MM-DD`. Shown in the box header as "Updated 8 Dec 2026".
-- `items`: 2 to 4 bullets, most important first. Each renders as `→ **lead:** text links`.
-- `chain`: the chain name as in `site/chains.js` (`Polygon PoS`, `BNB Chain`, ...). Not shown in the box; it is there so the audit knows which chain an item is about.
-- `lead`: short bold start of the bullet. The page adds the colon.
+- `items`: 2 to 4 bullets. The box groups them by chain; within a chain they keep file order, so put the most important first. Each renders as `• **lead:** text links`.
+- `chain`: the chain name exactly as in `site/chains.js` (`Polygon PoS`, `BNB Chain`, ...). It becomes the chain heading (logo + name) above that chain's bullets. Chains appear in `site/chains.js` order, whatever order the items are in. Several items for one chain share one heading.
+- `lead`: short bold start of the bullet. The page adds the colon. Do not repeat the chain name here; the heading already shows it.
 - `links`: at least one canonical source per item (release notes, client config, official docs). https only. Rendered inline, underlined, after the text.
 
 Rules for the audit:

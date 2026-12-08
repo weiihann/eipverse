@@ -12,7 +12,7 @@
     {
       "chain": "BNB Chain",
       "lead": "Jenner activated",
-      "text": "The Jenner hard fork activated on BSC mainnet at 10:30 MYT on 8 Dec. It adds the 0x70 millisecond-timestamp precompile, which answers on the public RPC.",
+      "text": "The Jenner hard fork activated on mainnet at 10:30 MYT on 8 Dec. It adds the 0x70 millisecond-timestamp precompile, which answers on the public RPC.",
       "links": [
         { "label": "bsc params/config.go", "url": "https://github.com/bnb-chain/bsc/blob/4bd1c73016e31038a0ce9fdadce24d19d7128e25/params/config.go" },
         { "label": "bsc core/vm/contracts.go", "url": "https://github.com/bnb-chain/bsc/blob/4bd1c73016e31038a0ce9fdadce24d19d7128e25/core/vm/contracts.go" }
@@ -21,7 +21,7 @@
     {
       "chain": "Tempo",
       "lead": "T14 scheduled for mainnet",
-      "text": "Tempo's T14 hardfork is scheduled for mainnet at 23:00 MYT on 8 Dec (15:00 UTC).",
+      "text": "The T14 hardfork is scheduled for mainnet at 23:00 MYT on 8 Dec (15:00 UTC).",
       "links": [
         { "label": "Tempo docs: T14 upgrade", "url": "https://tempo.com/developers/docs/protocol/upgrades/t14" }
       ]

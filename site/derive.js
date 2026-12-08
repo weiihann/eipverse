@@ -154,3 +154,25 @@ export function summaryDayLabel(day) {
   const [y, m, d] = String(day).split('-').map(Number);
   return `${d} ${MON_SHORT[m - 1]} ${y}`;
 }
+
+/** Group summary items by chain, chains in `order` first; unknown chain names keep their first-seen order after those. */
+export function groupSummaryByChain(items, order) {
+  const groups = new Map();
+  for (const it of items) {
+    if (!groups.has(it.chain)) groups.set(it.chain, []);
+    groups.get(it.chain).push(it);
+  }
+  const rank = (c) => (order.includes(c) ? order.indexOf(c) : order.length);
+  return [...groups].map(([chain, list]) => ({ chain, items: list })).sort((a, b) => rank(a.chain) - rank(b.chain));
+}
+
+/** Header text for when the data was built, in the visitor's timezone. Drops the date when it is the summary day:
+ *  "data built 16:32 (2h ago)"; otherwise "data built 9 Dec 2026, 16:32 (1d ago)". Empty if `built` is not a time. */
+export function builtLabel(built, summaryDay, now = Date.now()) {
+  if (!Number.isFinite(built)) return '';
+  const d = new Date(built);
+  const localDay = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const full = lastUpdatedLabel(built, now).replace(/^last updated /, '');
+  const when = localDay === summaryDay ? full.replace(/^\d{1,2} \w{3} \d{4}, /, '') : full;
+  return `data built ${when}`;
+}
