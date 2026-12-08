@@ -147,3 +147,10 @@ export function lastUpdatedLabel(built, now = Date.now()) {
   const when = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(built);
   return `last updated ${when} (${agoLabel(built, now)})`;
 }
+
+const MON_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/** "2026-12-08" -> "8 Dec 2026" (a calendar day, no timezone shift). */
+export function summaryDayLabel(day) {
+  const [y, m, d] = String(day).split('-').map(Number);
+  return `${d} ${MON_SHORT[m - 1]} ${y}`;
+}

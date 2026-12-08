@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-08",
+  "items": [
+    {
+      "chain": "Polygon PoS",
+      "lead": "Salvador moved to block 99,034,200",
+      "text": "Stable bor v2.13.0 estimates it for around Mon 14 Dec 22:00 MYT. The betas had it at block 98,803,800, around Thu 10 Dec.",
+      "links": [
+        { "label": "bor v2.13.0 release notes", "url": "https://github.com/0xPolygon/bor/releases/tag/v2.13.0" }
+      ]
+    },
+    {
+      "chain": "BNB Chain",
+      "lead": "Jenner activated",
+      "text": "The Jenner hard fork activated on BSC mainnet at 10:30 MYT on 8 Dec. It adds the 0x70 millisecond-timestamp precompile, which answers on the public RPC.",
+      "links": [
+        { "label": "bsc params/config.go", "url": "https://github.com/bnb-chain/bsc/blob/4bd1c73016e31038a0ce9fdadce24d19d7128e25/params/config.go" },
+        { "label": "bsc core/vm/contracts.go", "url": "https://github.com/bnb-chain/bsc/blob/4bd1c73016e31038a0ce9fdadce24d19d7128e25/core/vm/contracts.go" }
+      ]
+    },
+    {
+      "chain": "Tempo",
+      "lead": "T14 scheduled for mainnet",
+      "text": "Tempo's T14 hardfork is scheduled for mainnet at 23:00 MYT on 8 Dec (15:00 UTC).",
+      "links": [
+        { "label": "Tempo docs: T14 upgrade", "url": "https://tempo.com/developers/docs/protocol/upgrades/t14" }
+      ]
+    },
+    {
+      "chain": "Ethereum",
+      "lead": "Glamsterdam on Hoodi",
+      "text": "Glamsterdam reaches the Hoodi testnet on 16 Dec at 03:12 MYT (15 Dec 19:12 UTC).",
+      "links": [
+        { "label": "eth-clients/hoodi README", "url": "https://github.com/eth-clients/hoodi/blob/615af5e5c734f1515f1ee1b9f935220bb2601b50/README.md#L35-L38" }
+      ]
+    }
+  ]
+}

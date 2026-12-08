@@ -6,6 +6,7 @@ import { loadDiffs, validateDiffs } from './lib/diffs.js';
 import { writeAgentFiles } from './lib/agent-files.js';
 import { writeChanges } from './lib/changes.js';
 import { collectPosts } from './lib/feed.js';
+import { loadSummary } from './lib/summary.js';
 
 export const RESEARCH_DAYS = 90;
 
@@ -50,7 +51,7 @@ async function main() {
     return r;
   }));
   const taxonomy = Object.fromEntries(Object.entries(SUBS).map(([t, subs]) => [t, subs.map(([id, label]) => [id, label])]));
-  const data = { generated_at: new Date().toISOString(), taxonomy, chains, research: await loadResearch() };
+  const data = { generated_at: new Date().toISOString(), taxonomy, chains, research: await loadResearch(), summary: await loadSummary() };
   await writeFile(new URL('./site/data.json', import.meta.url), JSON.stringify(data));
   await writeDiffs();
   const n = await writeAgentFiles(data);

@@ -2,7 +2,7 @@
 import { CHAINS as CHAIN_LIST } from './chains.js';
 import { changeLabel, groupByWeek } from './changes.js';
 import { parseCols, serializeCols, toggleCol, rowState, MIN_COLS, MAX_COLS } from './compare.js';
-import { sortNewestFirst, upgradesByChain, statusBucket, statedTime, targetsUpgrade, isUpgrade, sourceLabel, sourceList, presentChains, lastUpdatedLabel } from './derive.js';
+import { sortNewestFirst, upgradesByChain, statusBucket, statedTime, targetsUpgrade, isUpgrade, sourceLabel, sourceList, presentChains, lastUpdatedLabel, summaryDayLabel } from './derive.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -251,8 +251,7 @@ function renderFilters() {
   const kindWord = state.kind === 'protocol' ? 'protocol proposals' : state.kind === 'app standard' ? 'app standards' : 'proposals';
   $('summary').innerHTML = `<span class="count"><b data-shown="${shown.length}">${fmtN(shown.length)}</b> ${kindWord}${state.scope === 'active' && !state.status ? ', active &amp; upcoming' : ''}<span class="of"> of ${fmtN(ALL.length)}</span></span>`
     + active.map(([k, l, v]) => `<button class="fpill" data-clear="${k}"${v ? ` data-v="${esc(v)}"` : ''} aria-label="Remove filter">${l}${icon.x}</button>`).join('')
-    + (!isDefault ? `<button class="link" data-reset>Reset</button>` : '')
-    + updatedBanner();
+    + (!isDefault ? `<button class="link" data-reset>Reset</button>` : '');
   for (const b of $('summary').querySelectorAll('[data-clear]')) b.onclick = () => {
     const k = b.dataset.clear;
     if (k === 'chain') return set({ chain: chainSel().filter((c) => c !== b.dataset.v).join(',') });
@@ -262,12 +261,20 @@ function renderFilters() {
   return shown;
 }
 
-// Proposals view only: when this site's data was last built (data.json generated_at), in the visitor's local timezone.
-function updatedBanner() {
-  const label = state.view === 'proposals' ? lastUpdatedLabel(BUILT) : '';
-  return label ? `<time class="updated" datetime="${esc(DATA.generated_at)}">${esc(label)}</time>` : '';
+// Daily summary box at the top of the Proposals view, from data/summary.json (carried in data.json as `summary`).
+// Header: title, tagline, and on the right the summary day plus when the site data was built (visitor's local timezone).
+function renderDaily() {
+  const box = $('daily');
+  const s = DATA.summary;
+  box.hidden = state.view !== 'proposals' || !s;
+  if (box.hidden) return;
+  const built = lastUpdatedLabel(BUILT).replace(/^last updated/, 'data built');
+  box.innerHTML = `<div class="daily-in"><div class="daily-h"><h2 id="daily-title">daily summary</h2><span class="daily-tag">what changed across chains</span>`
+    + `<span class="daily-when">Updated ${esc(summaryDayLabel(s.date))}${built ? ` · <time datetime="${esc(DATA.generated_at)}">${esc(built)}</time>` : ''}</span></div>`
+    + `<ul class="daily-list">${s.items.map((it) => `<li><span class="daily-arrow" aria-hidden="true">→</span><p><b>${esc(it.lead)}:</b> ${esc(it.text)} `
+      + it.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ') + `</p></li>`).join('')}</ul></div>`;
 }
-setInterval(() => { const el = document.querySelector('.summary .updated'); if (el) el.textContent = lastUpdatedLabel(BUILT); }, 60e3);
+setInterval(() => { const el = document.querySelector('.daily-when time'); if (el) el.textContent = lastUpdatedLabel(BUILT).replace(/^last updated/, 'data built'); }, 60e3);
 
 // ---------- shared forks ----------
 // A fork that ships another chain's proposals (Gnosis/Polygon on Ethereum) points at those rows.
@@ -707,6 +714,7 @@ function render() {
   for (const v of VIEWS) $(`v-${v}`).hidden = state.view !== v;
   const filt = ['proposals', 'layers'].includes(state.view);
   $('filters').hidden = !filt;
+  renderDaily();
   if (state.view !== lastView) { limit = 300; lastView = state.view; }
   if (openPop && !(filt || (state.view === 'diff' && openPop === 'dg'))) closePop();
   const shown = filt ? renderFilters() : [];
