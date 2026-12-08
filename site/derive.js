@@ -130,3 +130,20 @@ export function presentChains(order, rows) {
   const have = new Set(rows.map((r) => r.chain));
   return order.filter((c) => have.has(c));
 }
+
+/** "3h ago" for a past time; "just now" under a minute (or a clock slightly ahead). */
+function agoLabel(t, now = Date.now()) {
+  const m = Math.floor((now - t) / 60e3);
+  if (m < 1) return 'just now';
+  if (m < 60) return `${m}m ago`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return `${h}h ago`;
+  return `${Math.floor(h / 24)}d ago`;
+}
+
+/** Proposals banner text, in the visitor's local timezone: "last updated 8 Dec 2026, 13:37 (2h ago)". Empty if `built` is not a time. */
+export function lastUpdatedLabel(built, now = Date.now()) {
+  if (!Number.isFinite(built)) return '';
+  const when = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(built);
+  return `last updated ${when} (${agoLabel(built, now)})`;
+}

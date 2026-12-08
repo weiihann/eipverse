@@ -321,6 +321,8 @@ main { padding-bottom: 32px; }
 .seg-sm button { padding: 3px 9px; font-size: 12px; }
 .summary .count { margin-right: 4px; }
 .summary .of { color: var(--i4); }
+.summary .updated { margin-left: auto; color: var(--i4); white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .summary .updated { margin-left: 0; flex-basis: 100%; } }
 .fpill { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 6px 0 9px; border-radius: 999px; background: var(--s2); color: var(--i1); font-size: 12px; white-space: nowrap; }
 .fpill .logo { width: 13px; height: 13px; }
 .fpill svg { width: 12px; height: 12px; color: var(--i4); }
