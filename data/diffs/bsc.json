@@ -202,9 +202,9 @@
   "evm.baseline": {
    "mark": "~",
    "value": "Osaka, partial (7 of 13 Fusaka EIPs)",
-   "note": "Osaka/Mendel activated 2026-04-28 02:30 UTC. Rejected: EIP-7642, 7594, 7892, 7917, 7918, 7935. Pasteur (2026-08-25) added BSC-only changes. Next: Jenner (meta BEP-718: BEP-702, 703, 706) scheduled for mainnet 2026-12-08 02:30 UTC; hard fork release v1.8.2 is out (the docs notice still says it is unpublished).",
+   "note": "Osaka/Mendel activated 2026-04-28 02:30 UTC. Rejected: EIP-7642, 7594, 7892, 7917, 7918, 7935. Pasteur (2026-08-25) added BSC-only changes. Latest fork: Jenner (meta BEP-718: BEP-702, 703, 706), mainnet activation time 2026-12-08 02:30 UTC has passed; the chain is producing blocks past it and the 0x70 precompile answers on the public RPC. Shipped in bsc v1.8.2 (hotfix v1.8.2-hotfix on 2026-12-03).",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-08",
    "sources": [
     {
      "label": "BEP-658",
@@ -278,9 +278,9 @@
   "precompiles.added": {
    "mark": "+",
    "value": "0x66 BLS verify, 0x67 CometBFT light block, 0x68 double-sign evidence, 0x69 secp256k1 recover",
-   "note": "Cross-chain/consensus precompiles; 0x64/0x65 (Tendermint header, IAVL proof) deprecated since Pasteur. P256 at 0x100 since Haber (BEP-381). Jenner (scheduled 2026-12-08) adds 0x70 millisecond timestamp.",
+   "note": "Cross-chain/consensus precompiles; 0x64/0x65 (Tendermint header, IAVL proof) deprecated since Pasteur. P256 at 0x100 since Haber (BEP-381). Jenner (activated 2026-12-08 02:30 UTC) adds 0x70 millisecond timestamp; an eth_call to 0x70 on bsc-dataseed.bnbchain.org returned a millisecond timestamp on 2026-12-08.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-08",
    "sources": [
     {
      "label": "bsc core/vm/contracts.go",
@@ -519,5 +519,5 @@
    ]
   }
  },
- "as_of": "2026-11-23"
+ "as_of": "2026-12-08"
 }

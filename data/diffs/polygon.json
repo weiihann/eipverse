@@ -136,13 +136,13 @@
   "evm.baseline": {
    "mark": "~",
    "value": "Prague + selected Osaka EIPs",
-   "note": "Prague at block 73,440,256; EIP-7823/7825/7883 in Madhugiri, CLZ in Lisovo. Latest fork: Uburu (block 96,787,900; state-sync change, no EVM change). Next: Salvador, rescheduled in bor v2.13.0-beta to mainnet block 98,803,800 (~2026-12-10 14:00 UTC; Amoy activated 2026-12-03), an irregular state change that installs sweeper code at five blocked addresses; only in pre-releases so far (v2.13.0-beta5), not a stable bor release.",
+   "note": "Prague at block 73,440,256; EIP-7823/7825/7883 in Madhugiri, CLZ in Lisovo. Latest fork: Uburu (block 96,787,900; state-sync change, no EVM change). Next: Salvador at mainnet block 99,034,200 (~2026-12-14 14:00 UTC, estimated; Amoy activated 2026-12-03), set in stable bor v2.13.0, which moved it from block 98,803,800 used in the betas. An irregular state change that installs sweeper code at five blocked addresses to recover their native POL.",
    "kind": "doc",
-   "as_of": "2026-12-07",
+   "as_of": "2026-12-08",
    "sources": [
     {
-     "label": "bor mainnet chain config",
-     "url": "https://github.com/0xPolygon/bor/blob/cefbcfd4078e7a6cdb8e7642bc26e3589e05e7ab/internal/cli/server/chains/mainnet.go"
+     "label": "bor v2.13.0 mainnet chain config (SalvadorBlock 99,034,200)",
+     "url": "https://github.com/0xPolygon/bor/blob/8b3c8bf9579881f54aa9f49daffcfe1f7369e963/internal/cli/server/chains/mainnet.go"
     },
     {
      "label": "PIP-76",
@@ -157,12 +157,8 @@
      "url": "https://github.com/0xPolygon/bor/releases/tag/v2.11.0"
     },
     {
-     "label": "bor v2.13.0-beta5 mainnet config: SalvadorBlock 98,803,800",
-     "url": "https://github.com/0xPolygon/bor/blob/3c8fa3c77d9aacfef283161fdb02e2f90c23bcfd/internal/cli/server/chains/mainnet.go#L51"
-    },
-    {
-     "label": "bor v2.13.0-beta5 release notes (Salvador: Amoy 54,483,500 activated 2026-12-03; mainnet 98,803,800 ~2026-12-10)",
-     "url": "https://github.com/0xPolygon/bor/releases/tag/v2.13.0-beta5"
+     "label": "bor v2.13.0 release notes (Salvador: mainnet 99,034,200 ~2026-12-14; moved from 98,803,800)",
+     "url": "https://github.com/0xPolygon/bor/releases/tag/v2.13.0"
     }
    ]
   },
@@ -476,5 +472,5 @@
    ]
   }
  },
- "as_of": "2026-12-07"
+ "as_of": "2026-12-08"
 }
