@@ -1,37 +1,52 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "items": [
     {
-      "chain": "Polygon PoS",
-      "lead": "Salvador moved to block 99,034,200",
-      "text": "Stable bor v2.13.0 estimates it for around Mon 14 Dec 22:00 MYT. The betas had it at block 98,803,800, around Thu 10 Dec.",
-      "links": [
-        { "label": "bor v2.13.0 release notes", "url": "https://github.com/0xPolygon/bor/releases/tag/v2.13.0" }
-      ]
-    },
-    {
-      "chain": "BNB Chain",
-      "lead": "Jenner activated",
-      "text": "The Jenner hard fork activated on mainnet at 10:30 MYT on 8 Dec. It adds the 0x70 millisecond-timestamp precompile, which answers on the public RPC.",
-      "links": [
-        { "label": "bsc params/config.go", "url": "https://github.com/bnb-chain/bsc/blob/4bd1c73016e31038a0ce9fdadce24d19d7128e25/params/config.go" },
-        { "label": "bsc core/vm/contracts.go", "url": "https://github.com/bnb-chain/bsc/blob/4bd1c73016e31038a0ce9fdadce24d19d7128e25/core/vm/contracts.go" }
-      ]
-    },
-    {
       "chain": "Tempo",
-      "lead": "T14 scheduled for mainnet",
-      "text": "The T14 hardfork is scheduled for mainnet at 23:00 MYT on 8 Dec (15:00 UTC).",
+      "lead": "T14 activated",
+      "text": "The T14 hardfork went live on mainnet at 23:00 MYT on 8 Dec (15:00 UTC), bringing configurable accounts with several signers and a threshold. T15 is targeted for mainnet on 12 Jan 2027; the exact time is set when its release ships.",
       "links": [
-        { "label": "Tempo docs: T14 upgrade", "url": "https://tempo.com/developers/docs/protocol/upgrades/t14" }
+        {
+          "label": "Tempo docs: T14 upgrade",
+          "url": "https://tempo.com/developers/docs/protocol/upgrades/t14"
+        },
+        {
+          "label": "Tempo docs: network upgrades",
+          "url": "https://tempo.com/developers/docs/protocol/upgrades"
+        }
+      ]
+    },
+    {
+      "chain": "Polygon PoS",
+      "lead": "Salvador next week",
+      "text": "Salvador activates at block 99,034,200, around Mon 14 Dec 22:00 MYT at the current block rate.",
+      "links": [
+        {
+          "label": "bor v2.13.0 release notes",
+          "url": "https://github.com/0xPolygon/bor/releases/tag/v2.13.0"
+        }
       ]
     },
     {
       "chain": "Ethereum",
       "lead": "Glamsterdam on Hoodi",
-      "text": "Glamsterdam reaches the Hoodi testnet on 16 Dec at 03:12 MYT (15 Dec 19:12 UTC).",
+      "text": "Glamsterdam reaches the Hoodi testnet on 16 Dec at 03:12 MYT (15 Dec 19:12 UTC). No mainnet date yet.",
       "links": [
-        { "label": "eth-clients/hoodi README", "url": "https://github.com/eth-clients/hoodi/blob/615af5e5c734f1515f1ee1b9f935220bb2601b50/README.md#L35-L38" }
+        {
+          "label": "eth-clients/hoodi README",
+          "url": "https://github.com/eth-clients/hoodi/blob/615af5e5c734f1515f1ee1b9f935220bb2601b50/README.md#L35-L38"
+        }
+      ]
+    },
+    {
+      "chain": "Solana",
+      "lead": "SIMD-0599 fully activated",
+      "text": "The feature gate that removes inactive stakes from stake delegations moved to Fully Activated in Anza's feature gate tracker.",
+      "links": [
+        {
+          "label": "Anza feature gate tracker",
+          "url": "https://github.com/anza-xyz/agave/wiki/Feature-Gate-Tracker-Schedule"
+        }
       ]
     }
   ]
