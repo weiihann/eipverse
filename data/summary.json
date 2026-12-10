@@ -1,25 +1,10 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "items": [
     {
-      "chain": "Tempo",
-      "lead": "T14 activated",
-      "text": "The T14 hardfork went live on mainnet at 23:00 MYT on 8 Dec (15:00 UTC), bringing configurable accounts with several signers and a threshold. T15 is targeted for mainnet on 12 Jan 2027; the exact time is set when its release ships.",
-      "links": [
-        {
-          "label": "Tempo docs: T14 upgrade",
-          "url": "https://tempo.com/developers/docs/protocol/upgrades/t14"
-        },
-        {
-          "label": "Tempo docs: network upgrades",
-          "url": "https://tempo.com/developers/docs/protocol/upgrades"
-        }
-      ]
-    },
-    {
       "chain": "Polygon PoS",
-      "lead": "Salvador next week",
-      "text": "Salvador activates at block 99,034,200, around Mon 14 Dec 22:00 MYT at the current block rate.",
+      "lead": "Salvador on Monday",
+      "text": "Salvador activates at block 99,034,200, around Mon 14 Dec 22:00 MYT at the current 1.5 s block rate.",
       "links": [
         {
           "label": "bor v2.13.0 release notes",
@@ -40,12 +25,16 @@
     },
     {
       "chain": "Solana",
-      "lead": "SIMD-0599 fully activated",
-      "text": "The feature gate that removes inactive stakes from stake delegations moved to Fully Activated in Anza's feature gate tracker.",
+      "lead": "SIMD-0437-3 fully activated",
+      "text": "The third rent cut in SIMD-0437, which sets lamports per byte to 2575, moved to Fully Activated in Anza's feature gate tracker. The next step, 1322, is pending testnet activation.",
       "links": [
         {
           "label": "Anza feature gate tracker",
           "url": "https://github.com/anza-xyz/agave/wiki/Feature-Gate-Tracker-Schedule"
+        },
+        {
+          "label": "SIMD-0437",
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0437-incremental-rent-reduction.md"
         }
       ]
     }
