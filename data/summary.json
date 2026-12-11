@@ -1,17 +1,6 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "items": [
-    {
-      "chain": "Polygon PoS",
-      "lead": "Salvador on Monday",
-      "text": "Salvador activates at block 99,034,200, around Mon 14 Dec 22:00 MYT at the current 1.5 s block rate.",
-      "links": [
-        {
-          "label": "bor v2.13.0 release notes",
-          "url": "https://github.com/0xPolygon/bor/releases/tag/v2.13.0"
-        }
-      ]
-    },
     {
       "chain": "Ethereum",
       "lead": "Glamsterdam on Hoodi",
@@ -24,17 +13,39 @@
       ]
     },
     {
+      "chain": "Polygon PoS",
+      "lead": "Salvador on Monday",
+      "text": "Salvador activates at block 99,034,200, around Mon 14 Dec 22:00 MYT at the current 1.5 s block rate.",
+      "links": [
+        {
+          "label": "bor v2.13.0 release notes",
+          "url": "https://github.com/0xPolygon/bor/releases/tag/v2.13.0"
+        }
+      ]
+    },
+    {
+      "chain": "Optimism / OP Stack",
+      "lead": "Lagoon on OP Sepolia",
+      "text": "Lagoon's OP Sepolia activation time passed at 00:00 MYT today (10 Dec 16:00 UTC). On OP Mainnet the L1 migration is set for 14 Dec and Lagoon for 12 Jan 00:00 MYT (11 Jan 16:00 UTC), pending Optimism Governance approval.",
+      "links": [
+        {
+          "label": "Upgrade 22 notice",
+          "url": "https://docs.optimism.io/notices/upgrade-22"
+        }
+      ]
+    },
+    {
       "chain": "Solana",
-      "lead": "SIMD-0437-3 fully activated",
-      "text": "The third rent cut in SIMD-0437, which sets lamports per byte to 2575, moved to Fully Activated in Anza's feature gate tracker. The next step, 1322, is pending testnet activation.",
+      "lead": "SIMD-0500 fully activated",
+      "text": "Disabling deployment of SBPF v0, v1 and v2 programs moved to Fully Activated. The nine gates pending testnet activation now carry new keys and require Agave v4.5.0 or Firedancer v26.11.0, the next testnet version floor.",
       "links": [
         {
           "label": "Anza feature gate tracker",
           "url": "https://github.com/anza-xyz/agave/wiki/Feature-Gate-Tracker-Schedule"
         },
         {
-          "label": "SIMD-0437",
-          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0437-incremental-rent-reduction.md"
+          "label": "SIMD-0500",
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0500-disable-deployment-of-sbpf-v0-v1-v2.md"
         }
       ]
     }
