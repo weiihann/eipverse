@@ -1,14 +1,18 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "items": [
     {
       "chain": "Ethereum",
-      "lead": "Glamsterdam on Hoodi",
-      "text": "Glamsterdam reaches the Hoodi testnet on 16 Dec at 03:12 MYT (15 Dec 19:12 UTC). No mainnet date yet.",
+      "lead": "Glamsterdam on Hoodi this week",
+      "text": "Glamsterdam reaches the Hoodi testnet on Wed 16 Dec at 03:12 MYT (15 Dec 19:12 UTC, epoch 143616). The Glamsterdam meta EIP now lists the same Hoodi time; mainnet is still blank.",
       "links": [
         {
           "label": "eth-clients/hoodi README",
           "url": "https://github.com/eth-clients/hoodi/blob/615af5e5c734f1515f1ee1b9f935220bb2601b50/README.md#L35-L38"
+        },
+        {
+          "label": "EIP-7773",
+          "url": "https://github.com/ethereum/EIPs/blob/b8ced4e56e10f5c335991cde51bbcaf1c264f9ad/EIPS/eip-7773.md"
         }
       ]
     },
@@ -25,8 +29,8 @@
     },
     {
       "chain": "Optimism / OP Stack",
-      "lead": "Lagoon on OP Sepolia",
-      "text": "Lagoon's OP Sepolia activation time passed at 00:00 MYT today (10 Dec 16:00 UTC). On OP Mainnet the L1 migration is set for 14 Dec and Lagoon for 12 Jan 00:00 MYT (11 Jan 16:00 UTC), pending Optimism Governance approval.",
+      "lead": "Mainnet L1 migration on Monday",
+      "text": "The Upgrade 22 L1 contract upgrade and migration for OP Mainnet and Unichain is set for Mon 14 Dec, pending Optimism Governance approval; it invalidates withdrawal proofs not yet finalized. Lagoon follows on 12 Jan 00:00 MYT (11 Jan 16:00 UTC).",
       "links": [
         {
           "label": "Upgrade 22 notice",
@@ -36,16 +40,16 @@
     },
     {
       "chain": "Solana",
-      "lead": "SIMD-0500 fully activated",
-      "text": "Disabling deployment of SBPF v0, v1 and v2 programs moved to Fully Activated. The nine gates pending testnet activation now carry new keys and require Agave v4.5.0 or Firedancer v26.11.0, the next testnet version floor.",
+      "lead": "v4.5 feature activations from 14 Dec",
+      "text": "Anza marked Agave v4.5 recommended for general mainnet adoption as of 8 Dec. Mainnet activation of v4.5 feature gates is targeted to begin 14 Dec; the schedule is tentative.",
       "links": [
+        {
+          "label": "Agave v4.5 release schedule",
+          "url": "https://github.com/anza-xyz/agave/wiki/v4.5-Release-Schedule"
+        },
         {
           "label": "Anza feature gate tracker",
           "url": "https://github.com/anza-xyz/agave/wiki/Feature-Gate-Tracker-Schedule"
-        },
-        {
-          "label": "SIMD-0500",
-          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0500-disable-deployment-of-sbpf-v0-v1-v2.md"
         }
       ]
     }
