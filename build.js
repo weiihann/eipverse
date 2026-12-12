@@ -4,7 +4,8 @@ import { readdir, writeFile } from 'node:fs/promises';
 import { classify, SUBS } from './lib/tags.js';
 import { loadDiffs, validateDiffs } from './lib/diffs.js';
 import { writeAgentFiles } from './lib/agent-files.js';
-import { writeChanges } from './lib/changes.js';
+import { writeChanges, getJson, ORIGIN } from './lib/changes.js';
+import { retainOnchain } from './adapters/arbitrum.js';
 import { collectPosts } from './lib/feed.js';
 import { loadSummary } from './lib/summary.js';
 
@@ -41,6 +42,20 @@ async function loadResearch(now = new Date()) {
   return research;
 }
 
+// Arbitrum: an on-chain vote that reached a terminal state keeps that status after it ages out of the adapter's ~40-day
+// RPC scan. The previous build is the live data.json, so this survives fresh CI runs. Throws if it cannot be read,
+// rather than deploy rows that fall back to their Snapshot status.
+async function retainArbitrum(chains) {
+  const arb = chains.find((c) => c.chain === 'Arbitrum' && c.status === 'ok');
+  if (!arb) return;
+  const prev = await getJson(`${ORIGIN}/data.json`);
+  if (prev.error) throw new Error(`cannot read ${ORIGIN}/data.json (${prev.error}); not dropping retained Arbitrum on-chain statuses`);
+  const known = prev.json?.chains?.find((c) => c.chain === 'Arbitrum')?.proposals || [];
+  arb.proposals = retainOnchain(arb.proposals, known);
+  for (const p of arb.proposals) Object.assign(p, classify(p));
+  arb.count = arb.proposals.length;
+}
+
 async function main() {
   if (process.argv.includes('--diffs-only')) return writeDiffs();
   const files = (await readdir(new URL('./adapters/', import.meta.url))).filter((f) => f.endsWith('.js')).sort();
@@ -50,6 +65,7 @@ async function main() {
     console.log(`${r.chain.padEnd(22)} ${r.status.padEnd(6)} ${String(r.count).padStart(5)} rows  ${Date.now() - t}ms ${r.reason || ''}`);
     return r;
   }));
+  await retainArbitrum(chains);
   const taxonomy = Object.fromEntries(Object.entries(SUBS).map(([t, subs]) => [t, subs.map(([id, label]) => [id, label])]));
   const data = { generated_at: new Date().toISOString(), taxonomy, chains, research: await loadResearch(), summary: await loadSummary() };
   await writeFile(new URL('./site/data.json', import.meta.url), JSON.stringify(data));

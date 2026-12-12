@@ -132,6 +132,41 @@ export function linkUpgrades(rows, ups) {
   return rows;
 }
 
+// Terminal governor states (OpenZeppelin ProposalState). A proposal in one of these can no longer change, so once seen
+// it stays true after the vote's ProposalCreated log ages out of the ~40-day scan.
+const TERMINAL = /^on-chain (canceled|defeated|expired|executed) \(/;
+
+/** Last known on-chain rows that the live site no longer shows, because their vote aged out of the scan before
+ *  retention existed. Each was read from the governor and matches an earlier published build. */
+export const REMEMBERED = [
+  // Proposed on-chain 2026-10-26; Core Governor state() = executed (checked 2026-12-12). Dropped to "Snapshot closed" on 2026-12-12.
+  {
+    id: 'snapshot:0x6bb55945', title: '[CONSTITUTIONAL] AIP: Update Arbitrum One and Nova L1-Pricing Parameters for Ethereum Glamsterdam',
+    status: 'on-chain executed (Core Governor)', type: 'AIP (on-chain, Core Governor)',
+    url: 'https://www.tally.xyz/gov/arbitrum/proposal/13896834153453164714583864120890761874146246873313169704564229689026944142588',
+    proposed: '2026-10-26',
+  },
+];
+
+/** Keep the last known terminal on-chain status when this build's scan no longer sees the on-chain vote.
+ *  known: Arbitrum rows from the previous build (live data.json). Fresh on-chain data always wins.
+ *  A known terminal row whose id vanished from this build (an on-chain vote with no forum or Snapshot row) is added back. */
+export function retainOnchain(rows, known = []) {
+  const last = new Map();
+  for (const k of [...REMEMBERED, ...known]) if (k && TERMINAL.test(k.status || '')) last.set(k.id, k);
+  const proposed = (k) => k.proposed || k.dates?.find((d) => d.label === 'proposed on-chain')?.value;
+  const out = rows.map((r) => {
+    const k = last.get(r.id);
+    if (!k || /^on-chain /.test(r.status || '')) return r;
+    const p = proposed(k);
+    const dates = p && !r.dates.some((d) => d.label === 'proposed on-chain') ? [...r.dates, { label: 'proposed on-chain', value: p }] : r.dates;
+    return { ...r, status: k.status, url: k.url, type: k.type, dates };
+  });
+  const ids = new Set(rows.map((r) => r.id));
+  for (const k of last.values()) if (!ids.has(k.id) && k.chain === CHAIN && Array.isArray(k.dates)) out.push(k);
+  return out;
+}
+
 async function rpc(method, params) {
   const r = await fetchJson(RPC, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
   if (r.error) throw new Error(`${method}: ${r.error.message}`);
@@ -200,7 +235,7 @@ export default {
       notes: [
         'Upgrade status and dates come from the official table; Snapshot votes get a target upgrade only when that table links the vote.',
         'One row per proposal: a forum draft, its Snapshot temp check and its on-chain vote are joined when their titles match (ignoring [Constitutional]/AIP prefixes); the latest stage sets the status and link.',
-        `On-chain proposals are read from the governors' ProposalCreated logs over the last ~${SCAN_BLOCKS / 1e6}M blocks (about 40 days), with live state() from the contract; older on-chain votes are covered by their Snapshot rows. Tally's API needs a key, so links go to the public Tally page.`,
+        `On-chain proposals are read from the governors' ProposalCreated logs over the last ~${SCAN_BLOCKS / 1e6}M blocks (about 40 days), with live state() from the contract; once an on-chain vote reaches a terminal state (canceled, defeated, expired, executed), later builds keep that last known status from the previous build after the vote ages out of the scan. Tally's API needs a key, so links go to the public Tally page.`,
         ...notes,
       ],
     };
