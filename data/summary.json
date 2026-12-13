@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "items": [
     {
       "chain": "Ethereum",
-      "lead": "Glamsterdam on Hoodi this week",
-      "text": "Glamsterdam reaches the Hoodi testnet on Wed 16 Dec at 03:12 MYT (15 Dec 19:12 UTC, epoch 143616). The Glamsterdam meta EIP now lists the same Hoodi time; mainnet is still blank.",
+      "lead": "Glamsterdam on Hoodi on Wednesday",
+      "text": "Glamsterdam reaches the Hoodi testnet on Wed 16 Dec at 03:12 MYT (15 Dec 19:12 UTC, epoch 143616). Mainnet is still blank in the Glamsterdam meta EIP.",
       "links": [
         {
           "label": "eth-clients/hoodi README",
@@ -19,7 +19,7 @@
     {
       "chain": "Polygon PoS",
       "lead": "Salvador on Monday",
-      "text": "Salvador activates at block 99,034,200, around Mon 14 Dec 22:00 MYT at the current 1.5 s block rate.",
+      "text": "Salvador activates at block 99,034,200, around Mon 14 Dec 22:00 MYT at the current 1.5 s block rate (about 87,600 blocks to go on 13 Dec).",
       "links": [
         {
           "label": "bor v2.13.0 release notes",
@@ -40,16 +40,20 @@
     },
     {
       "chain": "Solana",
-      "lead": "v4.5 feature activations from 14 Dec",
-      "text": "Anza marked Agave v4.5 recommended for general mainnet adoption as of 8 Dec. Mainnet activation of v4.5 feature gates is targeted to begin 14 Dec; the schedule is tentative.",
+      "lead": "SIMD-0433 live, v4.5 gates from Monday",
+      "text": "SIMD-0433 (loader v3 sets program data to the ELF length on upgrade) activated on mainnet at epoch 1112, Sat 12 Dec 07:18 MYT (11 Dec 23:18 UTC); no mainnet gates are pending now. Activation of v4.5 feature gates is targeted to begin Mon 14 Dec; the schedule is tentative.",
       "links": [
-        {
-          "label": "Agave v4.5 release schedule",
-          "url": "https://github.com/anza-xyz/agave/wiki/v4.5-Release-Schedule"
-        },
         {
           "label": "Anza feature gate tracker",
           "url": "https://github.com/anza-xyz/agave/wiki/Feature-Gate-Tracker-Schedule"
+        },
+        {
+          "label": "SIMD-0433",
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0433-loader-v3-set-program-data-to-elf-length.md"
+        },
+        {
+          "label": "Agave v4.5 release schedule",
+          "url": "https://github.com/anza-xyz/agave/wiki/v4.5-Release-Schedule"
         }
       ]
     }
