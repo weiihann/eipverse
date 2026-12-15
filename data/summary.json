@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "items": [
     {
       "chain": "Ethereum",
-      "lead": "Glamsterdam on Hoodi on Wednesday",
+      "lead": "Glamsterdam on Hoodi tonight",
       "text": "Glamsterdam reaches the Hoodi testnet on Wed 16 Dec at 03:12 MYT (15 Dec 19:12 UTC, epoch 143616). Mainnet is still blank in the Glamsterdam meta EIP.",
       "links": [
         {
@@ -18,8 +18,8 @@
     },
     {
       "chain": "Polygon PoS",
-      "lead": "Salvador tonight",
-      "text": "Salvador activates at block 99,034,200, around Mon 14 Dec 22:00 MYT (14:00 UTC) at the current 1.5 s block rate; about 29,800 blocks were left at 09:35 MYT.",
+      "lead": "Salvador is live",
+      "text": "Salvador activated on mainnet at block 99,034,200, on 14 Dec at 22:00 MYT (14:00 UTC), as set in bor v2.13.0.",
       "links": [
         {
           "label": "bor v2.13.0 release notes",
@@ -29,8 +29,8 @@
     },
     {
       "chain": "Optimism / OP Stack",
-      "lead": "Mainnet L1 migration today",
-      "text": "The Upgrade 22 L1 contract upgrade and migration for OP Mainnet and Unichain is set for today, Mon 14 Dec, pending Optimism Governance approval; it invalidates withdrawal proofs not yet finalized. Lagoon follows on 12 Jan 00:00 MYT (11 Jan 16:00 UTC).",
+      "lead": "Mainnet L1 migration pending approval",
+      "text": "The Upgrade 22 L1 migration for OP Mainnet and Unichain was set for Mon 14 Dec, pending Optimism Governance approval; the notice still lists it as pending. Lagoon follows on 12 Jan 00:00 MYT (11 Jan 16:00 UTC).",
       "links": [
         {
           "label": "Upgrade 22 notice",
@@ -40,8 +40,8 @@
     },
     {
       "chain": "Solana",
-      "lead": "v4.5 gate activations due to start",
-      "text": "Mainnet v4.5 feature activations are targeted to begin today, Mon 14 Dec; the schedule is tentative. No gate is listed as pending on mainnet yet, and the v4.5 gates still await testnet activation.",
+      "lead": "v4.5 gate activations starting",
+      "text": "Mainnet v4.5 feature activations were targeted to begin Mon 14 Dec; the schedule is tentative. The tracker still lists no gate as pending on mainnet.",
       "links": [
         {
           "label": "Agave v4.5 release schedule",

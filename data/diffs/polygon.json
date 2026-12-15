@@ -136,9 +136,9 @@
   "evm.baseline": {
    "mark": "~",
    "value": "Prague + selected Osaka EIPs",
-   "note": "Prague at block 73,440,256; EIP-7823/7825/7883 in Madhugiri, CLZ in Lisovo. Latest fork: Uburu (block 96,787,900; state-sync change, no EVM change). Next: Salvador at mainnet block 99,034,200 (~2026-12-14 14:00 UTC, estimated; Amoy activated 2026-12-03), set in stable bor v2.13.0, which moved it from block 98,803,800 used in the betas. An irregular state change that installs sweeper code at five blocked addresses to recover their native POL.",
+   "note": "Prague at block 73,440,256; EIP-7823/7825/7883 in Madhugiri, CLZ in Lisovo. Latest fork: Salvador, active on mainnet since block 99,034,200 (14 Dec 2026 14:00:18 UTC, read from public RPC), set in stable bor v2.13.0, which moved it from block 98,803,800 used in the betas. Before it: Uburu (block 96,787,900; state-sync change, no EVM change). An irregular state change that installs sweeper code at five blocked addresses to recover their native POL.",
    "kind": "doc",
-   "as_of": "2026-12-08",
+   "as_of": "2026-12-15",
    "sources": [
     {
      "label": "bor v2.13.0 mainnet chain config (SalvadorBlock 99,034,200)",
