@@ -175,9 +175,9 @@
   "evm.baseline": {
    "mark": "base",
    "value": "Osaka (Fusaka, Dec 3 2025)",
-   "note": "Mainnet activation 2025-12-03 21:49 UTC. Glamsterdam has no mainnet date; its Hoodi testnet fork is set for 2026-12-15 19:12 UTC (epoch 143616).",
+   "note": "Mainnet activation 2025-12-03 21:49 UTC. Glamsterdam has no mainnet date; it activated on the Hoodi testnet at epoch 143616 (2026-12-15 19:12 UTC, 16 Dec 03:12 MYT) and Hoodi has finalized past it (Hoodi beacon API: finalized fork version 0x80000910 since epoch 143616).",
    "kind": "doc",
-   "as_of": "2026-11-30",
+   "as_of": "2026-12-16",
    "sources": [
     {
      "label": "EIP-7607",
@@ -186,6 +186,10 @@
     {
      "label": "eth-clients/hoodi README: Glamsterdam (Gloas epoch 143616, Amsterdam time 1797361944)",
      "url": "https://github.com/eth-clients/hoodi/blob/615af5e5c734f1515f1ee1b9f935220bb2601b50/README.md#L35-L38"
+    },
+    {
+     "label": "Hoodi beacon API (publicnode) /eth/v1/beacon/states/finalized/fork, read 2026-12-16: current_version 0x80000910 (Gloas) at epoch 143616",
+     "url": "https://ethereum-hoodi-beacon-api.publicnode.com/eth/v1/beacon/states/finalized/fork"
     },
     {
      "label": "ethereum/pm: ACDC #192 (2026-11-26)",

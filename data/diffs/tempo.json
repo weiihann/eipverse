@@ -294,9 +294,9 @@
   "native.features": {
    "mark": "+",
    "value": "Payment lanes, fee sponsorship, TIP-403 policies, configurable accounts",
-   "note": "Reserved blockspace for payments; enshrined stablecoin DEX. T14 activated on mainnet 2026-12-08 15:00 UTC (23:00 MYT), adding configurable accounts with weighted owners and an approval threshold (TIP-1107). Next: T15, targeted for mainnet 2027-01-12 (target date; activation time set when the release is published), lets configurable accounts sign payment-channel vouchers (TIP-1166).",
+   "note": "Reserved blockspace for payments; enshrined stablecoin DEX. T14 activated on mainnet 2026-12-08 15:00 UTC (23:00 MYT), adding configurable accounts with weighted owners and an approval threshold (TIP-1107). Next: T15, targeted for mainnet 2027-01-12 (target date; activation time set when the release is published), lets configurable accounts sign payment-channel vouchers (TIP-1166). T16 is targeted for mainnet in mid-January 2027; scope and dates are not final.",
    "kind": "doc",
-   "as_of": "2026-12-09",
+   "as_of": "2026-12-16",
    "sources": [
     {
      "label": "Tempo docs: Payment lane specification",
@@ -323,7 +323,7 @@
      "url": "https://github.com/tempoxyz/tempo/releases/tag/tempo%2Fv1.19.0"
     },
     {
-     "label": "Tempo docs: Network upgrades (T14 active since 2026-12-08; T15 target 2027-01-12)",
+     "label": "Tempo docs: Network upgrades (T14 active since 2026-12-08; T15 target 2027-01-12; T16 mid-January 2027 target)",
      "url": "https://tempo.com/developers/docs/protocol/upgrades"
     },
     {

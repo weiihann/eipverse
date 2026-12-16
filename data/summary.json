@@ -1,14 +1,18 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "items": [
     {
       "chain": "Ethereum",
-      "lead": "Glamsterdam on Hoodi tonight",
-      "text": "Glamsterdam reaches the Hoodi testnet on Wed 16 Dec at 03:12 MYT (15 Dec 19:12 UTC, epoch 143616). Mainnet is still blank in the Glamsterdam meta EIP.",
+      "lead": "Glamsterdam is live on Hoodi",
+      "text": "Glamsterdam activated on the Hoodi testnet at epoch 143616 on Wed 16 Dec 03:12 MYT (15 Dec 19:12 UTC), and Hoodi has finalized past it. Mainnet is still blank in the Glamsterdam meta EIP.",
       "links": [
         {
           "label": "eth-clients/hoodi README",
           "url": "https://github.com/eth-clients/hoodi/blob/615af5e5c734f1515f1ee1b9f935220bb2601b50/README.md#L35-L38"
+        },
+        {
+          "label": "Hoodi finalized fork (beacon API)",
+          "url": "https://ethereum-hoodi-beacon-api.publicnode.com/eth/v1/beacon/states/finalized/fork"
         },
         {
           "label": "EIP-7773",
@@ -17,21 +21,18 @@
       ]
     },
     {
-      "chain": "Polygon PoS",
-      "lead": "Salvador is live",
-      "text": "Salvador activated on mainnet at block 99,034,200, on 14 Dec at 22:00 MYT (14:00 UTC), as set in bor v2.13.0.",
+      "chain": "Optimism / OP Stack",
+      "lead": "Upgrade 22 L1 migration done on mainnet",
+      "text": "The migration ran on 14 Dec at 22:44 MYT (14:44 UTC), so OP Mainnet and Unichain now share dispute contracts, and withdrawals proven before it must be proven again. Lagoon activates on 12 Jan at 00:00 MYT (11 Jan 16:00 UTC).",
       "links": [
         {
-          "label": "bor v2.13.0 release notes",
-          "url": "https://github.com/0xPolygon/bor/releases/tag/v2.13.0"
-        }
-      ]
-    },
-    {
-      "chain": "Optimism / OP Stack",
-      "lead": "Mainnet L1 migration pending approval",
-      "text": "The Upgrade 22 L1 migration for OP Mainnet and Unichain was set for Mon 14 Dec, pending Optimism Governance approval; the notice still lists it as pending. Lagoon follows on 12 Jan 00:00 MYT (11 Jan 16:00 UTC).",
-      "links": [
+          "label": "migration tx",
+          "url": "https://etherscan.io/tx/0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2"
+        },
+        {
+          "label": "superchain-registry #1454",
+          "url": "https://github.com/ethereum-optimism/superchain-registry/pull/1454"
+        },
         {
           "label": "Upgrade 22 notice",
           "url": "https://docs.optimism.io/notices/upgrade-22"
@@ -40,8 +41,8 @@
     },
     {
       "chain": "Solana",
-      "lead": "v4.5 gate activations starting",
-      "text": "Mainnet v4.5 feature activations were targeted to begin Mon 14 Dec; the schedule is tentative. The tracker still lists no gate as pending on mainnet.",
+      "lead": "v4.5 gate activations not started yet",
+      "text": "Mainnet v4.5 feature activations were targeted for 14 Dec but have no delivery date yet. The mainnet version floor is still Agave v4.4.1 and no gate is pending on mainnet.",
       "links": [
         {
           "label": "Agave v4.5 release schedule",
