@@ -164,6 +164,7 @@ test('audit: SSZ, tx validity, logs and repricings', () => {
   assert.ok(has(tag('EXP cost increase'), 'fee-market', 'repricing'));
   assert.ok(has(tag('Unified Transaction Content Floor'), 'fee-market', 'repricing'));
   assert.ok(has(tag('Precompile Falcon512 generic verifier'), 'crypto-precompiles', 'zk-pq'));
+  for (const t of ['Precompiles for SLH-DSA Verification', 'SLH-DSA Verification Precompile', 'leanXMSS Signing Protection Interchange']) assert.ok(has(tag(t), 'crypto-precompiles', 'zk-pq'), t); // hash-based post-quantum signatures
   assert.ok(!tag('eth_sendRawTransactionSync Method', 'returns the transaction hash').tags.includes('crypto-precompiles')); // a tx hash is not hashing research
   assert.ok(!tag('Announce EIP-6049 Deprecate SELFDESTRUCT').tags.includes('networking'));
 });

@@ -1,57 +1,40 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "items": [
     {
       "chain": "Ethereum",
-      "lead": "Glamsterdam is live on Hoodi",
-      "text": "Glamsterdam activated on the Hoodi testnet at epoch 143616 on Wed 16 Dec 03:12 MYT (15 Dec 19:12 UTC), and Hoodi has finalized past it. Mainnet is still blank in the Glamsterdam meta EIP.",
+      "lead": "New draft raises the max effective balance to 8,192 ETH",
+      "text": "EIP-8561 lets compounding validators opt in to a maximum effective balance of up to 8,192 ETH. Also new as drafts: EIP-8560 (limit attester slashing size) and EIP-8538 (SLH-DSA verification precompiles).",
       "links": [
-        {
-          "label": "eth-clients/hoodi README",
-          "url": "https://github.com/eth-clients/hoodi/blob/615af5e5c734f1515f1ee1b9f935220bb2601b50/README.md#L35-L38"
-        },
-        {
-          "label": "Hoodi finalized fork (beacon API)",
-          "url": "https://ethereum-hoodi-beacon-api.publicnode.com/eth/v1/beacon/states/finalized/fork"
-        },
-        {
-          "label": "EIP-7773",
-          "url": "https://github.com/ethereum/EIPs/blob/b8ced4e56e10f5c335991cde51bbcaf1c264f9ad/EIPS/eip-7773.md"
-        }
+        { "label": "EIP-8561", "url": "https://github.com/ethereum/EIPs/blob/7dcb5d6f9035d9b0316f1c62680096a52b712fac/EIPS/eip-8561.md" },
+        { "label": "EIP-8560", "url": "https://github.com/ethereum/EIPs/blob/50771581cadde81b95d89440f5a08b980e441f5e/EIPS/eip-8560.md" },
+        { "label": "EIP-8538", "url": "https://github.com/ethereum/EIPs/blob/c18f16f1f52ca697996b6070242aa6bcff89af4a/EIPS/eip-8538.md" }
+      ]
+    },
+    {
+      "chain": "Ethereum",
+      "lead": "Glamsterdam on tonight's ACDE agenda",
+      "text": "All Core Devs Execution #251 meets on Thu 17 Dec at 22:00 MYT (14:00 UTC) with Glamsterdam and Hegotá on the agenda. Glamsterdam is live on Hoodi; mainnet is still blank in the meta EIP.",
+      "links": [
+        { "label": "ACDE #251 agenda", "url": "https://github.com/ethereum/pm/issues/2336" },
+        { "label": "EIP-7773", "url": "https://github.com/ethereum/EIPs/blob/b8ced4e56e10f5c335991cde51bbcaf1c264f9ad/EIPS/eip-7773.md" }
       ]
     },
     {
       "chain": "Optimism / OP Stack",
-      "lead": "Upgrade 22 L1 migration done on mainnet",
-      "text": "The migration ran on 14 Dec at 22:44 MYT (14:44 UTC), so OP Mainnet and Unichain now share dispute contracts, and withdrawals proven before it must be proven again. Lagoon activates on 12 Jan at 00:00 MYT (11 Jan 16:00 UTC).",
+      "lead": "Lagoon activates on 12 Jan",
+      "text": "Lagoon activates on OP Mainnet and Unichain on Tue 12 Jan at 00:00 MYT (11 Jan 16:00:01 UTC), after the Upgrade 22 L1 migration that ran on 14 Dec.",
       "links": [
-        {
-          "label": "migration tx",
-          "url": "https://etherscan.io/tx/0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2"
-        },
-        {
-          "label": "superchain-registry #1454",
-          "url": "https://github.com/ethereum-optimism/superchain-registry/pull/1454"
-        },
-        {
-          "label": "Upgrade 22 notice",
-          "url": "https://docs.optimism.io/notices/upgrade-22"
-        }
+        { "label": "Upgrade 22 notice", "url": "https://docs.optimism.io/notices/upgrade-22" }
       ]
     },
     {
       "chain": "Solana",
-      "lead": "v4.5 gate activations not started yet",
-      "text": "Mainnet v4.5 feature activations were targeted for 14 Dec but have no delivery date yet. The mainnet version floor is still Agave v4.4.1 and no gate is pending on mainnet.",
+      "lead": "v4.5 gate activations still not started",
+      "text": "Mainnet v4.5 feature activations, targeted for 14 Dec, still have no delivery date. The mainnet version floor is still Agave v4.4.1, and no gate is pending on mainnet.",
       "links": [
-        {
-          "label": "Agave v4.5 release schedule",
-          "url": "https://github.com/anza-xyz/agave/wiki/v4.5-Release-Schedule"
-        },
-        {
-          "label": "Anza feature gate tracker",
-          "url": "https://github.com/anza-xyz/agave/wiki/Feature-Gate-Tracker-Schedule"
-        }
+        { "label": "Agave v4.5 release schedule", "url": "https://github.com/anza-xyz/agave/wiki/v4.5-Release-Schedule" },
+        { "label": "Anza feature gate tracker", "url": "https://github.com/anza-xyz/agave/wiki/Feature-Gate-Tracker-Schedule" }
       ]
     }
   ]
