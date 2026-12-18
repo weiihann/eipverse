@@ -175,13 +175,17 @@
   "evm.baseline": {
    "mark": "base",
    "value": "Osaka (Fusaka, Dec 3 2025)",
-   "note": "Mainnet activation 2025-12-03 21:49 UTC. Glamsterdam has no mainnet date; it activated on the Hoodi testnet at epoch 143616 (2026-12-15 19:12 UTC, 16 Dec 03:12 MYT) and Hoodi has finalized past it (Hoodi beacon API: finalized fork version 0x80000910 since epoch 143616).",
+   "note": "Mainnet activation 2025-12-03 21:49 UTC. Glamsterdam is scheduled for mainnet at epoch 505600 (2027-01-26 14:40:23 UTC, 22:40 MYT), with the gas limit set to 200,000,000 from that epoch, per the consensus-specs mainnet config merged on 2026-12-18 01:30 MYT. The Glamsterdam meta EIP (EIP-7773) still leaves its mainnet row blank. Glamsterdam activated on the Hoodi testnet at epoch 143616 (2026-12-15 19:12 UTC, 16 Dec 03:12 MYT) and Hoodi has finalized past it (Hoodi beacon API: finalized fork version 0x80000910 since epoch 143616).",
    "kind": "doc",
-   "as_of": "2026-12-16",
+   "as_of": "2026-12-18",
    "sources": [
     {
      "label": "EIP-7607",
      "url": "https://github.com/ethereum/EIPs/blob/e3e214423e3dcbbcfaf1186211ad02971eff98a8/EIPS/eip-7607.md"
+    },
+    {
+     "label": "ethereum/consensus-specs configs/mainnet.yaml: GLOAS_FORK_EPOCH 505600 (January 26, 2027, 02:40:23pm UTC), GAS_LIMIT 200000000",
+     "url": "https://github.com/ethereum/consensus-specs/blob/2c9db45badf116acf6b96fb256cdeb47c04a9b1a/configs/mainnet.yaml#L60"
     },
     {
      "label": "eth-clients/hoodi README: Glamsterdam (Gloas epoch 143616, Amsterdam time 1797361944)",
@@ -194,6 +198,10 @@
     {
      "label": "ethereum/pm: ACDC #192 (2026-11-26)",
      "url": "https://github.com/ethereum/pm/issues/2305"
+    },
+    {
+     "label": "EIP-7773 Glamsterdam meta (mainnet activation row blank)",
+     "url": "https://github.com/ethereum/EIPs/blob/b8ced4e56e10f5c335991cde51bbcaf1c264f9ad/EIPS/eip-7773.md"
     }
    ]
   },

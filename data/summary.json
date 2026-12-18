@@ -1,40 +1,41 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "items": [
     {
       "chain": "Ethereum",
-      "lead": "New draft raises the max effective balance to 8,192 ETH",
-      "text": "EIP-8561 lets compounding validators opt in to a maximum effective balance of up to 8,192 ETH. Also new as drafts: EIP-8560 (limit attester slashing size) and EIP-8538 (SLH-DSA verification precompiles).",
+      "lead": "Glamsterdam scheduled for mainnet on 26 Jan 2027",
+      "text": "consensus-specs merged the Gloas mainnet schedule on Fri 18 Dec at 01:30 MYT (17 Dec 17:30 UTC): epoch 505600, Tue 26 Jan 2027 at 22:40 MYT (14:40:23 UTC), with the gas limit set to 200,000,000 from that epoch. The Glamsterdam meta EIP still leaves its mainnet row blank.",
       "links": [
-        { "label": "EIP-8561", "url": "https://github.com/ethereum/EIPs/blob/7dcb5d6f9035d9b0316f1c62680096a52b712fac/EIPS/eip-8561.md" },
-        { "label": "EIP-8560", "url": "https://github.com/ethereum/EIPs/blob/50771581cadde81b95d89440f5a08b980e441f5e/EIPS/eip-8560.md" },
-        { "label": "EIP-8538", "url": "https://github.com/ethereum/EIPs/blob/c18f16f1f52ca697996b6070242aa6bcff89af4a/EIPS/eip-8538.md" }
-      ]
-    },
-    {
-      "chain": "Ethereum",
-      "lead": "Glamsterdam on tonight's ACDE agenda",
-      "text": "All Core Devs Execution #251 meets on Thu 17 Dec at 22:00 MYT (14:00 UTC) with Glamsterdam and Hegotá on the agenda. Glamsterdam is live on Hoodi; mainnet is still blank in the meta EIP.",
-      "links": [
-        { "label": "ACDE #251 agenda", "url": "https://github.com/ethereum/pm/issues/2336" },
+        { "label": "consensus-specs mainnet config", "url": "https://github.com/ethereum/consensus-specs/blob/2c9db45badf116acf6b96fb256cdeb47c04a9b1a/configs/mainnet.yaml#L58-L60" },
+        { "label": "consensus-specs PR #6010", "url": "https://github.com/ethereum/consensus-specs/pull/6010" },
         { "label": "EIP-7773", "url": "https://github.com/ethereum/EIPs/blob/b8ced4e56e10f5c335991cde51bbcaf1c264f9ad/EIPS/eip-7773.md" }
       ]
     },
     {
-      "chain": "Optimism / OP Stack",
-      "lead": "Lagoon activates on 12 Jan",
-      "text": "Lagoon activates on OP Mainnet and Unichain on Tue 12 Jan at 00:00 MYT (11 Jan 16:00:01 UTC), after the Upgrade 22 L1 migration that ran on 14 Dec.",
+      "chain": "BNB Chain",
+      "lead": "Hooke set for Chapel testnet on 21 Dec",
+      "text": "bsc v1.8.3 schedules the Hooke hard fork on the Chapel testnet for Mon 21 Dec at 14:30 MYT (06:30 UTC). Hooke adds post-quantum signature verification precompiles for ML-DSA-65 (0x71) and SLH-DSA-SHA2-128s (0x72), from BEP-736. Mainnet is not scheduled in this release.",
       "links": [
-        { "label": "Upgrade 22 notice", "url": "https://docs.optimism.io/notices/upgrade-22" }
+        { "label": "bsc v1.8.3 release notes", "url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3" },
+        { "label": "BEP-736", "url": "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md" }
+      ]
+    },
+    {
+      "chain": "Sei",
+      "lead": "SIP-5 post-quantum vote open",
+      "text": "Governance proposal 132, SIP-5: Post-Quantum Authorization for EVM Accounts and Validators, went to a vote on Fri 18 Dec at 03:11 MYT (17 Dec 19:11 UTC). Voting ends Mon 21 Dec at 03:11 MYT (20 Dec 19:11 UTC). SIP-5 adds ML-DSA-44 keys for EVM accounts and validator consensus keys.",
+      "links": [
+        { "label": "Sei governance proposal 132", "url": "https://rest.sei-apis.com/cosmos/gov/v1beta1/proposals/132" },
+        { "label": "SIP-5", "url": "https://github.com/sei-protocol/sips/blob/1e5d7f03ca29bd8b88c5323bde813b5e8ea12705/sips/sip-5.md" }
       ]
     },
     {
       "chain": "Solana",
-      "lead": "v4.5 gate activations still not started",
-      "text": "Mainnet v4.5 feature activations, targeted for 14 Dec, still have no delivery date. The mainnet version floor is still Agave v4.4.1, and no gate is pending on mainnet.",
+      "lead": "SIMD-0759 typed transaction signers merged",
+      "text": "SIMD-0759 was merged on Fri 18 Dec at 00:24 MYT (17 Dec 16:24 UTC) with status Idea. It adds a v2 transaction format with typed signatures, with ML-DSA-44 as the first signature scheme besides Ed25519.",
       "links": [
-        { "label": "Agave v4.5 release schedule", "url": "https://github.com/anza-xyz/agave/wiki/v4.5-Release-Schedule" },
-        { "label": "Anza feature gate tracker", "url": "https://github.com/anza-xyz/agave/wiki/Feature-Gate-Tracker-Schedule" }
+        { "label": "SIMD-0759", "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/74c50984158b8fd7271cd4af95e274aa9b0e96e7/proposals/0759-typed-transaction-signers.md" },
+        { "label": "SIMD PR #759", "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/759" }
       ]
     }
   ]
