@@ -414,7 +414,7 @@
    "value": "No public p2p mempool; priority-fee order, pool snapshot at build start",
    "note": "Base nodes do not gossip pending transactions; non-sequencer nodes forward them to the sequencer. Blocks order transactions by priority fee. The builder snapshots the pool when a block starts building, so later arrivals wait for the next block.",
    "kind": "doc",
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-19",
    "sources": [
     {
      "label": "Base docs: Transaction Ordering",
@@ -422,7 +422,7 @@
     },
     {
      "label": "base/base txpool ordering.rs (v1.5.6)",
-     "url": "https://github.com/base/base/blob/e2e11d0e0effdf5fd75176bd95fbe5af764760b2/crates/execution/txpool/src/ordering.rs#L1-L5"
+     "url": "https://github.com/base/base/blob/a9f6cc9d1c9aaec5079a6451d06f67e9c0590b15/crates/execution/txpool/src/ordering.rs#L1-L5"
     }
    ]
   },

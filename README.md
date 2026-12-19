@@ -25,7 +25,7 @@ Thirteen chains, in the same order as the site (`site/chains.js`).
 | Sei | [SIPs](https://github.com/sei-protocol/sips/tree/main/sips), [governance](https://rest.sei-apis.com/cosmos/gov/v1beta1/proposals?pagination.limit=500) |
 | Gnosis Chain | [Network upgrades](https://github.com/gnosischain/specs/tree/master/network-upgrades), [GIPs](https://snapshot.box/#/s:gnosis.eth) |
 | Optimism / OP Stack | [Specs](https://github.com/ethereum-optimism/specs/blob/main/specs/SUMMARY.md), [OP Mainnet](https://github.com/ethereum-optimism/superchain-registry/blob/main/superchain/configs/mainnet/op.toml), [Upgrade proposals](https://gov.optimism.io/search?q=%22Upgrade%20Proposal%22%20in%3Atitle) |
-| Monad | [MIPs](https://github.com/monad-crypto/MIPs/tree/main/MIPs), [MRCs](https://github.com/monad-crypto/MIPs/tree/main/MRCs), [monad-bft](https://github.com/category-labs/monad-bft/blob/master/monad-chain-config/src/lib.rs) |
+| Monad | [MIPs](https://github.com/monad-xyz/MIPs/tree/main/MIPs), [MRCs](https://github.com/monad-xyz/MIPs/tree/main/MRCs), [monad-bft](https://github.com/category-labs/monad-bft/blob/master/monad-chain-config/src/lib.rs) |
 | Base | [Chain config](https://github.com/base/base/blob/main/crates/common/chains/src/config.rs) |
 | Tempo | [TIPs](https://github.com/tempoxyz/tempo/tree/main/tips), [genesis](https://github.com/tempoxyz/tempo/blob/main/crates/chainspec/src/genesis/presto.json) |
 | Solana (non-EVM) | [SIMDs](https://github.com/solana-foundation/solana-improvement-documents/tree/main/proposals), [Feature Gate Tracker Schedule](https://github.com/anza-xyz/agave/wiki/Feature-Gate-Tracker-Schedule) |

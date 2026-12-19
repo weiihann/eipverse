@@ -1,7 +1,7 @@
-// Monad: MIPs (Monad Improvement Proposals) in monad-crypto/MIPs/MIPs/*.md frontmatter.
+// Monad: MIPs (Monad Improvement Proposals) in monad-xyz/MIPs/MIPs/*.md frontmatter.
 import { ghList, fetchText, raw, blob, tree, parseFrontmatter, pool, row, sectionText, isoFromUnix, forkStatus } from '../lib/util.js';
 
-const REPO = 'monad-crypto/MIPs', REF = 'main', CHAIN = 'Monad';
+const REPO = 'monad-xyz/MIPs', REF = 'main', CHAIN = 'Monad';
 const BFT = 'category-labs/monad-bft', BFT_REF = 'master', CFG = 'monad-chain-config/src/lib.rs';
 
 /** Mainnet revision activations in MONAD_MAINNET_CHAIN_CONFIG: consensus by round, execution by timestamp. */
@@ -36,8 +36,8 @@ export function parseMip(text, path) {
 export default {
   chain: CHAIN,
   sources: [
-    { label: 'monad-crypto/MIPs MIPs/*.md frontmatter', url: tree(REPO, REF, 'MIPs') },
-    { label: 'monad-crypto/MIPs MRCs/*.md frontmatter (app standards)', url: tree(REPO, REF, 'MRCs') },
+    { label: 'monad-xyz/MIPs MIPs/*.md frontmatter', url: tree(REPO, REF, 'MIPs') },
+    { label: 'monad-xyz/MIPs MRCs/*.md frontmatter (app standards)', url: tree(REPO, REF, 'MRCs') },
     { label: 'monad-bft mainnet chain config (revision activations)', url: blob(BFT, BFT_REF, CFG) },
   ],
   async fetch() {
