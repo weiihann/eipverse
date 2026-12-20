@@ -1,15 +1,6 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "items": [
-    {
-      "chain": "Ethereum",
-      "lead": "EIP-8565 VOUCH instruction for ecRecover added",
-      "text": "EIP-8565 was merged as a Draft on Fri 18 Dec at 21:55 MYT (13:55 UTC). It adds a VOUCH instruction that lets an account with code make ecRecover return its address for a single signature, alongside EIP-8151.",
-      "links": [
-        { "label": "EIP-8565", "url": "https://github.com/ethereum/EIPs/blob/b178fd67360d5bb959d84e14b53813dd93d3db71/EIPS/eip-8565.md" },
-        { "label": "EIPs PR #12965", "url": "https://github.com/ethereum/EIPs/pull/12965" }
-      ]
-    },
     {
       "chain": "Ethereum",
       "lead": "Glamsterdam scheduled for mainnet on 26 Jan 2027",

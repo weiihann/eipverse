@@ -357,7 +357,7 @@
    "value": "bsc (geth fork); reth-bsc (not validator-ready)",
    "note": "Conflict resolved: Erigon for BSC (node-real/bsc-erigon) reached end of life after 2025-12-31 and is archived; upstream Erigon has no BSC chainspec.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-20",
    "sources": [
     {
      "label": "bnb-chain/bsc repository description",
@@ -368,8 +368,8 @@
      "url": "https://github.com/bnb-chain/reth-bsc"
     },
     {
-     "label": "node-real/bsc-erigon README (archived)",
-     "url": "https://github.com/node-real/bsc-erigon"
+     "label": "node-real/bsc-erigon README (archived copy, repo now removed)",
+     "url": "https://web.archive.org/web/20260220130324/https://github.com/node-real/bsc-erigon"
     }
    ],
    "items": [
@@ -403,8 +403,8 @@
      "name": "bsc-erigon",
      "sources": [
       {
-       "label": "node-real/bsc-erigon README (archived)",
-       "url": "https://github.com/node-real/bsc-erigon"
+       "label": "node-real/bsc-erigon README (archived copy, repo now removed)",
+       "url": "https://web.archive.org/web/20260220130324/https://github.com/node-real/bsc-erigon"
       },
       {
        "label": "erigontech/erigon chainspecs (no BSC)",
