@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "items": [
     {
       "chain": "Ethereum",
@@ -14,8 +14,8 @@
     },
     {
       "chain": "BNB Chain",
-      "lead": "Hooke set for Chapel testnet on 21 Dec",
-      "text": "bsc v1.8.3 schedules the Hooke hard fork on the Chapel testnet for Mon 21 Dec at 14:30 MYT (06:30 UTC). Hooke adds post-quantum signature verification precompiles for ML-DSA-65 (0x71) and SLH-DSA-SHA2-128s (0x72), from BEP-736. Mainnet is not scheduled in this release.",
+      "lead": "Hooke set for Chapel testnet today",
+      "text": "bsc v1.8.3 schedules the Hooke hard fork on the Chapel testnet for today, Mon 21 Dec, at 14:30 MYT (06:30 UTC). Hooke adds post-quantum signature verification precompiles for ML-DSA-65 (0x71) and SLH-DSA-SHA2-128s (0x72), from BEP-736. Mainnet is not scheduled in this release.",
       "links": [
         { "label": "bsc v1.8.3 release notes", "url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3" },
         { "label": "BEP-736", "url": "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md" }
@@ -23,8 +23,8 @@
     },
     {
       "chain": "Sei",
-      "lead": "SIP-5 post-quantum vote open",
-      "text": "Governance proposal 132, SIP-5: Post-Quantum Authorization for EVM Accounts and Validators, is still in its voting period. Voting ends Mon 21 Dec at 03:11 MYT (20 Dec 19:11 UTC). SIP-5 adds ML-DSA-44 keys for EVM accounts and validator consensus keys.",
+      "lead": "SIP-5 post-quantum vote passed",
+      "text": "Governance proposal 132, SIP-5: Post-Quantum Authorization for EVM Accounts and Validators, passed. Voting ended Mon 21 Dec at 03:11 MYT (20 Dec 19:11 UTC), with all votes in favour and none against or abstaining. SIP-5 adds ML-DSA-44 keys for EVM accounts and validator consensus keys.",
       "links": [
         { "label": "Sei governance proposal 132", "url": "https://rest.sei-apis.com/cosmos/gov/v1beta1/proposals/132" },
         { "label": "SIP-5", "url": "https://github.com/sei-protocol/sips/blob/1e5d7f03ca29bd8b88c5323bde813b5e8ea12705/sips/sip-5.md" }
