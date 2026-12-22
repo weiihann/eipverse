@@ -1,33 +1,37 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "items": [
     {
       "chain": "Ethereum",
-      "lead": "Glamsterdam scheduled for mainnet on 26 Jan 2027",
-      "text": "Glamsterdam (Gloas) is scheduled for mainnet at epoch 505600, Tue 26 Jan 2027 at 22:40 MYT (14:40:23 UTC). eth-clients/mainnet merged the same schedule on Sat 19 Dec at 02:08 MYT (18 Dec 18:08 UTC). A PR to fill the EIP-7773 mainnet row is open but not merged.",
+      "lead": "EIP-4758 moved from Stagnant back to Draft",
+      "text": "EIP-4758 (Deactivate SELFDESTRUCT) moved from Stagnant to Draft on Tue 22 Dec at 08:41 MYT (00:41 UTC). The pull request says it was unstagnated because it is considered for inclusion in Hegotá. Glamsterdam is still scheduled for mainnet at epoch 505600, Tue 26 Jan 2027 at 22:40 MYT (14:40:23 UTC).",
       "links": [
-        { "label": "consensus-specs mainnet config", "url": "https://github.com/ethereum/consensus-specs/blob/2c9db45badf116acf6b96fb256cdeb47c04a9b1a/configs/mainnet.yaml#L58-L60" },
-        { "label": "eth-clients/mainnet PR #20", "url": "https://github.com/eth-clients/mainnet/pull/20" },
-        { "label": "EIP-7773", "url": "https://github.com/ethereum/EIPs/blob/b8ced4e56e10f5c335991cde51bbcaf1c264f9ad/EIPS/eip-7773.md" },
-        { "label": "EIPs PR #12986 (open)", "url": "https://github.com/ethereum/EIPs/pull/12986" }
+        { "label": "EIP-4758", "url": "https://github.com/ethereum/EIPs/blob/1465ee1f103cc00cf72896017ee3986598852044/EIPS/eip-4758.md" },
+        { "label": "EIPs PR #12492", "url": "https://github.com/ethereum/EIPs/pull/12492" },
+        { "label": "EIP-8081 (Hegotá meta)", "url": "https://github.com/ethereum/EIPs/blob/1465ee1f103cc00cf72896017ee3986598852044/EIPS/eip-8081.md" },
+        { "label": "consensus-specs mainnet config", "url": "https://github.com/ethereum/consensus-specs/blob/ebb848c1b329c51a8fc491fb3d64eafc37f088c7/configs/mainnet.yaml#L58-L60" }
       ]
     },
     {
-      "chain": "BNB Chain",
-      "lead": "Hooke set for Chapel testnet today",
-      "text": "bsc v1.8.3 schedules the Hooke hard fork on the Chapel testnet for today, Mon 21 Dec, at 14:30 MYT (06:30 UTC). Hooke adds post-quantum signature verification precompiles for ML-DSA-65 (0x71) and SLH-DSA-SHA2-128s (0x72), from BEP-736. Mainnet is not scheduled in this release.",
+      "chain": "Monad",
+      "lead": "MIP-26 and MIP-27 moved to Review",
+      "text": "MIP-27 (ML-DSA Verification Precompiles) and MIP-26 (Reference Node Hardware and Bandwidth) both moved from Draft to Review on Mon 21 Dec at 21:45 MYT (13:45 UTC).",
       "links": [
-        { "label": "bsc v1.8.3 release notes", "url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3" },
-        { "label": "BEP-736", "url": "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md" }
+        { "label": "MIPs PR #138 (MIP-27)", "url": "https://github.com/monad-xyz/MIPs/pull/138" },
+        { "label": "MIPs PR #137 (MIP-26)", "url": "https://github.com/monad-xyz/MIPs/pull/137" },
+        { "label": "MIP-27", "url": "https://github.com/monad-xyz/MIPs/blob/ab54da8c426243776c6fa5b643dc5a7be5b9f475/MIPs/MIP-27.md" }
       ]
     },
     {
-      "chain": "Sei",
-      "lead": "SIP-5 post-quantum vote passed",
-      "text": "Governance proposal 132, SIP-5: Post-Quantum Authorization for EVM Accounts and Validators, passed. Voting ended Mon 21 Dec at 03:11 MYT (20 Dec 19:11 UTC), with all votes in favour and none against or abstaining. SIP-5 adds ML-DSA-44 keys for EVM accounts and validator consensus keys.",
+      "chain": "Tempo",
+      "lead": "T16 meta TIP added; ML-DSA-65 key type TIP merged",
+      "text": "TIP-1211, the T16 Hardfork Meta TIP, was added as a Draft on Mon 21 Dec at 21:59 MYT (13:59 UTC). It lists TIP-1209 (disallow access-key self-grants) and a change that allows 0x5b-prefixed nonce keys from T16. TIP-1193 (ML-DSA-65 Key Type, Scheduled for T15) was merged on Tue 22 Dec at 02:36 MYT (21 Dec 18:36 UTC), and TIP-1190 was retitled \"Post-Quantum Key Types and SLH-DSA-SHAKE-128s\". Tempo's upgrades page still targets T15 for mainnet on 12 Jan 2027 and lists T16 dates as not yet announced.",
       "links": [
-        { "label": "Sei governance proposal 132", "url": "https://rest.sei-apis.com/cosmos/gov/v1beta1/proposals/132" },
-        { "label": "SIP-5", "url": "https://github.com/sei-protocol/sips/blob/1e5d7f03ca29bd8b88c5323bde813b5e8ea12705/sips/sip-5.md" }
+        { "label": "TIP-1211", "url": "https://github.com/tempoxyz/tempo/blob/cfb4e5c08a7cb022160bf4f3c4fcc55f276567cc/tips/tip-1211.md" },
+        { "label": "tempo PR #10035", "url": "https://github.com/tempoxyz/tempo/pull/10035" },
+        { "label": "TIP-1193", "url": "https://github.com/tempoxyz/tempo/blob/cfb4e5c08a7cb022160bf4f3c4fcc55f276567cc/tips/tip-1193.md" },
+        { "label": "TIP-1190", "url": "https://github.com/tempoxyz/tempo/blob/cfb4e5c08a7cb022160bf4f3c4fcc55f276567cc/tips/tip-1190.md" },
+        { "label": "Tempo docs: Network upgrades", "url": "https://tempo.com/docs/protocol/upgrades/" }
       ]
     }
   ]
