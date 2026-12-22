@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { retainOnchain, REMEMBERED } from '../adapters/arbitrum.js';
+import { retainOnchain, REMEMBERED, pickForumTopics } from '../adapters/arbitrum.js';
 
 const SNAP = 'https://snapshot.box/#/s:arbitrumfoundation.eth/proposal/0x6bb55945d25b6a5ffe8469533b6c4953d27e0fd79e74ce1b5711eea9a3c47f4c';
 const TALLY = 'https://www.tally.xyz/gov/arbitrum/proposal/13896834153453164714583864120890761874146246873313169704564229689026944142588';
@@ -55,4 +55,10 @@ test('Arbitrum: a terminal on-chain row with no Snapshot row is added back when 
   assert.equal(out.find((r) => r.id === 'snapshot:0x6bb55945').status, 'on-chain executed (Core Governor)');
   // still in the scan: not duplicated
   assert.equal(retainOnchain([treasury], [treasury]).filter((r) => r.id === treasury.id).length, 1);
+});
+
+test('Arbitrum: forum topics come from Proposals and Archived proposals, deduped by topic id', () => {
+  const cur = [{ id: 1, title: 'About the Proposals category', pinned: true }, { id: 2, title: 'Current draft' }];
+  const arch = [{ id: 27416, title: '[RFC]: Fund Completion of CEX-> DEX Incentive Research' }, { id: 2, title: 'Current draft' }, { id: 3, title: 'Pinned note', pinned: true }];
+  assert.deepEqual(pickForumTopics([arch, cur]).map((t) => t.id), [27416, 2]); // archived first, so a same-title current topic merges over it
 });

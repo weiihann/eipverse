@@ -1,6 +1,6 @@
 // Arbitrum: network upgrades from the Arbitrum Foundation's official "Network upgrades" table
 // (ArbitrumFoundation/docs content/docs/network-upgrades.mdx, rendered at docs.arbitrum.foundation/network-upgrades)
-// and the DAO proposal pipeline: forum drafts (forum.arbitrum.foundation "Proposals" category, public Discourse JSON),
+// and the DAO proposal pipeline: forum drafts (forum.arbitrum.foundation "Proposals" and "Archive > Archived proposals" categories, public Discourse JSON),
 // AIP votes on the Snapshot space arbitrumfoundation.eth (public GraphQL hub), and on-chain votes on the Core and
 // Treasury Governors (addresses from the Foundation's deployment-addresses page), read from the public Arbitrum One RPC.
 import { fetchText, fetchJson, raw, blob, row, sectionText, firstParagraph, htmlToText, pool } from '../lib/util.js';
@@ -10,6 +10,8 @@ const DOCS = 'ArbitrumFoundation/docs', DOCS_REF = 'main', PAGE = 'content/docs/
 const PAGE_URL = 'https://docs.arbitrum.foundation/network-upgrades';
 const SPACE = 'arbitrumfoundation.eth';
 const FORUM = 'https://forum.arbitrum.foundation', FORUM_CAT = 'proposals/7';
+// The forum moves old proposals from Proposals into Archive > Archived proposals; they stay listed.
+const FORUM_ARCHIVED_CAT = 'archive/archived-proposals/66';
 const RPC = 'https://arb1.arbitrum.io/rpc';
 // ArbitrumFoundation/docs content/docs/(governance-architecture)/deployment-addresses.mdx
 const GOVERNORS = { '0xf07ded9dc292157749b6fd268e37df6ea38395b9': 'Core Governor', '0x789fc99093b09ad01c34dc7251d0c89ce743e5a4': 'Treasury Governor' };
@@ -187,14 +189,29 @@ async function onchainProposals() {
   });
 }
 
-async function forumTopics() {
+async function categoryTopics(cat) {
   const topics = [];
   for (let page = 0; page < 20; page++) {
-    const d = await fetchJson(`${FORUM}/c/${FORUM_CAT}.json?page=${page}`);
+    const d = await fetchJson(`${FORUM}/c/${cat}.json?page=${page}`);
     const list = d.topic_list?.topics || [];
-    topics.push(...list.filter((t) => !t.pinned && !/^about the /i.test(t.title)));
+    topics.push(...list);
     if (!d.topic_list?.more_topics_url || !list.length) break;
   }
+  return topics;
+}
+
+/** Proposals and Archived proposals topics, pinned/about topics dropped, one entry per topic id. */
+export function pickForumTopics(lists) {
+  const seen = new Set();
+  return lists.flat().filter((t) => {
+    if (t.pinned || /^about the /i.test(t.title) || seen.has(t.id)) return false;
+    seen.add(t.id);
+    return true;
+  });
+}
+
+async function forumTopics() {
+  const topics = pickForumTopics(await Promise.all([FORUM_ARCHIVED_CAT, FORUM_CAT].map(categoryTopics)));
   return pool(topics, 6, async (t) => {
     let cooked = '';
     try { cooked = (await fetchJson(`${FORUM}/t/${t.id}.json`)).post_stream?.posts?.[0]?.cooked || ''; } catch { /* abstract stays empty */ }
@@ -207,6 +224,7 @@ export default {
   sources: [
     { label: 'Arbitrum Foundation network upgrades table (ArbitrumFoundation/docs)', url: blob(DOCS, DOCS_REF, PAGE) },
     { label: 'Arbitrum DAO forum, Proposals category (Discourse JSON)', url: `${FORUM}/c/${FORUM_CAT}` },
+    { label: 'Arbitrum DAO forum, Archive > Archived proposals category (Discourse JSON)', url: `${FORUM}/c/${FORUM_ARCHIVED_CAT}` },
     { label: `Snapshot space ${SPACE} (proposals with "AIP" in title)`, url: `https://snapshot.box/#/s:${SPACE}` },
     { label: 'Core and Treasury Governor ProposalCreated events + state() via the Arbitrum One public RPC', url: 'https://docs.arbitrum.foundation/deployment-addresses' },
   ],
