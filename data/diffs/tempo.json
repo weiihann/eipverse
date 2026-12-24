@@ -294,9 +294,9 @@
   "native.features": {
    "mark": "+",
    "value": "Payment lanes, fee sponsorship, TIP-403 policies, configurable accounts",
-   "note": "Reserved blockspace for payments; enshrined stablecoin DEX. T14 activated on mainnet 2026-12-08 15:00 UTC (23:00 MYT), adding configurable accounts with weighted owners and an approval threshold (TIP-1107). Next: T15, targeted for mainnet 2027-01-12 (target date; activation time set when the release is published), lets configurable accounts sign payment-channel vouchers (TIP-1166). T16 is planned, with testnet and mainnet dates to be announced; scope and dates are not final.",
+   "note": "Reserved blockspace for payments; enshrined stablecoin DEX. T14 activated on mainnet 2026-12-08 15:00 UTC (23:00 MYT), adding configurable accounts with weighted owners and an approval threshold (TIP-1107). Next: T15, scheduled in the mainnet genesis for 2027-01-12 15:00 UTC (23:00 MYT) by chainspec commit 828aec7 merged 2026-12-23 22:52 MYT (Tempo docs still call 12 Jan 2027 a target), lets configurable accounts sign payment-channel vouchers (TIP-1166). T16 is planned, with testnet and mainnet dates to be announced; scope and dates are not final.",
    "kind": "doc",
-   "as_of": "2026-12-18",
+   "as_of": "2026-12-24",
    "sources": [
     {
      "label": "Tempo docs: Payment lane specification",
@@ -329,6 +329,10 @@
     {
      "label": "Tempo docs: T15 upgrade",
      "url": "https://tempo.com/developers/docs/protocol/upgrades/t15"
+    },
+    {
+     "label": "tempo mainnet genesis presto.json at 828aec7: t15Time 1799766000 (2027-01-12 15:00 UTC)",
+     "url": "https://github.com/tempoxyz/tempo/blob/828aec76b431ed1651511ccb6f903334babf468f/crates/chainspec/src/genesis/presto.json#L45"
     }
    ]
   },

@@ -1,64 +1,68 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "items": [
     {
       "chain": "Ethereum",
-      "lead": "EIP-8560 added to Gloas; EIP-8558 added to Izar",
-      "text": "consensus-specs added EIP-8560 (Temporarily Disable Attester Slashings) to the Gloas spec on Tue 22 Dec at 18:01 MYT (10:01 UTC), and EIP-8560 moved from Informational to Standards Track Core at 22:42 MYT (14:42 UTC). EIP-8558 (Post-Quantum Orbit Consensus) was added to the Izar spec at 23:34 MYT (15:34 UTC). The Glamsterdam meta EIP (EIP-7773) does not list EIP-8560 yet. Glamsterdam is still scheduled for mainnet at epoch 505600, Tue 26 Jan 2027 at 22:40 MYT (14:40:23 UTC).",
+      "lead": "EIP-8560 moved to Last Call; activation epoch set ahead of Gloas",
+      "text": "EIP-8560 (Temporarily Disable Attester Slashings) moved from Draft to Last Call on Thu 24 Dec at 00:24 MYT (23 Dec 16:24 UTC), with a last call deadline of 6 Jan 2027. An update at 04:43 MYT (23 Dec 20:43 UTC) changed its start from the Gloas upgrade to an epoch each network sets: epoch 501248 on mainnet, Thu 7 Jan 2027 at 14:27:35 MYT (06:27:35 UTC). consensus-specs still ties the rule to Gloas; a PR to make the epoch configurable is open. EIP-8571 (Minimal Ethereum Keystore) was added as a Draft at 00:28 MYT (23 Dec 16:28 UTC).",
       "links": [
         {
-          "label": "consensus-specs: Add EIP-8560 to Gloas",
-          "url": "https://github.com/ethereum/consensus-specs/commit/80ea799efa9c20682cf47c36df3104cee65d1ef3"
+          "label": "EIPs commit: EIP-8560 to Last Call",
+          "url": "https://github.com/ethereum/EIPs/commit/e9ce5c346c224354d21092e1c03e022e816857b5"
         },
         {
-          "label": "EIPs commit: EIP-8560 to Standards Track Core",
-          "url": "https://github.com/ethereum/EIPs/commit/6b55002e22016ff9519217efee695bba00a3a3c4"
+          "label": "EIPs commit: EIP-8560 activation epoch per network",
+          "url": "https://github.com/ethereum/EIPs/commit/ac34b0a5761332f33805f910d6aab52ccc495954"
         },
         {
-          "label": "consensus-specs: Add EIP-8558 to Izar",
-          "url": "https://github.com/ethereum/consensus-specs/commit/506893535ecb17afed0ba9b19b25d37b5c39b064"
+          "label": "EIP-8560",
+          "url": "https://github.com/ethereum/EIPs/blob/ac34b0a5761332f33805f910d6aab52ccc495954/EIPS/eip-8560.md"
         },
         {
-          "label": "consensus-specs mainnet config",
-          "url": "https://github.com/ethereum/consensus-specs/blob/a2e9a12251796d8574ed1fbd95be02409147cbd0/configs/mainnet.yaml#L59-L60"
+          "label": "consensus-specs PR #6072",
+          "url": "https://github.com/ethereum/consensus-specs/pull/6072"
+        },
+        {
+          "label": "EIPs commit: Add EIP-8571",
+          "url": "https://github.com/ethereum/EIPs/commit/4289f36de37548c346516783c44091441c18c423"
         }
       ]
     },
     {
       "chain": "Sei",
-      "lead": "SIP-3 to SIP-6 statuses updated",
-      "text": "The SIPs repo updated four statuses on Wed 23 Dec at 01:34 MYT (22 Dec 17:34 UTC): SIP-3 (EVM only) from Living to Implemented, SIP-4 (EIP-1559 parameters) from Living to Activated, and SIP-5 (post-quantum authorization) and SIP-6 (Autobahn) from Draft to Final. No upgrade is scheduled on mainnet.",
+      "lead": "SIP-8 and SIP-9 added as Draft",
+      "text": "SIP-8 (Same-Sender Post-Quantum Transaction Batching) and SIP-9 (Post-Quantum P2P Transport for Sei Giga) were merged as Drafts on Thu 24 Dec at 01:17 MYT (23 Dec 17:17 UTC). Both build on SIP-6 (Autobahn); SIP-8 also requires SIP-5. No upgrade is scheduled on mainnet.",
       "links": [
         {
-          "label": "sips commit 544adcc",
-          "url": "https://github.com/sei-protocol/sips/commit/544adcc9720aa07d83d042e8c8c6d3fdf0e6ccd9"
+          "label": "sips commit: Create sip-8",
+          "url": "https://github.com/sei-protocol/sips/commit/cd5dfb9c0be0e9eca41b35ddce6eb918eee0ef9a"
         },
         {
-          "label": "SIP-5",
-          "url": "https://github.com/sei-protocol/sips/blob/544adcc9720aa07d83d042e8c8c6d3fdf0e6ccd9/sips/sip-5.md"
+          "label": "sips commit: Create sip-9",
+          "url": "https://github.com/sei-protocol/sips/commit/9b774aec6cba8f4547218a3dba1b4600e8230101"
         },
         {
-          "label": "SIP-6",
-          "url": "https://github.com/sei-protocol/sips/blob/544adcc9720aa07d83d042e8c8c6d3fdf0e6ccd9/sips/sip-6.md"
+          "label": "SIP-8",
+          "url": "https://github.com/sei-protocol/sips/blob/cd5dfb9c0be0e9eca41b35ddce6eb918eee0ef9a/sips/sip-8.md"
+        },
+        {
+          "label": "SIP-9",
+          "url": "https://github.com/sei-protocol/sips/blob/9b774aec6cba8f4547218a3dba1b4600e8230101/sips/sip-9.md"
         }
       ]
     },
     {
       "chain": "Tempo",
-      "lead": "TIP-1196 added, Scheduled for T15",
-      "text": "TIP-1196 (Zone Symmetric Encrypted Deposits) was merged on Tue 22 Dec at 20:34 MYT (12:34 UTC) as Scheduled for protocol version T15. The T15 meta TIP (TIP-1158) lists it among the T15 Zone changes. Tempo's upgrades page still targets T15 for mainnet on 12 Jan 2027 and lists T16 dates as not yet announced.",
+      "lead": "T15 activation scheduled in mainnet genesis",
+      "text": "Tempo's chainspec scheduled T15 on Wed 23 Dec at 22:43 MYT (14:43 UTC), merged at 22:52 MYT: mainnet on Tue 12 Jan 2027 at 23:00 MYT (15:00 UTC), Moderato testnet on 7 Jan 2027 at 23:00 MYT (15:00 UTC). Tempo's upgrades page still lists these as target dates and says the node release, expected around 4 Jan 2027, sets the exact times.",
       "links": [
         {
-          "label": "tempo PR #9817",
-          "url": "https://github.com/tempoxyz/tempo/pull/9817"
+          "label": "tempo PR #10081: schedule T15 activation",
+          "url": "https://github.com/tempoxyz/tempo/pull/10081"
         },
         {
-          "label": "TIP-1196",
-          "url": "https://github.com/tempoxyz/tempo/blob/51445082d051f0509a2282638e515bb69632bcb6/tips/tip-1196.md"
-        },
-        {
-          "label": "TIP-1158 (T15 meta)",
-          "url": "https://github.com/tempoxyz/tempo/blob/main/tips/tip-1158.md"
+          "label": "tempo mainnet genesis presto.json at 828aec7",
+          "url": "https://github.com/tempoxyz/tempo/blob/828aec76b431ed1651511ccb6f903334babf468f/crates/chainspec/src/genesis/presto.json#L45"
         },
         {
           "label": "Tempo docs: Network upgrades",
@@ -68,16 +72,16 @@
     },
     {
       "chain": "Solana",
-      "lead": "SIMD-0723 (Remove Durable Nonces) added as Draft",
-      "text": "SIMD-0723, which removes durable nonces so every transaction needs a recent blockhash, was merged as a Draft on Wed 23 Dec at 03:32 MYT (22 Dec 19:32 UTC).",
+      "lead": "SIMD-0772 (Post-Quantum Consensus Safety) added as Draft",
+      "text": "SIMD-0772, which adds an opt-in post-quantum finality signal to Alpenglow using ML-DSA-44 keys, was merged as a Draft on Thu 24 Dec at 00:07 MYT (23 Dec 16:07 UTC).",
       "links": [
         {
-          "label": "SIMD-0723",
-          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/5000a473311a39a67fca8f40427b2b9c5d3ef328/proposals/0723-remove-durable-nonces.md"
+          "label": "SIMD-0772",
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/22a89cbdb526db9f08ec05e5cc3f813ade5e5568/proposals/0772-post-quantum-consensus-safety.md"
         },
         {
-          "label": "SIMDs PR #723",
-          "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/723"
+          "label": "SIMDs PR #772",
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/772"
         }
       ]
     }
