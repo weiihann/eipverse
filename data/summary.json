@@ -1,87 +1,41 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "items": [
     {
       "chain": "Ethereum",
-      "lead": "EIP-8560 moved to Last Call; activation epoch set ahead of Gloas",
-      "text": "EIP-8560 (Temporarily Disable Attester Slashings) moved from Draft to Last Call on Thu 24 Dec at 00:24 MYT (23 Dec 16:24 UTC), with a last call deadline of 6 Jan 2027. An update at 04:43 MYT (23 Dec 20:43 UTC) changed its start from the Gloas upgrade to an epoch each network sets: epoch 501248 on mainnet, Thu 7 Jan 2027 at 14:27:35 MYT (06:27:35 UTC). consensus-specs still ties the rule to Gloas; a PR to make the epoch configurable is open. EIP-8571 (Minimal Ethereum Keystore) was added as a Draft at 00:28 MYT (23 Dec 16:28 UTC).",
+      "lead": "EIP-8560 activation epoch now in consensus-specs and mainnet config",
+      "text": "consensus-specs merged PR #6072 on Thu 24 Dec at 10:58 MYT (02:58 UTC), adding ATTESTER_SLASHINGS_DISABLED_EPOCH and applying the EIP-8560 rule from that epoch until Izar. The mainnet config sets it to epoch 501248, Thu 7 Jan 2027 at 14:27:35 MYT (06:27:35 UTC). eth-clients/mainnet added the same value to its metadata config at 18:07 MYT (10:07 UTC).",
       "links": [
-        {
-          "label": "EIPs commit: EIP-8560 to Last Call",
-          "url": "https://github.com/ethereum/EIPs/commit/e9ce5c346c224354d21092e1c03e022e816857b5"
-        },
-        {
-          "label": "EIPs commit: EIP-8560 activation epoch per network",
-          "url": "https://github.com/ethereum/EIPs/commit/ac34b0a5761332f33805f910d6aab52ccc495954"
-        },
-        {
-          "label": "EIP-8560",
-          "url": "https://github.com/ethereum/EIPs/blob/ac34b0a5761332f33805f910d6aab52ccc495954/EIPS/eip-8560.md"
-        },
         {
           "label": "consensus-specs PR #6072",
           "url": "https://github.com/ethereum/consensus-specs/pull/6072"
         },
         {
-          "label": "EIPs commit: Add EIP-8571",
-          "url": "https://github.com/ethereum/EIPs/commit/4289f36de37548c346516783c44091441c18c423"
+          "label": "consensus-specs mainnet config at 8a27297",
+          "url": "https://github.com/ethereum/consensus-specs/blob/8a27297a9e99b469517fc63fbffb38b3704ee0e1/configs/mainnet.yaml"
+        },
+        {
+          "label": "eth-clients/mainnet PR #25",
+          "url": "https://github.com/eth-clients/mainnet/pull/25"
+        },
+        {
+          "label": "EIP-8560",
+          "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8560.md"
         }
       ]
     },
     {
-      "chain": "Sei",
-      "lead": "SIP-8 and SIP-9 added as Draft",
-      "text": "SIP-8 (Same-Sender Post-Quantum Transaction Batching) and SIP-9 (Post-Quantum P2P Transport for Sei Giga) were merged as Drafts on Thu 24 Dec at 01:17 MYT (23 Dec 17:17 UTC). Both build on SIP-6 (Autobahn); SIP-8 also requires SIP-5. No upgrade is scheduled on mainnet.",
+      "chain": "Ethereum",
+      "lead": "EIP-8141 lets a sender deploy itself in the public mempool",
+      "text": "EIP-8141 (Frame Transaction, Draft, scheduled for inclusion in Hegotá) was updated on Fri 25 Dec at 04:36 MYT (24 Dec 20:36 UTC). An optional deploy frame can now create tx.sender through the EIP-7997 factory during validation, and that first transaction is eligible for the public mempool if the account pays for it.",
       "links": [
         {
-          "label": "sips commit: Create sip-8",
-          "url": "https://github.com/sei-protocol/sips/commit/cd5dfb9c0be0e9eca41b35ddce6eb918eee0ef9a"
+          "label": "EIPs commit: EIP-8141 deploy frame",
+          "url": "https://github.com/ethereum/EIPs/commit/ab15ef231550cb202792fa99e16e821ba10fbc7b"
         },
         {
-          "label": "sips commit: Create sip-9",
-          "url": "https://github.com/sei-protocol/sips/commit/9b774aec6cba8f4547218a3dba1b4600e8230101"
-        },
-        {
-          "label": "SIP-8",
-          "url": "https://github.com/sei-protocol/sips/blob/cd5dfb9c0be0e9eca41b35ddce6eb918eee0ef9a/sips/sip-8.md"
-        },
-        {
-          "label": "SIP-9",
-          "url": "https://github.com/sei-protocol/sips/blob/9b774aec6cba8f4547218a3dba1b4600e8230101/sips/sip-9.md"
-        }
-      ]
-    },
-    {
-      "chain": "Tempo",
-      "lead": "T15 activation scheduled in mainnet genesis",
-      "text": "Tempo's chainspec scheduled T15 on Wed 23 Dec at 22:43 MYT (14:43 UTC), merged at 22:52 MYT: mainnet on Tue 12 Jan 2027 at 23:00 MYT (15:00 UTC), Moderato testnet on 7 Jan 2027 at 23:00 MYT (15:00 UTC). Tempo's upgrades page still lists these as target dates and says the node release, expected around 4 Jan 2027, sets the exact times.",
-      "links": [
-        {
-          "label": "tempo PR #10081: schedule T15 activation",
-          "url": "https://github.com/tempoxyz/tempo/pull/10081"
-        },
-        {
-          "label": "tempo mainnet genesis presto.json at 828aec7",
-          "url": "https://github.com/tempoxyz/tempo/blob/828aec76b431ed1651511ccb6f903334babf468f/crates/chainspec/src/genesis/presto.json#L45"
-        },
-        {
-          "label": "Tempo docs: Network upgrades",
-          "url": "https://tempo.com/docs/protocol/upgrades/"
-        }
-      ]
-    },
-    {
-      "chain": "Solana",
-      "lead": "SIMD-0772 (Post-Quantum Consensus Safety) added as Draft",
-      "text": "SIMD-0772, which adds an opt-in post-quantum finality signal to Alpenglow using ML-DSA-44 keys, was merged as a Draft on Thu 24 Dec at 00:07 MYT (23 Dec 16:07 UTC).",
-      "links": [
-        {
-          "label": "SIMD-0772",
-          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/22a89cbdb526db9f08ec05e5cc3f813ade5e5568/proposals/0772-post-quantum-consensus-safety.md"
-        },
-        {
-          "label": "SIMDs PR #772",
-          "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/772"
+          "label": "EIP-8141",
+          "url": "https://github.com/ethereum/EIPs/blob/ab15ef231550cb202792fa99e16e821ba10fbc7b/EIPS/eip-8141.md"
         }
       ]
     }
