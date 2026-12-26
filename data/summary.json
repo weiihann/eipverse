@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "items": [
     {
       "chain": "Ethereum",
@@ -25,17 +25,21 @@
       ]
     },
     {
-      "chain": "Ethereum",
-      "lead": "EIP-8141 lets a sender deploy itself in the public mempool",
-      "text": "EIP-8141 (Frame Transaction, Draft, scheduled for inclusion in Hegotá) was updated on Fri 25 Dec at 04:36 MYT (24 Dec 20:36 UTC). An optional deploy frame can now create tx.sender through the EIP-7997 factory during validation, and that first transaction is eligible for the public mempool if the account pays for it.",
+      "chain": "Sei",
+      "lead": "seid v6.8.1 patch release (required for RPC nodes)",
+      "text": "Released on Fri 25 Dec at 14:37 MYT (06:37 UTC) on top of v6.8.0, with no governance vote or chain halt. Fixes transaction state leaks in debug_traceBlockByNumber and debug_traceBlockByHash, returns the block's PREVRANDAO in eth_call and eth_estimateGas instead of zero, and populates non-zero mixHash on block responses (including historical blocks).",
       "links": [
         {
-          "label": "EIPs commit: EIP-8141 deploy frame",
-          "url": "https://github.com/ethereum/EIPs/commit/ab15ef231550cb202792fa99e16e821ba10fbc7b"
+          "label": "sei-chain v6.8.1 release notes",
+          "url": "https://github.com/sei-protocol/sei-chain/releases/tag/v6.8.1"
         },
         {
-          "label": "EIP-8141",
-          "url": "https://github.com/ethereum/EIPs/blob/ab15ef231550cb202792fa99e16e821ba10fbc7b/EIPS/eip-8141.md"
+          "label": "sei-chain PR #5211",
+          "url": "https://github.com/sei-protocol/sei-chain/pull/5211"
+        },
+        {
+          "label": "sei-chain PR #4873",
+          "url": "https://github.com/sei-protocol/sei-chain/pull/4873"
         }
       ]
     }
