@@ -1,6 +1,25 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "items": [
+    {
+      "chain": "Ethereum",
+      "lead": "EIP-8483 drops its registration fee for hegota-devnet-2",
+      "text": "EIPs merged PR #12998 on Sun 27 Dec at 06:24 MYT (26 Dec 22:24 UTC), updating EIP-8483 (Post-Quantum Material Registration, Draft, scheduled for inclusion in Hegotá) for hegota-devnet-2. The registration fee and fee getter are removed, so non-system calls must send no ETH. The proof-of-possession domain is split into separate validator and builder domains, sweep_threshold is encoded big-endian in calldata, and the pinned leanXMSS verifier and predeploy addresses are updated.",
+      "links": [
+        {
+          "label": "EIPs PR #12998",
+          "url": "https://github.com/ethereum/EIPs/pull/12998"
+        },
+        {
+          "label": "EIPs commit 7107043",
+          "url": "https://github.com/ethereum/EIPs/commit/7107043e221513e888054c266b6fb0b1b53b7c1d"
+        },
+        {
+          "label": "EIP-8483",
+          "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8483.md"
+        }
+      ]
+    },
     {
       "chain": "Ethereum",
       "lead": "EIP-8560 activation epoch now in consensus-specs and mainnet config",
@@ -21,25 +40,6 @@
         {
           "label": "EIP-8560",
           "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8560.md"
-        }
-      ]
-    },
-    {
-      "chain": "Sei",
-      "lead": "seid v6.8.1 patch release (required for RPC nodes)",
-      "text": "Released on Fri 25 Dec at 14:37 MYT (06:37 UTC) on top of v6.8.0, with no governance vote or chain halt. Fixes transaction state leaks in debug_traceBlockByNumber and debug_traceBlockByHash, returns the block's PREVRANDAO in eth_call and eth_estimateGas instead of zero, and populates non-zero mixHash on block responses (including historical blocks).",
-      "links": [
-        {
-          "label": "sei-chain v6.8.1 release notes",
-          "url": "https://github.com/sei-protocol/sei-chain/releases/tag/v6.8.1"
-        },
-        {
-          "label": "sei-chain PR #5211",
-          "url": "https://github.com/sei-protocol/sei-chain/pull/5211"
-        },
-        {
-          "label": "sei-chain PR #4873",
-          "url": "https://github.com/sei-protocol/sei-chain/pull/4873"
         }
       ]
     }
