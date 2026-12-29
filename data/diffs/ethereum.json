@@ -10,11 +10,11 @@
    "value": "Gasper proof-of-stake",
    "note": "Beacon chain PoS: LMD-GHOST fork choice plus Casper FFG finality gadget.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "ethereum.org: Proof-of-stake",
-     "url": "https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/"
+     "url": "https://ethereum.org/developers/docs/consensus-mechanisms/pos/"
     }
    ]
   },
@@ -23,11 +23,11 @@
    "value": "~2 epochs (~12.8 min)",
    "note": "A block is finalized when it sits under a supermajority link between two epoch checkpoints. 2 epochs x 32 slots x 12 s is about 12.8 minutes (derived from the spec constants).",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "ethereum.org: Proof-of-stake",
-     "url": "https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/"
+     "url": "https://ethereum.org/developers/docs/consensus-mechanisms/pos/"
     },
     {
      "label": "consensus-specs mainnet config",
@@ -44,11 +44,11 @@
    "value": "Permissionless, 32 ETH min (2,048 ETH max effective)",
    "note": "Deposit at least 32 ETH; EIP-7251 (Pectra) raised the max effective balance to 2,048 ETH. Live active count: no source (beaconcha.in API needs a key).",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "ethereum.org: Proof-of-stake",
-     "url": "https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/"
+     "url": "https://ethereum.org/developers/docs/consensus-mechanisms/pos/"
     },
     {
      "label": "EIP-7251",
@@ -464,11 +464,11 @@
    "value": "L1 (settles itself)",
    "note": "",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "ethereum.org: Proof-of-stake",
-     "url": "https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/"
+     "url": "https://ethereum.org/developers/docs/consensus-mechanisms/pos/"
     }
    ]
   },

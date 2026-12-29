@@ -1,45 +1,75 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-29",
   "items": [
     {
       "chain": "Ethereum",
-      "lead": "EIP-8483 drops its registration fee for hegota-devnet-2",
-      "text": "EIPs merged PR #12998 on Sun 27 Dec at 06:24 MYT (26 Dec 22:24 UTC), updating EIP-8483 (Post-Quantum Material Registration, Draft, scheduled for inclusion in Hegotá) for hegota-devnet-2. The registration fee and fee getter are removed, so non-system calls must send no ETH. The proof-of-possession domain is split into separate validator and builder domains, sweep_threshold is encoded big-endian in calldata, and the pinned leanXMSS verifier and predeploy addresses are updated.",
+      "lead": "EIP-8560 scheduled for inclusion in Glamsterdam",
+      "text": "EIPs merged PR #13023 on Mon 28 Dec at 23:31 MYT (15:31 UTC), adding EIP-8560 (Temporarily Disable Attester Slashings) to the Glamsterdam meta EIP under Scheduled for Inclusion. The mainnet config sets its activation to epoch 501248, Thu 7 Jan 2027 at 14:27:35 MYT (06:27:35 UTC).",
       "links": [
         {
-          "label": "EIPs PR #12998",
-          "url": "https://github.com/ethereum/EIPs/pull/12998"
+          "label": "EIPs PR #13023",
+          "url": "https://github.com/ethereum/EIPs/pull/13023"
         },
         {
-          "label": "EIPs commit 7107043",
-          "url": "https://github.com/ethereum/EIPs/commit/7107043e221513e888054c266b6fb0b1b53b7c1d"
+          "label": "EIP-7773",
+          "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7773.md"
         },
         {
-          "label": "EIP-8483",
-          "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8483.md"
+          "label": "consensus-specs mainnet config",
+          "url": "https://github.com/ethereum/consensus-specs/blob/master/configs/mainnet.yaml"
         }
       ]
     },
     {
       "chain": "Ethereum",
-      "lead": "EIP-8560 activation epoch now in consensus-specs and mainnet config",
-      "text": "consensus-specs merged PR #6072 on Thu 24 Dec at 10:58 MYT (02:58 UTC), adding ATTESTER_SLASHINGS_DISABLED_EPOCH and applying the EIP-8560 rule from that epoch until Izar. The mainnet config sets it to epoch 501248, Thu 7 Jan 2027 at 14:27:35 MYT (06:27:35 UTC). eth-clients/mainnet added the same value to its metadata config at 18:07 MYT (10:07 UTC).",
+      "lead": "Five new draft EIPs",
+      "text": "Between Mon 28 Dec 21:20 MYT (13:20 UTC) and Tue 29 Dec 06:32 MYT (28 Dec 22:32 UTC), EIPs added EIP-8576 (PQ Light Client Verification), EIP-8581 (Post-Quantum Validator Key Rotation), EIP-8585 (Codeless Post-Quantum EOAs), EIP-8586 (Application Code for Keyed Accounts) and EIP-8588 (Disable Post-Quantum Material Registration). All five are drafts.",
       "links": [
         {
-          "label": "consensus-specs PR #6072",
-          "url": "https://github.com/ethereum/consensus-specs/pull/6072"
+          "label": "EIP-8576",
+          "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8576.md"
         },
         {
-          "label": "consensus-specs mainnet config at 8a27297",
-          "url": "https://github.com/ethereum/consensus-specs/blob/8a27297a9e99b469517fc63fbffb38b3704ee0e1/configs/mainnet.yaml"
+          "label": "EIP-8581",
+          "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8581.md"
         },
         {
-          "label": "eth-clients/mainnet PR #25",
-          "url": "https://github.com/eth-clients/mainnet/pull/25"
+          "label": "EIP-8585",
+          "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8585.md"
         },
         {
-          "label": "EIP-8560",
-          "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8560.md"
+          "label": "EIP-8586",
+          "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8586.md"
+        },
+        {
+          "label": "EIP-8588",
+          "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8588.md"
+        }
+      ]
+    },
+    {
+      "chain": "BNB Chain",
+      "lead": "Reth-BSC supports validator nodes",
+      "text": "Reth-BSC v1.0.0, released Wed 9 Dec at 17:21 MYT (09:21 UTC), added full support for BSC validator nodes. BNB Chain docs updated Mon 28 Dec list v1.0.0 as the current BSC mainnet release. The reth-bsc README still says validator support is coming soon. This corrects the earlier chain comparison entry.",
+      "links": [
+        {
+          "label": "reth-bsc v1.0.0 release notes",
+          "url": "https://github.com/bnb-chain/reth-bsc/releases/tag/v1.0.0"
+        },
+        {
+          "label": "BNB Chain docs FAQ update",
+          "url": "https://github.com/bnb-chain/bnb-chain.github.io/commit/154da1ac24fd439e62f7ce877c6627a02309d610"
+        }
+      ]
+    },
+    {
+      "chain": "Optimism / OP Stack",
+      "lead": "Lagoon scheduled for 12 Jan 2027",
+      "text": "The superchain registry sets Lagoon activation on OP Mainnet for Tue 12 Jan 2027 at 00:00:01 MYT (Mon 11 Jan 2027 16:00:01 UTC).",
+      "links": [
+        {
+          "label": "OP Mainnet superchain config",
+          "url": "https://github.com/ethereum-optimism/superchain-registry/blob/main/superchain/configs/mainnet/op.toml"
         }
       ]
     }

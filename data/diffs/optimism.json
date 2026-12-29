@@ -10,11 +10,11 @@
    "value": "Single sequencer, L1-derived",
    "note": "No public mempool; the sequencer orders by priority fee. The chain is derived from L1 data.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "OP docs: Differences from Ethereum",
-     "url": "https://docs.optimism.io/stack/differences"
+     "url": "https://docs.optimism.io/op-stack/protocol/differences"
     }
    ]
   },
@@ -23,11 +23,11 @@
    "value": "Unsafe / safe / finalized heads",
    "note": "An L2 block is finalized once its L1 batch is finalized. Fault proofs only gate withdrawals.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "OP docs: Differences from Ethereum",
-     "url": "https://docs.optimism.io/stack/differences"
+     "url": "https://docs.optimism.io/op-stack/protocol/differences"
     }
    ]
   },
@@ -83,11 +83,11 @@
    "value": "ETH",
    "note": "",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "OP docs: Differences from Ethereum",
-     "url": "https://docs.optimism.io/stack/differences"
+     "url": "https://docs.optimism.io/op-stack/protocol/differences"
     }
    ]
   },
@@ -190,11 +190,11 @@
    "value": "COINBASE, PREVRANDAO, BLOBBASEFEE, ORIGIN/CALLER",
    "note": "COINBASE = sequencer fee wallet; PREVRANDAO = L1 RANDAO at the L1 origin block; BLOBBASEFEE always 1; ORIGIN/CALLER aliased for L1-contract deposits.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "OP docs: Differences from Ethereum",
-     "url": "https://docs.optimism.io/stack/differences"
+     "url": "https://docs.optimism.io/op-stack/protocol/differences"
     },
     {
      "label": "OP specs: Ecotone disables blob txs",
@@ -233,7 +233,7 @@
    "value": "0x7E deposit",
    "note": "Deposited transactions derived from L1.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "OP specs: deposits",
@@ -241,7 +241,7 @@
     },
     {
      "label": "OP docs: Differences from Ethereum",
-     "url": "https://docs.optimism.io/stack/differences"
+     "url": "https://docs.optimism.io/op-stack/protocol/differences"
     }
    ]
   },
@@ -289,11 +289,11 @@
    "value": "Deposits and address aliasing",
    "note": "L1 contracts calling L2 are aliased by +0x1111...1111.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "OP docs: Differences from Ethereum",
-     "url": "https://docs.optimism.io/stack/differences"
+     "url": "https://docs.optimism.io/op-stack/protocol/differences"
     }
    ]
   },

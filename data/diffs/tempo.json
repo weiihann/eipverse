@@ -10,11 +10,11 @@
    "value": "Simplex BFT (Commonware)",
    "note": "VRF leader election; distributed validators rather than a sequencer.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Tempo docs: Consensus and finality (Simplex BFT)",
-     "url": "https://tempo.com/developers/docs/protocol/blockspace/consensus"
+     "url": "https://tempo.com/docs/concepts/blockspace/finality/"
     },
     {
      "label": "tempoxyz/tempo README",
@@ -27,11 +27,11 @@
    "value": "Deterministic, sub-second",
    "note": "Finalized blocks cannot reorg.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Tempo docs: Consensus and finality (Simplex BFT)",
-     "url": "https://tempo.com/developers/docs/protocol/blockspace/consensus"
+     "url": "https://tempo.com/docs/concepts/blockspace/finality/"
     }
    ]
   },
@@ -40,7 +40,7 @@
    "value": "Permissioned: 19 active (28 entries on-chain)",
    "note": "getActiveValidators() returns 19; validatorCount() = 28 includes rotated and deactivated entries.",
    "kind": "observed",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Tempo RPC eth_call ValidatorConfigV2 0xCCCC…0001 @ block 50,421,612",
@@ -52,7 +52,7 @@
     },
     {
      "label": "Tempo docs: Consensus and finality (Simplex BFT)",
-     "url": "https://tempo.com/developers/docs/protocol/blockspace/consensus"
+     "url": "https://tempo.com/docs/concepts/blockspace/finality/"
     }
    ]
   },
@@ -61,15 +61,15 @@
    "value": "~0.5-0.6 s",
    "note": "EVM differences page says ~0.5 s; consensus page says ~600 ms. Observed average 0.54 s.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Tempo docs: EVM differences",
-     "url": "https://tempo.com/developers/docs/quickstart/evm-compatibility"
+     "url": "https://tempo.com/docs/evm-differences/"
     },
     {
      "label": "Tempo docs: Consensus and finality (Simplex BFT)",
-     "url": "https://tempo.com/developers/docs/protocol/blockspace/consensus"
+     "url": "https://tempo.com/docs/concepts/blockspace/finality/"
     },
     {
      "label": "Tempo public RPC, eth_getBlockByNumber @ 50,415,578",
@@ -95,11 +95,11 @@
    "value": "30M",
    "note": "vs 16,777,216 on Ethereum.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Tempo docs: EVM differences",
-     "url": "https://tempo.com/developers/docs/quickstart/evm-compatibility"
+     "url": "https://tempo.com/docs/evm-differences/"
     }
    ]
   },
@@ -108,15 +108,15 @@
    "value": "No native token: USD stablecoins",
    "note": "Fees paid in USD TIP-20 tokens through the Fee AMM.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Tempo docs: EVM differences",
-     "url": "https://tempo.com/developers/docs/quickstart/evm-compatibility"
+     "url": "https://tempo.com/docs/evm-differences/"
     },
     {
      "label": "Tempo docs: Fee specification",
-     "url": "https://tempo.com/developers/docs/protocol/fees/spec-fee"
+     "url": "https://tempo.com/docs/protocol/fees/spec-fee/"
     }
    ]
   },
@@ -125,11 +125,11 @@
    "value": "Bounded dynamic base fee in attodollars",
    "note": "Cap 1.2e10, floor 6e8 attodollars per gas.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Tempo docs: Fee specification",
-     "url": "https://tempo.com/developers/docs/protocol/fees/spec-fee"
+     "url": "https://tempo.com/docs/protocol/fees/spec-fee/"
     }
    ]
   },
@@ -138,11 +138,11 @@
    "value": "6e8 attodollars/gas",
    "note": "Observed baseFeePerGas at the head equals the floor.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Tempo docs: Fee specification",
-     "url": "https://tempo.com/developers/docs/protocol/fees/spec-fee"
+     "url": "https://tempo.com/docs/protocol/fees/spec-fee/"
     },
     {
      "label": "Tempo public RPC, eth_getBlockByNumber @ 50,415,578",
@@ -155,11 +155,11 @@
    "value": "To validators via FeeManager",
    "note": "Converted to the validator's preferred token and accumulated for distributeFees.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Tempo docs: Fee specification",
-     "url": "https://tempo.com/developers/docs/protocol/fees/spec-fee"
+     "url": "https://tempo.com/docs/protocol/fees/spec-fee/"
     }
    ]
   },
@@ -168,11 +168,11 @@
    "value": "Osaka",
    "note": "",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Tempo docs: EVM differences",
-     "url": "https://tempo.com/developers/docs/quickstart/evm-compatibility"
+     "url": "https://tempo.com/docs/evm-differences/"
     }
    ]
   },
@@ -181,11 +181,11 @@
    "value": "BALANCE, SELFBALANCE, CALLVALUE = 0; PREVRANDAO = 0",
    "note": "No native token; eth_getBalance returns a sentinel huge value. Payload attributes set prev_randao to zero, so PREVRANDAO always returns 0 (observed).",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Tempo docs: EVM differences",
-     "url": "https://tempo.com/developers/docs/quickstart/evm-compatibility"
+     "url": "https://tempo.com/docs/evm-differences/"
     },
     {
      "label": "tempo payload attrs.rs: prev_randao zero",
@@ -202,11 +202,11 @@
    "value": "New slot 250k, account 250k, code 1k/byte",
    "note": "TIP-1000 state creation costs.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Tempo docs: EVM differences",
-     "url": "https://tempo.com/developers/docs/quickstart/evm-compatibility"
+     "url": "https://tempo.com/docs/evm-differences/"
     },
     {
      "label": "TIP-1000 (state creation costs)",
@@ -219,15 +219,15 @@
    "value": "TIP-20 factory, FeeManager, Stablecoin DEX, TIP-403, ...",
    "note": "0x20fc.., 0xfeec.., 0xdec0.., 0x403c.., Signature Verifier 0x5165.., nonce precompile 0x4E4F4E4345...",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Tempo docs: Predeployed contracts",
-     "url": "https://tempo.com/developers/docs/quickstart/predeployed-contracts"
+     "url": "https://tempo.com/docs/concepts/smart-contracts/system-contracts/"
     },
     {
      "label": "Tempo docs: Tempo Transactions specification",
-     "url": "https://tempo.com/developers/docs/protocol/transactions/spec-tempo-transaction"
+     "url": "https://tempo.com/docs/protocol/transactions/spec-tempo-transaction/"
     }
    ]
   },
@@ -236,11 +236,11 @@
    "value": "0x76 Tempo Transaction",
    "note": "P256/WebAuthn signatures, fee sponsorship, batched calls, 2D nonces.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Tempo docs: Tempo Transactions specification",
-     "url": "https://tempo.com/developers/docs/protocol/transactions/spec-tempo-transaction"
+     "url": "https://tempo.com/docs/protocol/transactions/spec-tempo-transaction/"
     }
    ]
   },
@@ -249,11 +249,11 @@
    "value": "Extended 7702",
    "note": "aa_authorization_list allows delegation signed with secp256k1, P256 or WebAuthn.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Tempo docs: Tempo Transactions specification",
-     "url": "https://tempo.com/developers/docs/protocol/transactions/spec-tempo-transaction"
+     "url": "https://tempo.com/docs/protocol/transactions/spec-tempo-transaction/"
     }
    ]
   },
@@ -296,23 +296,23 @@
    "value": "Payment lanes, fee sponsorship, TIP-403 policies, configurable accounts",
    "note": "Reserved blockspace for payments; enshrined stablecoin DEX. T14 activated on mainnet 2026-12-08 15:00 UTC (23:00 MYT), adding configurable accounts with weighted owners and an approval threshold (TIP-1107). Next: T15, scheduled in the mainnet genesis for 2027-01-12 15:00 UTC (23:00 MYT) by chainspec commit 828aec7 merged 2026-12-23 22:52 MYT (Tempo docs still call 12 Jan 2027 a target), lets configurable accounts sign payment-channel vouchers (TIP-1166). T16 is planned, with testnet and mainnet dates to be announced; scope and dates are not final.",
    "kind": "doc",
-   "as_of": "2026-12-24",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Tempo docs: Payment lane specification",
-     "url": "https://tempo.com/developers/docs/protocol/blockspace/payment-lane-specification"
+     "url": "https://tempo.com/docs/protocol/blockspace/payment-lane-specification/"
     },
     {
      "label": "Tempo docs: Fee specification",
-     "url": "https://tempo.com/developers/docs/protocol/fees/spec-fee"
+     "url": "https://tempo.com/docs/protocol/fees/spec-fee/"
     },
     {
      "label": "Tempo docs: Predeployed contracts",
-     "url": "https://tempo.com/developers/docs/quickstart/predeployed-contracts"
+     "url": "https://tempo.com/docs/concepts/smart-contracts/system-contracts/"
     },
     {
-     "label": "Tempo docs: T14 upgrade",
-     "url": "https://tempo.com/developers/docs/protocol/upgrades/t14"
+     "label": "Tempo docs: Network Upgrades Changelog (T14, T15)",
+     "url": "https://tempo.com/docs/protocol/upgrades/network-upgrades/"
     },
     {
      "label": "tempo mainnet genesis presto.json: t14Time 1796742000",
@@ -324,11 +324,7 @@
     },
     {
      "label": "Tempo docs: Network upgrades (T14 active since 2026-12-08; T15 target 2027-01-12; T16 dates to be announced)",
-     "url": "https://tempo.com/developers/docs/protocol/upgrades"
-    },
-    {
-     "label": "Tempo docs: T15 upgrade",
-     "url": "https://tempo.com/developers/docs/protocol/upgrades/t15"
+     "url": "https://tempo.com/docs/protocol/upgrades/"
     },
     {
      "label": "tempo mainnet genesis presto.json at 828aec7: t15Time 1799766000 (2027-01-12 15:00 UTC)",
@@ -341,11 +337,11 @@
    "value": "L1",
    "note": "",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Tempo docs: Consensus and finality (Simplex BFT)",
-     "url": "https://tempo.com/developers/docs/protocol/blockspace/consensus"
+     "url": "https://tempo.com/docs/concepts/blockspace/finality/"
     }
    ]
   },
@@ -354,7 +350,7 @@
    "value": "CLZ (Osaka)",
    "note": "CLZ(1) returns 255 on mainnet.",
    "kind": "observed",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Tempo public RPC, eth_call CLZ(1) = 255 @ block 50,443,645",
@@ -362,7 +358,7 @@
     },
     {
      "label": "Tempo docs: EVM compatibility (Osaka)",
-     "url": "https://tempo.com/developers/docs/quickstart/evm-compatibility"
+     "url": "https://tempo.com/docs/evm-differences/"
     }
    ]
   },
@@ -427,7 +423,7 @@
    "value": "Pool ordered by effective coinbase tip",
    "note": "Tempo's transaction pool orders by effective coinbase tip. Consensus is Simplex BFT among a permissioned validator set, with VRF proposer selection. The docs do not state whether pending transactions are gossiped.",
    "kind": "code",
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "tempo transaction-pool ordering.rs (tempo/v1.19.1)",
@@ -435,7 +431,7 @@
     },
     {
      "label": "Tempo docs: Consensus and finality (Simplex BFT)",
-     "url": "https://tempo.com/developers/docs/protocol/blockspace/consensus"
+     "url": "https://tempo.com/docs/concepts/blockspace/finality/"
     }
    ]
   },
@@ -444,11 +440,11 @@
    "value": "finalized = latest at the read; finalized blocks cannot be reverted",
    "note": "Tempo docs: once a block is finalized it cannot be reverted, and finalized blocks are queried with the finalized tag. At 2026-12-04 23:23 MYT latest, safe and finalized all returned block 52,215,350. No Tempo doc found that defines the safe tag.",
    "kind": "doc",
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Tempo docs: Consensus and finality (Simplex BFT)",
-     "url": "https://tempo.com/developers/docs/protocol/blockspace/consensus"
+     "url": "https://tempo.com/docs/concepts/blockspace/finality/"
     },
     {
      "label": "Tempo public RPC (https://rpc.tempo.xyz), eth_getBlockByNumber latest/safe/finalized, latest = block 52,215,350 @ 2026-12-04 23:23 MYT",

@@ -10,11 +10,11 @@
    "value": "Sequencer + delayed inbox",
    "note": "Transactions reach the chain through the sequencer or the parent-chain delayed inbox.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Arbitrum docs: Block gas limit, numbers and time",
-     "url": "https://docs.arbitrum.io/build-decentralized-apps/arbitrum-vs-ethereum/block-numbers-and-time"
+     "url": "https://docs.arbitrum.io/arbitrum-essentials/arbitrum-vs-ethereum/block-numbers-and-time"
     }
    ]
   },
@@ -23,11 +23,11 @@
    "value": "Variable, 4-8 blocks/s under load",
    "note": "Blocks close at the gas target, a calldata limit or the last PGA round; observed average 0.29 s.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Arbitrum docs: Gas and fees",
-     "url": "https://docs.arbitrum.io/how-arbitrum-works/gas-fees"
+     "url": "https://docs.arbitrum.io/how-arbitrum-works/deep-dives/gas-and-fees"
     },
     {
      "label": "Arbitrum One public RPC, eth_getBlockByNumber @ 526,778,416",
@@ -40,15 +40,15 @@
    "value": "32M execution (header shows 2^50)",
    "note": "Header gasLimit is an artificial 1,125,899,906,842,624; execution is capped at 32M (64M effective under PGA).",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Arbitrum docs: Block gas limit, numbers and time",
-     "url": "https://docs.arbitrum.io/build-decentralized-apps/arbitrum-vs-ethereum/block-numbers-and-time"
+     "url": "https://docs.arbitrum.io/arbitrum-essentials/arbitrum-vs-ethereum/block-numbers-and-time"
     },
     {
      "label": "Arbitrum docs: Gas and fees",
-     "url": "https://docs.arbitrum.io/how-arbitrum-works/gas-fees"
+     "url": "https://docs.arbitrum.io/how-arbitrum-works/deep-dives/gas-and-fees"
     },
     {
      "label": "Arbitrum One public RPC, eth_getBlockByNumber @ 526,778,416",
@@ -74,11 +74,11 @@
    "value": "ETH",
    "note": "",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Arbitrum docs: Differences overview",
-     "url": "https://docs.arbitrum.io/build-decentralized-apps/arbitrum-vs-ethereum/comparison-overview"
+     "url": "https://docs.arbitrum.io/arbitrum-essentials/arbitrum-vs-ethereum/comparison-overview"
     }
    ]
   },
@@ -87,11 +87,11 @@
    "value": "Multi-window gas-target pricing",
    "note": "Base fee set by several gas targets each with its own adjustment window (e.g. 60 Mgas/s over 9 s), not the per-block EIP-1559 rule.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Arbitrum docs: Gas and fees",
-     "url": "https://docs.arbitrum.io/how-arbitrum-works/gas-fees"
+     "url": "https://docs.arbitrum.io/how-arbitrum-works/deep-dives/gas-and-fees"
     }
    ]
   },
@@ -117,11 +117,11 @@
    "value": "Network fee account, not burned",
    "note": "L2 fees go to the network fee account; PGA tips are 97% DAO treasury, 3% Developer Guild.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Arbitrum docs: Gas and fees",
-     "url": "https://docs.arbitrum.io/how-arbitrum-works/gas-fees"
+     "url": "https://docs.arbitrum.io/how-arbitrum-works/deep-dives/gas-and-fees"
     }
    ]
   },
@@ -130,11 +130,11 @@
    "value": "Parent-chain data fee",
    "note": "Brotli-compressed size x 16 data units x adaptive price, converted into L2 gas.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Arbitrum docs: Gas and fees",
-     "url": "https://docs.arbitrum.io/how-arbitrum-works/gas-fees"
+     "url": "https://docs.arbitrum.io/how-arbitrum-works/deep-dives/gas-and-fees"
     }
    ]
   },
@@ -160,11 +160,11 @@
    "value": "PUSH0 (ArbOS 11), CLZ (ArbOS 51)",
    "note": "",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Arbitrum docs: Solidity support",
-     "url": "https://docs.arbitrum.io/build-decentralized-apps/arbitrum-vs-ethereum/solidity-support"
+     "url": "https://docs.arbitrum.io/arbitrum-essentials/arbitrum-vs-ethereum/solidity-support"
     },
     {
      "label": "Arbitrum docs: ArbOS 51 Dia",
@@ -177,15 +177,15 @@
    "value": "BLOCKHASH, COINBASE, PREVRANDAO, NUMBER",
    "note": "BLOCKHASH is pseudo-random; COINBASE = 0xA4b0...6572; DIFFICULTY/PREVRANDAO = 1; NUMBER = approx. L1 block.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Arbitrum docs: Solidity support",
-     "url": "https://docs.arbitrum.io/build-decentralized-apps/arbitrum-vs-ethereum/solidity-support"
+     "url": "https://docs.arbitrum.io/arbitrum-essentials/arbitrum-vs-ethereum/solidity-support"
     },
     {
      "label": "Arbitrum docs: Block gas limit, numbers and time",
-     "url": "https://docs.arbitrum.io/build-decentralized-apps/arbitrum-vs-ethereum/block-numbers-and-time"
+     "url": "https://docs.arbitrum.io/arbitrum-essentials/arbitrum-vs-ethereum/block-numbers-and-time"
     }
    ]
   },
@@ -194,11 +194,11 @@
    "value": "Same opcode costs",
    "note": "\"Every EVM instruction costs the same amount of gas as it would on Ethereum\"; L1 cost is charged separately.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Arbitrum docs: Gas and fees",
-     "url": "https://docs.arbitrum.io/how-arbitrum-works/gas-fees"
+     "url": "https://docs.arbitrum.io/how-arbitrum-works/deep-dives/gas-and-fees"
     }
    ]
   },
@@ -220,15 +220,15 @@
    "value": "ArbSys (0x64), ArbGasInfo, ArbRetryableTx, ...",
    "note": "Arbitrum-specific precompiles; NodeInterface (0xc8) is RPC-only. P256 since ArbOS 31 (RIP-7212).",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Arbitrum docs: Precompiles overview",
-     "url": "https://docs.arbitrum.io/build-decentralized-apps/precompiles/overview"
+     "url": "https://docs.arbitrum.io/arbitrum-essentials/precompiles"
     },
     {
      "label": "Arbitrum docs: Differences overview",
-     "url": "https://docs.arbitrum.io/build-decentralized-apps/arbitrum-vs-ethereum/comparison-overview"
+     "url": "https://docs.arbitrum.io/arbitrum-essentials/arbitrum-vs-ethereum/comparison-overview"
     },
     {
      "label": "Arbitrum docs: ArbOS 51 Dia",
@@ -258,11 +258,11 @@
    "value": "100-106 (deposit, retryable, internal...)",
    "note": "ArbitrumDepositTx 100, Unsigned 101, Contract 102, Retry 104, SubmitRetryable 105, Internal 106.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Arbitrum docs: RPC methods",
-     "url": "https://docs.arbitrum.io/build-decentralized-apps/arbitrum-vs-ethereum/rpc-methods"
+     "url": "https://docs.arbitrum.io/arbitrum-essentials/arbitrum-vs-ethereum/rpc-methods"
     }
    ]
   },
@@ -297,7 +297,7 @@
    "value": "Ethereum calldata/blobs",
    "note": "Batch poster posts compressed batches to Ethereum.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Arbitrum docs: ArbOS 20 Atlas",
@@ -305,7 +305,7 @@
     },
     {
      "label": "Arbitrum docs: Block gas limit, numbers and time",
-     "url": "https://docs.arbitrum.io/build-decentralized-apps/arbitrum-vs-ethereum/block-numbers-and-time"
+     "url": "https://docs.arbitrum.io/arbitrum-essentials/arbitrum-vs-ethereum/block-numbers-and-time"
     }
    ]
   },
@@ -314,7 +314,7 @@
    "value": "Nitro (Geth core)",
    "note": "Single client.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "OffchainLabs/nitro README",
@@ -322,7 +322,7 @@
     },
     {
      "label": "Arbitrum docs: RPC methods",
-     "url": "https://docs.arbitrum.io/build-decentralized-apps/arbitrum-vs-ethereum/rpc-methods"
+     "url": "https://docs.arbitrum.io/arbitrum-essentials/arbitrum-vs-ethereum/rpc-methods"
     }
    ],
    "items": [
@@ -348,7 +348,7 @@
    "value": "Stylus (WASM), retryable tickets",
    "note": "Contracts in Rust/C/C++ compiled to WASM alongside the EVM.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Arbitrum docs: A gentle introduction to Stylus",
@@ -356,7 +356,7 @@
     },
     {
      "label": "Arbitrum docs: RPC methods",
-     "url": "https://docs.arbitrum.io/build-decentralized-apps/arbitrum-vs-ethereum/rpc-methods"
+     "url": "https://docs.arbitrum.io/arbitrum-essentials/arbitrum-vs-ethereum/rpc-methods"
     }
    ]
   },
@@ -395,11 +395,11 @@
    "value": "Ethereum",
    "note": "Nitro optimistic rollup.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Arbitrum docs: Block gas limit, numbers and time",
-     "url": "https://docs.arbitrum.io/build-decentralized-apps/arbitrum-vs-ethereum/block-numbers-and-time"
+     "url": "https://docs.arbitrum.io/arbitrum-essentials/arbitrum-vs-ethereum/block-numbers-and-time"
     },
     {
      "label": "Arbitrum docs: Overview of BoLD",

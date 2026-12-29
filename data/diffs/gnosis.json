@@ -44,15 +44,15 @@
    "value": "Permissionless, 1 GNO",
    "note": "Validators need 1 GNO instead of 32 ETH. The Gnosis EEZ fork will retire the set; no activation date yet.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Gnosis docs: Run a node",
-     "url": "https://docs.gnosischain.com/node/"
+     "url": "https://docs.gnosis.io/node/"
     },
     {
      "label": "Gnosis docs: Validators and the move to Gnosis EEZ",
-     "url": "https://docs.gnosischain.com/validators/eez-transition"
+     "url": "https://docs.gnosis.io/validators/eez-transition"
     }
    ]
   },
@@ -108,7 +108,7 @@
    "value": "xDAI",
    "note": "Bridged DAI; must not be burned to keep 1:1 backing.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "gnosischain/specs London",
@@ -116,7 +116,7 @@
     },
     {
      "label": "Gnosis docs index (llms.txt)",
-     "url": "https://docs.gnosischain.com/llms.txt"
+     "url": "https://docs.gnosis.io/llms.txt"
     }
    ]
   },
@@ -236,11 +236,11 @@
    "value": "Nethermind, Erigon, Reth, Geth",
    "note": "Ethereum clients run with a --network gnosis flag.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Gnosis docs: Run a node",
-     "url": "https://docs.gnosischain.com/node/"
+     "url": "https://docs.gnosis.io/node/"
     }
    ],
    "items": [
@@ -249,7 +249,7 @@
      "sources": [
       {
        "label": "Gnosis docs: Run execution client (Nethermind)",
-       "url": "https://docs.gnosischain.com/node/manual/execution/nethermind"
+       "url": "https://docs.gnosis.io/node/manual/execution/nethermind"
       }
      ],
      "status": "production"
@@ -259,7 +259,7 @@
      "sources": [
       {
        "label": "Gnosis docs: Run execution client (Erigon)",
-       "url": "https://docs.gnosischain.com/node/manual/execution/erigon"
+       "url": "https://docs.gnosis.io/node/manual/execution/erigon"
       }
      ],
      "status": "production"
@@ -269,7 +269,7 @@
      "sources": [
       {
        "label": "Gnosis docs: Run execution client (Reth)",
-       "url": "https://docs.gnosischain.com/node/manual/execution/reth"
+       "url": "https://docs.gnosis.io/node/manual/execution/reth"
       }
      ],
      "status": "production"
@@ -279,7 +279,7 @@
      "sources": [
       {
        "label": "Gnosis docs: Run execution client (Geth)",
-       "url": "https://docs.gnosischain.com/node/manual/execution/geth"
+       "url": "https://docs.gnosis.io/node/manual/execution/geth"
       }
      ],
      "status": "production"
@@ -308,11 +308,11 @@
    "value": "L1 (EEZ move to Ethereum planned)",
    "note": "Gnosis EEZ will settle on Ethereum; no date set.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "Gnosis docs: Validators and the move to Gnosis EEZ",
-     "url": "https://docs.gnosischain.com/validators/eez-transition"
+     "url": "https://docs.gnosis.io/validators/eez-transition"
     }
    ]
   },

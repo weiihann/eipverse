@@ -69,7 +69,8 @@ export default {
   ],
   async fetch() {
     const index = parseBepIndex(await fetchText(raw(BEPS, BEPS_REF, 'README.md')));
-    const texts = await pool(index, 16, async (b) => fetchText(raw(BEPS, BEPS_REF, b.path)).catch(() => ''));
+    const unread = [];
+    const texts = await pool(index, 16, async (b) => fetchText(raw(BEPS, BEPS_REF, b.path)).catch((e) => { unread.push(b.id + ': ' + e.message); return ''; }));
     const target = new Map(); // BEP id -> fork names from Hardfork Meta BEPs
     index.forEach((b, i) => {
       const meta = parseBepMeta(b.title, texts[i]);
@@ -84,7 +85,7 @@ export default {
     const op = parseGoForks(await fetchText(raw(OPBNB, OPBNB_REF, OPBNB_CFG)), 'var OPBNBMainnet = rollup.Config{');
     return {
       proposals: [...beps, ...forkRows(bsc, 'BSC', BSC, BSC_REF, BSC_CFG), ...forkRows(op, 'opBNB', OPBNB, OPBNB_REF, OPBNB_CFG)],
-      notes: ['Target upgrade for BEPs comes from Hardfork Meta BEPs (only recent forks have one); hard forks are separate rows from client mainnet configs.'],
+      notes: ['Target upgrade for BEPs comes from Hardfork Meta BEPs (only recent forks have one); hard forks are separate rows from client mainnet configs.', ...(unread.length ? ['BEP files not read (' + unread.length + '): ' + unread.join('; ')] : [])],
     };
   },
 };

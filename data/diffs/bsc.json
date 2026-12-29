@@ -354,14 +354,22 @@
   },
   "clients.execution": {
    "mark": "~",
-   "value": "bsc (geth fork); reth-bsc (not validator-ready)",
-   "note": "Conflict resolved: Erigon for BSC (node-real/bsc-erigon) reached end of life after 2025-12-31 and is archived; upstream Erigon has no BSC chainspec.",
+   "value": "bsc (geth fork); reth-bsc (validator support since v1.0.0)",
+   "note": "Reth-BSC v1.0.0 (2026-12-09) added full support for BSC validator nodes; BNB Chain docs list it as the current mainnet release. The reth-bsc README still says \"Run as validator: soon\". Erigon for BSC (node-real/bsc-erigon) reached end of life after 2025-12-31 and is archived; upstream Erigon has no BSC chainspec.",
    "kind": "doc",
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-29",
    "sources": [
     {
      "label": "bnb-chain/bsc repository description",
      "url": "https://github.com/bnb-chain/bsc"
+    },
+    {
+     "label": "reth-bsc v1.0.0 release notes: full support for BSC validator nodes",
+     "url": "https://github.com/bnb-chain/reth-bsc/releases/tag/v1.0.0"
+    },
+    {
+     "label": "BNB Chain docs FAQ: which reth-bsc version should node operators use",
+     "url": "https://github.com/bnb-chain/bnb-chain.github.io/blob/154da1ac24fd439e62f7ce877c6627a02309d610/docs/faq/which-reth-bsc-version-should-node-operators-use.md"
     },
     {
      "label": "bnb-chain/reth-bsc README",
@@ -388,16 +396,16 @@
      "name": "reth-bsc",
      "sources": [
       {
-       "label": "bnb-chain/reth-bsc README",
-       "url": "https://github.com/bnb-chain/reth-bsc"
+       "label": "reth-bsc v1.0.0 release notes: full support for BSC validator nodes",
+       "url": "https://github.com/bnb-chain/reth-bsc/releases/tag/v1.0.0"
       },
       {
-       "label": "reth-bsc release v0.1.4-hotfix (2026-11-06)",
-       "url": "https://github.com/bnb-chain/reth-bsc/releases"
+       "label": "BNB Chain docs FAQ: which reth-bsc version should node operators use",
+       "url": "https://github.com/bnb-chain/bnb-chain.github.io/blob/154da1ac24fd439e62f7ce877c6627a02309d610/docs/faq/which-reth-bsc-version-should-node-operators-use.md"
       }
      ],
-     "status": "beta",
-     "note": "Reth NodeBuilder extension. Syncs mainnet (historical + live); \"Run as validator: soon\"."
+     "status": "production",
+     "note": "Reth NodeBuilder extension. Syncs mainnet (historical + live); full validator support since v1.0.0. The README still says \"Run as validator: soon\"."
     },
     {
      "name": "bsc-erigon",
@@ -519,5 +527,5 @@
    ]
   }
  },
- "as_of": "2026-12-08"
+ "as_of": "2026-12-29"
 }

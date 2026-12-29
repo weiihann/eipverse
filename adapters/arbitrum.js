@@ -210,13 +210,24 @@ export function pickForumTopics(lists) {
   });
 }
 
-async function forumTopics() {
+async function forumTopics(notes) {
   const topics = pickForumTopics(await Promise.all([FORUM_ARCHIVED_CAT, FORUM_CAT].map(categoryTopics)));
-  return pool(topics, 6, async (t) => {
-    let cooked = '';
-    try { cooked = (await fetchJson(`${FORUM}/t/${t.id}.json`)).post_stream?.posts?.[0]?.cooked || ''; } catch { /* abstract stays empty */ }
-    return forumRow(t, cooked);
-  });
+  const cooked = new Map();
+  const failed = [];
+  let lastError = '';
+  const load = async (t, retry) => {
+    try { cooked.set(t.id, (await fetchJson(`${FORUM}/t/${t.id}.json`)).post_stream?.posts?.[0]?.cooked || ''); }
+    catch (e) { lastError = e.message; if (!retry) failed.push(t); }
+  };
+  await pool(topics, 6, (t) => load(t, false));
+  // The forum sometimes refuses part of a burst; try those topics again more slowly.
+  if (failed.length) {
+    await new Promise((r) => setTimeout(r, 3000));
+    await pool(failed, 2, (t) => load(t, true));
+    const missing = failed.filter((t) => !cooked.has(t.id)).length;
+    if (missing) notes.push(`Forum abstracts not read for ${missing} of ${topics.length} topics: ${lastError}`);
+  }
+  return topics.map((t) => forumRow(t, cooked.get(t.id) || ''));
 }
 
 export default {
@@ -246,7 +257,7 @@ export default {
     }
     const aips = votes.filter((p) => /\bAIP\b/i.test(p.title)).map((p) => snapshotRow(p, linked));
     let forum = [], onchain = [];
-    try { forum = await forumTopics(); } catch (e) { notes.push(`Forum proposals not included in this build: ${e.message}`); }
+    try { forum = await forumTopics(notes); } catch (e) { notes.push(`Forum proposals not included in this build: ${e.message}`); }
     try { onchain = (await onchainProposals()).map(onchainRow); } catch (e) { notes.push(`On-chain governor proposals not included in this build: ${e.message}`); }
     return {
       proposals: [...ups.map(upgradeRow), ...linkUpgrades(mergeStages(forum, aips, onchain), ups)],
