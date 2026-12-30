@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { retainOnchain, REMEMBERED, pickForumTopics } from '../adapters/arbitrum.js';
 
 const SNAP = 'https://snapshot.box/#/s:arbitrumfoundation.eth/proposal/0x6bb55945d25b6a5ffe8469533b6c4953d27e0fd79e74ce1b5711eea9a3c47f4c';
-const TALLY = 'https://www.tally.xyz/gov/arbitrum/proposal/13896834153453164714583864120890761874146246873313169704564229689026944142588';
+const LEGACY_TALLY = 'https://www.tally.xyz/gov/arbitrum/proposal/13896834153453164714583864120890761874146246873313169704564229689026944142588';
+const TALLY = 'https://gov.arbitrum.foundation/proposal/13896834153453164714583864120890761874146246873313169704564229689026944142588?govId=eip155:42161:0xf07ded9dc292157749b6fd268e37df6ea38395b9';
 const glam = (o = {}) => ({
   chain: 'Arbitrum', id: 'snapshot:0x6bb55945', title: '[CONSTITUTIONAL] AIP: Update Arbitrum One and Nova L1-Pricing Parameters for Ethereum Glamsterdam',
   status: 'Snapshot closed', type: 'AIP (Snapshot vote)', url: SNAP,
@@ -61,4 +62,11 @@ test('Arbitrum: forum topics come from Proposals and Archived proposals, deduped
   const cur = [{ id: 1, title: 'About the Proposals category', pinned: true }, { id: 2, title: 'Current draft' }];
   const arch = [{ id: 27416, title: '[RFC]: Fund Completion of CEX-> DEX Incentive Research' }, { id: 2, title: 'Current draft' }, { id: 3, title: 'Pinned note', pinned: true }];
   assert.deepEqual(pickForumTopics([arch, cur]).map((t) => t.id), [27416, 2]); // archived first, so a same-title current topic merges over it
+});
+
+test('Arbitrum: retained previous rows with legacy Tally links move to the Arbitrum governance UI', () => {
+  const prev = executed({ id: 'snapshot:legacy', url: LEGACY_TALLY });
+  assert.equal(retainOnchain([prev], [prev])[0].url, TALLY);
+  assert.equal(retainOnchain([glam({ id: 'snapshot:legacy' })], [prev])[0].url, TALLY);
+  assert.equal(retainOnchain([], [prev]).find((x) => x.id === 'snapshot:legacy').url, TALLY);
 });

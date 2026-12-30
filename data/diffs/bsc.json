@@ -426,14 +426,26 @@
   },
   "native.features": {
    "mark": "+",
-   "value": "Builder-proposed blocks",
-   "note": "BEP-675 (Pasteur) lets builders propose blocks that validators blind-sign.",
+   "value": "Builder-proposed blocks, CAS20 tokens, Payment Lane",
+   "note": "BEP-675 (Pasteur) lets builders propose blocks that validators blind-sign. CAS20 (BEP-702, Jenner) is a protocol-native compliant token standard implemented as stateful precompiles; BNB Chain docs say it is live on BSC Mainnet, with availability announced on 2026-12-28. The Payment Lane (BEP-703, Jenner, Enabled) reserves a fraction of each block's gas for payment transactions.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-30",
    "sources": [
     {
      "label": "BEP-673",
      "url": "https://github.com/bnb-chain/BEPs/blob/aad6b1bd65605ae2d6d268b176f009386862d6ca/BEPs/BEP-673.md"
+    },
+    {
+     "label": "BEP-702 Compliant Asset Standard (status: Enabled)",
+     "url": "https://github.com/bnb-chain/BEPs/blob/09b75f2286479f90a11a5e3961f88b89648462f2/BEPs/BEP-702.md"
+    },
+    {
+     "label": "BNB Chain docs FAQ: CAS20 on BSC Mainnet",
+     "url": "https://github.com/bnb-chain/bnb-chain.github.io/blob/b111366b9eaf5b7054780a7c243ed3698a2697a6/docs/faq/when-will-the-cas20-token-standard-be-enabled-on-bsc-mainnet.md"
+    },
+    {
+     "label": "BEP-703 Payment Lane (status: Enabled)",
+     "url": "https://github.com/bnb-chain/BEPs/blob/09b75f2286479f90a11a5e3961f88b89648462f2/BEPs/BEP-703.md"
     }
    ]
   },
@@ -487,9 +499,9 @@
   "ordering.mempool": {
    "mark": "~",
    "value": "Price-ordered pool; builder API for MEV bids",
-   "note": "Same geth-style ordering: price (effective tip), ties by first seen. BEP-322 (Enabled) defines a builder API that validators and MEV providers use to build and propose blocks. BEP-675, still Draft, says the overwhelming majority of BSC blocks are produced from builder bids.",
+   "note": "Same geth-style ordering: price (effective tip), ties by first seen. BEP-322 (Enabled) defines a builder API that validators and MEV providers use to build and propose blocks. BEP-675 (Enabled) says the overwhelming majority of BSC blocks are produced from builder bids.",
    "kind": "doc",
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-30",
    "sources": [
     {
      "label": "bsc miner/ordering.go (v1.8.2-hotfix)",
@@ -500,8 +512,8 @@
      "url": "https://github.com/bnb-chain/BEPs/blob/49c3369326be966d988cdd63801e858f45c3bacb/BEPs/BEP322.md#L40"
     },
     {
-     "label": "BEP-675 Builder-Proposed Block, motivation (status: Draft)",
-     "url": "https://github.com/bnb-chain/BEPs/blob/49c3369326be966d988cdd63801e858f45c3bacb/BEPs/BEP-675.md#L28"
+     "label": "BEP-675 Builder-Proposed Block, motivation (status: Enabled)",
+     "url": "https://github.com/bnb-chain/BEPs/blob/09b75f2286479f90a11a5e3961f88b89648462f2/BEPs/BEP-675.md#L28"
     }
    ]
   },
@@ -527,5 +539,5 @@
    ]
   }
  },
- "as_of": "2026-12-29"
+ "as_of": "2026-12-30"
 }

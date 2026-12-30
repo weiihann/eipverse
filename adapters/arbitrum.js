@@ -83,12 +83,26 @@ export function decodeProposalCreated(data) {
 /** First markdown heading (or line) of a governor description is the proposal title. */
 export const descTitle = (d) => (d.split('\n').map((l) => l.trim()).find(Boolean) || '').replace(/^#+\s*/, '').trim();
 
+/** Arbitrum Foundation's on-chain governance UI, as listed by the Arbitrum DAO forum. */
+function onchainUrl(id, governor) {
+  const address = Object.keys(GOVERNORS).find((a) => GOVERNORS[a] === governor);
+  return 'https://gov.arbitrum.foundation/proposal/' + id + (address ? '?govId=eip155:42161:' + address : '');
+}
+
+/** Retained rows from earlier builds may still link to Tally, whose recent proposal pages now return 404. */
+function replaceLegacyVoteLink(r) {
+  const m = /^https:\/\/(?:www\.)?tally\.xyz\/gov\/arbitrum\/proposal\/(\d+)(?:\?.*)?$/.exec(r.url || '');
+  if (!m) return r;
+  const governor = Object.values(GOVERNORS).find((g) => (r.status || '').includes(g) || (r.type || '').includes(g));
+  return governor ? { ...r, url: onchainUrl(m[1], governor) } : r;
+}
+
 export function onchainRow(p) {
   return row({
     chain: CHAIN, id: `onchain:${p.id.slice(0, 10)}`, title: descTitle(p.description), status: `on-chain ${p.state} (${p.governor})`,
     abstract: sectionText(p.description, ['abstract', 'summary', 'executive summary', 'tl;dr', 'tldr']) || firstParagraph(p.description.split('\n').slice(1).join('\n')),
     type: `AIP (on-chain, ${p.governor})`, dates: [{ label: 'proposed on-chain', value: p.date }],
-    url: `https://www.tally.xyz/gov/arbitrum/proposal/${p.id}`,
+    url: onchainUrl(p.id, p.governor),
   });
 }
 
@@ -145,7 +159,7 @@ export const REMEMBERED = [
   {
     id: 'snapshot:0x6bb55945', title: '[CONSTITUTIONAL] AIP: Update Arbitrum One and Nova L1-Pricing Parameters for Ethereum Glamsterdam',
     status: 'on-chain executed (Core Governor)', type: 'AIP (on-chain, Core Governor)',
-    url: 'https://www.tally.xyz/gov/arbitrum/proposal/13896834153453164714583864120890761874146246873313169704564229689026944142588',
+    url: onchainUrl('13896834153453164714583864120890761874146246873313169704564229689026944142588', 'Core Governor'),
     proposed: '2026-10-26',
   },
 ];
@@ -166,7 +180,7 @@ export function retainOnchain(rows, known = []) {
   });
   const ids = new Set(rows.map((r) => r.id));
   for (const k of last.values()) if (!ids.has(k.id) && k.chain === CHAIN && Array.isArray(k.dates)) out.push(k);
-  return out;
+  return out.map(replaceLegacyVoteLink);
 }
 
 async function rpc(method, params) {
@@ -264,7 +278,7 @@ export default {
       notes: [
         'Upgrade status and dates come from the official table; Snapshot votes get a target upgrade only when that table links the vote.',
         'One row per proposal: a forum draft, its Snapshot temp check and its on-chain vote are joined when their titles match (ignoring [Constitutional]/AIP prefixes); the latest stage sets the status and link.',
-        `On-chain proposals are read from the governors' ProposalCreated logs over the last ~${SCAN_BLOCKS / 1e6}M blocks (about 40 days), with live state() from the contract; once an on-chain vote reaches a terminal state (canceled, defeated, expired, executed), later builds keep that last known status from the previous build after the vote ages out of the scan. Tally's API needs a key, so links go to the public Tally page.`,
+        `On-chain proposals are read from the governors' ProposalCreated logs over the last ~${SCAN_BLOCKS / 1e6}M blocks (about 40 days), with live state() from the contract; once an on-chain vote reaches a terminal state (canceled, defeated, expired, executed), later builds keep that last known status from the previous build after the vote ages out of the scan. Links go to the Arbitrum Foundation's on-chain governance UI.`,
         ...notes,
       ],
     };

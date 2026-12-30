@@ -39,13 +39,25 @@ export function parseBepMeta(title, text) {
 export function parseGoForks(src, startMarker) {
   const start = src.indexOf(startMarker);
   if (start < 0) return [];
-  const body = src.slice(start, src.indexOf('\n\t}', start) > 0 ? src.indexOf('\n\t}', start) : undefined);
+  // Read direct fields only. opBNB's mainnet config starts with a nested Genesis struct and closes at column 0;
+  // BSC's closes one tab in. Nested fields such as Genesis.L2Time are not forks.
   const out = [];
-  const re = /^\s*(\w+?)(Block|Time):\s*(?:big\.NewInt\((\d+)\)|newUint64\((\d+)\)|u64Ptr\((\d+)\)|(nil)),?[ \t]*(?:\/\/[ \t]*(.*))?$/gm;
-  for (let m; (m = re.exec(body));) {
-    const v = m[3] ?? m[4] ?? m[5] ?? null;
-    if (v === '0') continue; // active at genesis: not an upgrade
-    out.push({ name: m[1], by: m[2] === 'Block' ? 'block' : 'time', value: v, skipped: !v && /skipped/i.test(m[7] || '') });
+  const re = /^\s*(\w+?)(Block|Time):\s*(?:big\.NewInt\((\d+)\)|newUint64\((\d+)\)|u64Ptr\((\d+)\)|(nil)),?[ \t]*(?:\/\/[ \t]*(.*))?$/;
+  let depth = 0, opened = false;
+  for (const line of src.slice(start).split('\n')) {
+    if (depth === 1) {
+      const m = re.exec(line);
+      if (m) {
+        const v = m[3] ?? m[4] ?? m[5] ?? null;
+        if (v !== '0') out.push({ name: m[1], by: m[2] === 'Block' ? 'block' : 'time', value: v, skipped: !v && /skipped/i.test(m[7] || '') });
+      }
+    }
+    const code = line.replace(/"[^"\n]*"/g, '').replace(/\/\/.*$/, '');
+    for (const ch of code) {
+      if (ch === '{') { depth++; opened = true; }
+      else if (ch === '}') depth--;
+    }
+    if (opened && depth <= 0) break;
   }
   return out;
 }
@@ -85,7 +97,9 @@ export default {
     const op = parseGoForks(await fetchText(raw(OPBNB, OPBNB_REF, OPBNB_CFG)), 'var OPBNBMainnet = rollup.Config{');
     return {
       proposals: [...beps, ...forkRows(bsc, 'BSC', BSC, BSC_REF, BSC_CFG), ...forkRows(op, 'opBNB', OPBNB, OPBNB_REF, OPBNB_CFG)],
-      notes: ['Target upgrade for BEPs comes from Hardfork Meta BEPs (only recent forks have one); hard forks are separate rows from client mainnet configs.', ...(unread.length ? ['BEP files not read (' + unread.length + '): ' + unread.join('; ')] : [])],
+      notes: ['Target upgrade for BEPs comes from Hardfork Meta BEPs (only recent forks have one); hard forks are separate rows from client mainnet configs.',
+      ...(!bsc.length ? ['BSC mainnet config returned no hard forks.'] : []),
+      ...(!op.length ? ['opBNB mainnet config returned no hard forks.'] : []), ...(unread.length ? ['BEP files not read (' + unread.length + '): ' + unread.join('; ')] : [])],
     };
   },
 };

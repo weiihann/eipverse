@@ -1,64 +1,44 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "items": [
     {
       "chain": "Ethereum",
-      "lead": "EIP-8560 scheduled for inclusion in Glamsterdam",
-      "text": "EIPs merged PR #13023 on Mon 28 Dec at 23:31 MYT (15:31 UTC), adding EIP-8560 (Temporarily Disable Attester Slashings) to the Glamsterdam meta EIP under Scheduled for Inclusion. The mainnet config sets its activation to epoch 501248, Thu 7 Jan 2027 at 14:27:35 MYT (06:27:35 UTC).",
+      "lead": "EIP-8560 starts 7 Jan 2027",
+      "text": "The Ethereum Foundation published an upgrade notice on 29 Dec asking node and validator operators to update consensus clients before Thu 7 Jan 2027 at 14:27:35 MYT (06:27:35 UTC), epoch 501248. From then, Ethereum mainnet temporarily pauses automatic attester slashings.",
       "links": [
         {
-          "label": "EIPs PR #13023",
-          "url": "https://github.com/ethereum/EIPs/pull/13023"
+          "label": "Ethereum Foundation upgrade notice",
+          "url": "https://blog.ethereum.org/en/2026/12/29/cl-upgrade-jan727"
         },
         {
-          "label": "EIP-7773",
-          "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7773.md"
-        },
-        {
-          "label": "consensus-specs mainnet config",
-          "url": "https://github.com/ethereum/consensus-specs/blob/master/configs/mainnet.yaml"
-        }
-      ]
-    },
-    {
-      "chain": "Ethereum",
-      "lead": "Five new draft EIPs",
-      "text": "Between Mon 28 Dec 21:20 MYT (13:20 UTC) and Tue 29 Dec 06:32 MYT (28 Dec 22:32 UTC), EIPs added EIP-8576 (PQ Light Client Verification), EIP-8581 (Post-Quantum Validator Key Rotation), EIP-8585 (Codeless Post-Quantum EOAs), EIP-8586 (Application Code for Keyed Accounts) and EIP-8588 (Disable Post-Quantum Material Registration). All five are drafts.",
-      "links": [
-        {
-          "label": "EIP-8576",
-          "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8576.md"
-        },
-        {
-          "label": "EIP-8581",
-          "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8581.md"
-        },
-        {
-          "label": "EIP-8585",
-          "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8585.md"
-        },
-        {
-          "label": "EIP-8586",
-          "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8586.md"
-        },
-        {
-          "label": "EIP-8588",
-          "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8588.md"
+          "label": "EIP-8560",
+          "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8560.md"
         }
       ]
     },
     {
       "chain": "BNB Chain",
-      "lead": "Reth-BSC supports validator nodes",
-      "text": "Reth-BSC v1.0.0, released Wed 9 Dec at 17:21 MYT (09:21 UTC), added full support for BSC validator nodes. BNB Chain docs updated Mon 28 Dec list v1.0.0 as the current BSC mainnet release. The reth-bsc README still says validator support is coming soon. This corrects the earlier chain comparison entry.",
+      "lead": "Eight BEPs marked Enabled",
+      "text": "BEPs updated on Tue 29 Dec at 19:56 MYT (11:56 UTC) changed eight BEPs, including the Pasteur and Jenner meta BEPs, from Draft to Enabled. BEP-714 moved from Draft to Candidate. BNB Chain docs also now say CAS20 (BEP-702) is live on BSC Mainnet, with availability announced on 28 Dec.",
       "links": [
         {
-          "label": "reth-bsc v1.0.0 release notes",
-          "url": "https://github.com/bnb-chain/reth-bsc/releases/tag/v1.0.0"
+          "label": "BEPs PR #751",
+          "url": "https://github.com/bnb-chain/BEPs/pull/751"
         },
         {
-          "label": "BNB Chain docs FAQ update",
-          "url": "https://github.com/bnb-chain/bnb-chain.github.io/commit/154da1ac24fd439e62f7ce877c6627a02309d610"
+          "label": "BNB Chain docs: CAS20 FAQ",
+          "url": "https://github.com/bnb-chain/bnb-chain.github.io/blob/b111366b9eaf5b7054780a7c243ed3698a2697a6/docs/faq/when-will-the-cas20-token-standard-be-enabled-on-bsc-mainnet.md"
+        }
+      ]
+    },
+    {
+      "chain": "Sei",
+      "lead": "New draft SIP-10 for Sedna",
+      "text": "SIP-10, added Tue 29 Dec at 18:48 MYT (10:48 UTC), proposes Sedna, an optional way to split a signed transaction across several Autobahn lanes. It requires SIP-6 (Autobahn) and is a draft.",
+      "links": [
+        {
+          "label": "SIP-10",
+          "url": "https://github.com/sei-protocol/sips/blob/main/sips/sip-10.md"
         }
       ]
     },

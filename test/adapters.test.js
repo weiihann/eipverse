@@ -74,6 +74,27 @@ test('app standards: ERCs, BAPs and MRCs are rows with kind "app standard"', () 
   assert.equal(parseMip('---\nmip: 3\ntitle: Linear Memory\nstatus: Final\n---\n', 'MIPs/MIP-3.md').kind, 'protocol');
 });
 
+test('opBNB chain config: reads forks after the nested Genesis struct and stops before testnet', () => {
+  const src = [
+    'var OPBNBMainnet = rollup.Config{',
+    '\tGenesis: rollup.Genesis{',
+    '\t\tL2Time: 1691753723,',
+    '\t},',
+    '\tL1ChainID: big.NewInt(56),',
+    '\tRegolithTime: u64Ptr(0),',
+    '\tSnowTime: u64Ptr(1713160800),  // Apr-15-2024',
+    '\tFourierTime: u64Ptr(1767754800),',
+    '}',
+    '',
+    'var OPBNBTestnet = rollup.Config{',
+    '\tVoltaTime: u64Ptr(1745204400),',
+    '}',
+  ].join('\n');
+  assert.deepEqual(parseGoForks(src, 'var OPBNBMainnet = rollup.Config{'), [
+    { name: 'Snow', by: 'time', value: '1713160800', skipped: false },
+    { name: 'Fourier', by: 'time', value: '1767754800', skipped: false }]);
+});
+
 test('Go chain config forks: skips genesis, keeps unscheduled as null', () => {
   const src = 'x\n\tBSCChainConfig = &ChainConfig{\n\t\tHomesteadBlock: big.NewInt(0),\n\t\tBrunoBlock: big.NewInt(13082000),\n\t\tJennerTime: newUint64(1796697000), // c\n\t\tBPO1Time: nil, // will be skipped in BSC\n\t\tAmsterdamTime: nil,\n\t}\n\tOther = &ChainConfig{\n\t\tZTime: newUint64(5),\n\t}';
   assert.deepEqual(parseGoForks(src, 'BSCChainConfig = &ChainConfig{'), [
@@ -285,7 +306,7 @@ test('Arbitrum: governor ProposalCreated decoding, and forum/Snapshot/on-chain s
   linkUpgrades([elara], [{ name: 'ArbOS 61 Elara', governance: 'Approved & executed' }]);
   assert.equal(elara.target_upgrade, 'ArbOS 61 Elara'); assert.equal(elara.status, 'Approved & executed (per upgrades table)');
   assert.equal(statusBucket(elara, Date.parse('2026-11-23')), 'historical');
-  assert.equal(sourceLabel(on.url), 'On-chain vote (Tally)'); assert.equal(sourceLabel(elara.url), 'Arbitrum forum');
+  assert.equal(sourceLabel(on.url), 'On-chain vote (Arbitrum Governance)'); assert.equal(sourceLabel(elara.url), 'Arbitrum forum');
 });
 
 test('Sei: SIP metadata tables (ISO and US dates, pairs on one row), gov proposals and upgrade rows', async () => {
