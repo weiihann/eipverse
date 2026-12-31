@@ -1,6 +1,21 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "items": [
+    {
+      "chain": "BNB Chain",
+      "lead": "Validators must upgrade to v1.8.3 by 3 Jan 2027",
+      "text": "BNB Chain docs now list a mandatory deadline for all BSC Mainnet validators to upgrade to BSC Geth v1.8.3 by Sun 3 Jan 2027. With MEV enabled, the upgraded node needs a builder admission mode configured: verification against the on-chain builder key registry, or delegation to a trusted MEV Sentry.",
+      "links": [
+        {
+          "label": "BNB Chain docs: mandatory v1.8.3 upgrade",
+          "url": "https://docs.bnbchain.org/announce/bsc-mainnet-mandatory-v183-upgrade-for-validators/"
+        },
+        {
+          "label": "BSC Geth v1.8.3 release",
+          "url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3"
+        }
+      ]
+    },
     {
       "chain": "Ethereum",
       "lead": "EIP-8560 starts 7 Jan 2027",
@@ -17,28 +32,13 @@
       ]
     },
     {
-      "chain": "BNB Chain",
-      "lead": "Eight BEPs marked Enabled",
-      "text": "BEPs updated on Tue 29 Dec at 19:56 MYT (11:56 UTC) changed eight BEPs, including the Pasteur and Jenner meta BEPs, from Draft to Enabled. BEP-714 moved from Draft to Candidate. BNB Chain docs also now say CAS20 (BEP-702) is live on BSC Mainnet, with availability announced on 28 Dec.",
-      "links": [
-        {
-          "label": "BEPs PR #751",
-          "url": "https://github.com/bnb-chain/BEPs/pull/751"
-        },
-        {
-          "label": "BNB Chain docs: CAS20 FAQ",
-          "url": "https://github.com/bnb-chain/bnb-chain.github.io/blob/b111366b9eaf5b7054780a7c243ed3698a2697a6/docs/faq/when-will-the-cas20-token-standard-be-enabled-on-bsc-mainnet.md"
-        }
-      ]
-    },
-    {
       "chain": "Sei",
-      "lead": "New draft SIP-10 for Sedna",
-      "text": "SIP-10, added Tue 29 Dec at 18:48 MYT (10:48 UTC), proposes Sedna, an optional way to split a signed transaction across several Autobahn lanes. It requires SIP-6 (Autobahn) and is a draft.",
+      "lead": "SIP files now use four-digit numbers",
+      "text": "On Thu 31 Dec at 00:47 MYT (Wed 30 Dec 16:47 UTC), the SIPs repo renamed its files to four-digit IDs, from sip-0001.md through sip-0010.md. Proposal references still use the short SIP-N form.",
       "links": [
         {
-          "label": "SIP-10",
-          "url": "https://github.com/sei-protocol/sips/blob/main/sips/sip-10.md"
+          "label": "Sei SIPs PR #30",
+          "url": "https://github.com/sei-protocol/sips/pull/30"
         }
       ]
     },

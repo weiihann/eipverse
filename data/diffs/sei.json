@@ -4,7 +4,7 @@
  "label": "Sei",
  "logo": "sei",
  "role": "L1",
- "as_of": "2026-12-07",
+ "as_of": "2026-12-31",
  "facts": {
   "consensus.settlement": {
    "mark": "=",
@@ -24,7 +24,7 @@
    "value": "Twin Turbo (tuned Tendermint BFT), DPoS",
    "note": "Not a new algorithm: Tendermint BFT with aggressive timeouts, pipelining and parallel execution. Autobahn (SIP-6) passed as a text proposal (#129) and is not live.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-31",
    "sources": [
     {
      "label": "Sei docs: Twin Turbo Consensus",
@@ -32,7 +32,7 @@
     },
     {
      "label": "SIP-6: Autobahn Upgrade",
-     "url": "https://github.com/sei-protocol/sips/blob/550ec95fc760704460e189348e13d4d85af7e68d/sips/sip-6.md"
+     "url": "https://github.com/sei-protocol/sips/blob/212165a87b7bed50d1e3b369fd3cab6f54da7abb/sips/sip-0006.md"
     }
    ]
   },
@@ -58,7 +58,7 @@
    "value": "40 bonded validators (cap 40)",
    "note": "Staking param max_validators = 40; 40 bonded at the read. Unbonding 7 days (unbonding_time 604800s) since SIP-7 / governance proposal 131 passed (voting ended 2026-11-30); was 21 days.",
    "kind": "observed",
-   "as_of": "2026-12-07",
+   "as_of": "2026-12-31",
    "sources": [
     {
      "label": "Sei REST /cosmos/staking/v1beta1/validators (bonded, count) @ block 247,370,330",
@@ -74,7 +74,7 @@
     },
     {
      "label": "SIP-7: Decrease the Unbonding Time From 21 to 7 Days",
-     "url": "https://github.com/sei-protocol/sips/blob/4879fdbd0498447977c93f3312ba6531d1c60fda/sips/sip-7.md"
+     "url": "https://github.com/sei-protocol/sips/blob/212165a87b7bed50d1e3b369fd3cab6f54da7abb/sips/sip-0007.md"
     }
    ]
   },
@@ -143,7 +143,7 @@
    "value": "Target 2M gas/block; +0.75% / -0.39% max step",
    "note": "Governance params KeyTargetGasUsedPerBlock = 2,000,000, KeyMaxDynamicBaseFeeUpwardAdjustment = 0.0075, KeyMaxDynamicBaseFeeDownwardAdjustment = 0.0039 (SIP-4 changed them). Code defaults differ (250k, 1.89%, 0.39%).",
    "kind": "observed",
-   "as_of": "2026-11-23",
+   "as_of": "2026-12-31",
    "sources": [
     {
      "label": "Sei REST evm param KeyTargetGasUsedPerBlock @ block 244,941,196",
@@ -163,7 +163,7 @@
     },
     {
      "label": "SIP-4: Changing EIP-1559 parameters",
-     "url": "https://github.com/sei-protocol/sips/blob/550ec95fc760704460e189348e13d4d85af7e68d/sips/sip-4.md"
+     "url": "https://github.com/sei-protocol/sips/blob/212165a87b7bed50d1e3b369fd3cab6f54da7abb/sips/sip-0004.md"
     }
    ]
   },

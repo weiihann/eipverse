@@ -226,6 +226,10 @@ test('Polygon: PIP frontmatter (capitalized keys), PRC table, bor block forks vs
   const pip = parsePip('---\nPIP: 30\nTitle: Increase Max Code Size Limit to 32KB\nDescription: From 24KB to 32KB\nStatus: Final\nType: Core\nDate: 2023-11-29\n---\n\n## Abstract\n\nx', 'PIPs/PIP-30.md');
   assertRow(pip);
   assert.equal(pip.id, 'PIP-30'); assert.equal(pip.status, 'Final'); assert.equal(pip.type, 'PIP · Core'); assert.deepEqual(pip.dates, [{ label: 'created', value: '2023-11-29' }]);
+  const table89 = parsePip(["| PIP | Title | Description | Author | Discussion | Status | Type | Date |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| To be assigned | Zurich Hardfork | Heimdall v0.9.0 | A | TBD | Final | Core | 2026-06-15 |"].join(''), 'PIPs/PIP-89.md');
+  assertRow(table89);
+  assert.equal(table89.id, 'PIP-89'); assert.equal(table89.title, 'Zurich Hardfork'); assert.equal(table89.status, 'Final'); assert.equal(table89.type, 'PIP · Core'); assert.deepEqual(table89.dates, [{ label: 'created', value: '2026-06-15' }]);
+  assert.equal(parsePip("Placeholder for PRCs.\n\n| PIP |Type |\n| --- | --- |\n| 34 | PRC |", 'PIPs/PIP-34.md'), null);
   const prc = parsePrc('| PIP | Title | Description | Status | Type | Category | Created |\n| --- | --- | --- | --- | --- | --- | --- |\n| 34 | Polygon Staking Hub | Staking layer | Draft | Standards Track | PRC | 2024-02-23 |\n', 'PIPs/PRC/PRC-34.md');
   assert.equal(prc.id, 'PRC-34'); assert.equal(prc.status, 'Draft'); assert.equal(prc.dates[0].value, '2024-02-23');
   const go = `\t\t\tHomesteadBlock: big.NewInt(0),\n\t\t\tDAOForkBlock: nil,\n\t\t\tLondonBlock: big.NewInt(23850000),\n\t\t\tBor: &params.BorConfig{\n\t\t\t\tJaipurBlock: big.NewInt(23850000),\n\t\t\t\tHampiBlock: nil, // unscheduled\n\t\t\t\tUburuBlock: big.NewInt(96787900),\n`;

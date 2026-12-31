@@ -15,7 +15,24 @@ const RPCS = ['https://polygon.drpc.org', 'https://polygon-bor-rpc.publicnode.co
 
 export function parsePip(text, path) {
   const fm = parseFrontmatter(text);
-  if (!fm?.pip) return null;
+  if (!fm?.pip) {
+    // PIP-89 and PIP-90 open with a metadata table instead of frontmatter.
+    // The file name gives the number: PIP-89's own table still says "To be assigned".
+    const n = path?.match(/(?:^|\/)PIP-(\d+)\.md$/i)?.[1];
+    const lines = String(text || '').trimStart().split(/\r?\n/);
+    if (!n || lines.length < 3) return null;
+    const cells = (l) => l.trim().split('|').slice(1, -1).map((c) => c.trim());
+    const head = cells(lines[0]).map((h) => h.toLowerCase()), vals = cells(lines[2]);
+    if (head[0] !== 'pip' || !head.includes('title') || !lines[1].includes('---') || !lines[2].trim().startsWith('|')) return null;
+    const get = (k) => vals[head.indexOf(k)] || null;
+    if (!get('title')) return null;
+    return row({
+      chain: CHAIN, id: 'PIP-' + Number(n), title: get('title'), status: get('status'),
+      abstract: get('description') || sectionText(text, ['abstract', 'summary']),
+      dates: [{ label: 'created', value: get('date') || get('created') }], url: blob(PIPS, PIPS_REF, path),
+      type: get('type') ? 'PIP · ' + get('type') : 'PIP',
+    });
+  }
   return row({
     chain: CHAIN, id: `PIP-${Number(fm.pip)}`, title: fm.title, status: fm.status, abstract: fm.description || sectionText(text, ['abstract', 'summary']),
     dates: [{ label: 'created', value: fm.date || fm.created }], url: blob(PIPS, PIPS_REF, path), type: fm.type ? `PIP · ${fm.type}` : 'PIP',

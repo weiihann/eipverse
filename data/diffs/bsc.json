@@ -499,9 +499,9 @@
   "ordering.mempool": {
    "mark": "~",
    "value": "Price-ordered pool; builder API for MEV bids",
-   "note": "Same geth-style ordering: price (effective tip), ties by first seen. BEP-322 (Enabled) defines a builder API that validators and MEV providers use to build and propose blocks. BEP-675 (Enabled) says the overwhelming majority of BSC blocks are produced from builder bids.",
+   "note": "Same geth-style ordering: price (effective tip), ties by first seen. BEP-322 (Enabled) defines a builder API that validators and MEV providers use to build and propose blocks. BEP-675 (Enabled) says the overwhelming majority of BSC blocks are produced from builder bids. BSC Geth v1.8.3 adds registry-based builder admission: with MEV enabled, the validator either verifies builder keys against an on-chain allowlist or delegates admission to a trusted MEV Sentry. All BSC Mainnet validators must upgrade to v1.8.3 by 3 Jan 2027.",
    "kind": "doc",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "sources": [
     {
      "label": "bsc miner/ordering.go (v1.8.2-hotfix)",
@@ -514,6 +514,10 @@
     {
      "label": "BEP-675 Builder-Proposed Block, motivation (status: Enabled)",
      "url": "https://github.com/bnb-chain/BEPs/blob/09b75f2286479f90a11a5e3961f88b89648462f2/BEPs/BEP-675.md#L28"
+    },
+    {
+     "label": "BNB Chain docs: BSC Mainnet mandatory v1.8.3 upgrade for validators",
+     "url": "https://github.com/bnb-chain/bnb-chain.github.io/blob/12ae4e27f036b7f099228590a0686a9be7a38ced/docs/announce/bsc-mainnet-mandatory-v183-upgrade-for-validators.md"
     }
    ]
   },
@@ -539,5 +543,5 @@
    ]
   }
  },
- "as_of": "2026-12-30"
+ "as_of": "2026-12-31"
 }

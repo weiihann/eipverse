@@ -1,4 +1,4 @@
-// Sei: SIPs (Sei Improvement Proposals) in sei-protocol/sips (sips/sip-<n>.md, each opening with a metadata table),
+// Sei: SIPs (Sei Improvement Proposals) in sei-protocol/sips (sips/sip-<nnnn>.md, each opening with a metadata table),
 // plus Sei mainnet (pacific-1) on-chain governance proposals from the chain's own REST API (the cosmos gov module, at
 // rest.sei-apis.com, the endpoint the Sei docs use). A passed software-upgrade proposal is a network upgrade row; its
 // state ("activated" or "scheduled") comes from the chain's upgrade module (applied_plan / current_plan).
@@ -68,7 +68,7 @@ export function upgradeRow(p, applied, next) {
 export default {
   chain: CHAIN,
   sources: [
-    { label: 'sei-protocol/sips sips/sip-<n>.md metadata tables', url: tree(SIPS, SIPS_REF, 'sips') },
+    { label: 'sei-protocol/sips sips/sip-<nnnn>.md metadata tables', url: tree(SIPS, SIPS_REF, 'sips') },
     { label: 'Sei mainnet governance proposals (cosmos gov module REST, rest.sei-apis.com)', url: `${REST}/cosmos/gov/v1beta1/proposals?pagination.limit=500` },
     { label: 'Sei mainnet upgrade module (current_plan / applied_plan)', url: `${REST}/cosmos/upgrade/v1beta1/current_plan` },
   ],
