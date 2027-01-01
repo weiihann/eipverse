@@ -1,21 +1,6 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "items": [
-    {
-      "chain": "BNB Chain",
-      "lead": "Validators must upgrade to v1.8.3 by 3 Jan 2027",
-      "text": "BNB Chain docs now list a mandatory deadline for all BSC Mainnet validators to upgrade to BSC Geth v1.8.3 by Sun 3 Jan 2027. With MEV enabled, the upgraded node needs a builder admission mode configured: verification against the on-chain builder key registry, or delegation to a trusted MEV Sentry.",
-      "links": [
-        {
-          "label": "BNB Chain docs: mandatory v1.8.3 upgrade",
-          "url": "https://docs.bnbchain.org/announce/bsc-mainnet-mandatory-v183-upgrade-for-validators/"
-        },
-        {
-          "label": "BSC Geth v1.8.3 release",
-          "url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3"
-        }
-      ]
-    },
     {
       "chain": "Ethereum",
       "lead": "EIP-8560 starts 7 Jan 2027",
@@ -32,13 +17,32 @@
       ]
     },
     {
-      "chain": "Sei",
-      "lead": "SIP files now use four-digit numbers",
-      "text": "On Thu 31 Dec at 00:47 MYT (Wed 30 Dec 16:47 UTC), the SIPs repo renamed its files to four-digit IDs, from sip-0001.md through sip-0010.md. Proposal references still use the short SIP-N form.",
+      "chain": "Ethereum",
+      "lead": "No new 0x00 validators from Heze",
+      "text": "On 31 Dec, the Ethereum Foundation said that starting with Heze, EIP-8365 will skip deposits that try to create validators with 0x00 withdrawal credentials, losing the deposited ETH. No mainnet activation date has been set for Heze.",
       "links": [
         {
-          "label": "Sei SIPs PR #30",
-          "url": "https://github.com/sei-protocol/sips/pull/30"
+          "label": "Ethereum Foundation announcement",
+          "url": "https://blog.ethereum.org/en/2026/12/31/disallow-new-0x00-validators"
+        },
+        {
+          "label": "EIP-8365",
+          "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8365.md"
+        }
+      ]
+    },
+    {
+      "chain": "BNB Chain",
+      "lead": "Validators must upgrade to v1.8.3 by 3 Jan 2027",
+      "text": "BNB Chain docs list a mandatory deadline for all BSC Mainnet validators to upgrade to BSC Geth v1.8.3 by Sun 3 Jan 2027. With MEV enabled, the upgraded node needs a builder admission mode configured: verification against the on-chain builder key registry, or delegation to a trusted MEV Sentry.",
+      "links": [
+        {
+          "label": "BNB Chain docs: mandatory v1.8.3 upgrade",
+          "url": "https://docs.bnbchain.org/announce/bsc-mainnet-mandatory-v183-upgrade-for-validators/"
+        },
+        {
+          "label": "BSC Geth v1.8.3 release",
+          "url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3"
         }
       ]
     },

@@ -56,6 +56,31 @@ async function retainArbitrum(chains) {
   arb.count = arb.proposals.length;
 }
 
+// A transient Optimism forum failure must not remove every Optimism upgrade from the site.
+// Keep the failure visible and preserve the previous fetch time; the next successful build replaces these rows.
+export function retainOptimism(current, previous) {
+  if (current.chain !== 'Optimism / OP Stack' || current.status !== 'error' || !previous?.proposals?.length) return current;
+  return {
+    ...current,
+    fetched_at: previous.fetched_at || current.fetched_at,
+    reason: `${current.reason}. Showing ${previous.proposals.length} rows retained from the previous fetch (${previous.fetched_at || 'time unknown'}).`,
+    notes: previous.notes || [],
+    count: previous.proposals.length,
+    proposals: previous.proposals,
+  };
+}
+
+async function retainFailedOptimism(chains) {
+  const i = chains.findIndex((c) => c.chain === 'Optimism / OP Stack' && c.status === 'error');
+  if (i < 0) return;
+  const prev = await getJson(ORIGIN + '/data.json');
+  if (prev.error || prev.missing) {
+    console.warn('Optimism previous data not retained (' + (prev.error || 'no previous data') + ')');
+    return;
+  }
+  chains[i] = retainOptimism(chains[i], prev.json?.chains?.find((c) => c.chain === 'Optimism / OP Stack'));
+}
+
 async function main() {
   if (process.argv.includes('--diffs-only')) return writeDiffs();
   const files = (await readdir(new URL('./adapters/', import.meta.url))).filter((f) => f.endsWith('.js')).sort();
@@ -66,6 +91,7 @@ async function main() {
     return r;
   }));
   await retainArbitrum(chains);
+  await retainFailedOptimism(chains);
   const taxonomy = Object.fromEntries(Object.entries(SUBS).map(([t, subs]) => [t, subs.map(([id, label]) => [id, label])]));
   const data = { generated_at: new Date().toISOString(), taxonomy, chains, research: await loadResearch(), summary: await loadSummary() };
   await writeFile(new URL('./site/data.json', import.meta.url), JSON.stringify(data));

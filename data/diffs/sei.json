@@ -4,18 +4,18 @@
  "label": "Sei",
  "logo": "sei",
  "role": "L1",
- "as_of": "2026-12-31",
+ "as_of": "2027-01-01",
  "facts": {
   "consensus.settlement": {
    "mark": "=",
    "value": "L1",
    "note": "Sei docs describe Sei as a proof-of-stake EVM Layer 1 that does not carry rollup blob data.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2027-01-01",
    "sources": [
     {
      "label": "Sei docs: Sei Giga specs (chain type)",
-     "url": "https://github.com/sei-protocol/sei-docs/blob/731c9c67d3f672e3f5e5c260e924c4ad30aef85c/learn/sei-giga-specs.mdx#L16"
+     "url": "https://github.com/sei-protocol/sei-docs/blob/8d6f8d54e002dd29671c5d6795e99ebf50216091/giga/specs.mdx#L16"
     }
    ]
   },
@@ -130,11 +130,11 @@
    "value": "SEI",
    "note": "SEI is the native gas, fee and staking asset.",
    "kind": "doc",
-   "as_of": "2026-11-23",
+   "as_of": "2027-01-01",
    "sources": [
     {
      "label": "Sei docs: Sei Giga specs (chain type)",
-     "url": "https://github.com/sei-protocol/sei-docs/blob/731c9c67d3f672e3f5e5c260e924c4ad30aef85c/learn/sei-giga-specs.mdx#L16"
+     "url": "https://github.com/sei-protocol/sei-docs/blob/8d6f8d54e002dd29671c5d6795e99ebf50216091/giga/specs.mdx#L16"
     }
    ]
   },
