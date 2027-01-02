@@ -1,5 +1,5 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "items": [
     {
       "chain": "Ethereum",
@@ -13,21 +13,6 @@
         {
           "label": "EIP-8560",
           "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8560.md"
-        }
-      ]
-    },
-    {
-      "chain": "Ethereum",
-      "lead": "No new 0x00 validators from Heze",
-      "text": "On 31 Dec, the Ethereum Foundation said that starting with Heze, EIP-8365 will skip deposits that try to create validators with 0x00 withdrawal credentials, losing the deposited ETH. No mainnet activation date has been set for Heze.",
-      "links": [
-        {
-          "label": "Ethereum Foundation announcement",
-          "url": "https://blog.ethereum.org/en/2026/12/31/disallow-new-0x00-validators"
-        },
-        {
-          "label": "EIP-8365",
-          "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8365.md"
         }
       ]
     },
@@ -54,6 +39,17 @@
         {
           "label": "OP Mainnet superchain config",
           "url": "https://github.com/ethereum-optimism/superchain-registry/blob/main/superchain/configs/mainnet/op.toml"
+        }
+      ]
+    },
+    {
+      "chain": "Tempo",
+      "lead": "T15 scheduled for 12 Jan 2027",
+      "text": "The Tempo mainnet genesis sets T15 activation for Tue 12 Jan 2027 at 23:00 MYT (15:00 UTC).",
+      "links": [
+        {
+          "label": "Tempo mainnet genesis",
+          "url": "https://github.com/tempoxyz/tempo/blob/main/crates/chainspec/src/genesis/presto.json"
         }
       ]
     }
